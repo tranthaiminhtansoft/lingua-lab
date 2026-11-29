@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useNavigate, useBlocker } from 'react-router-dom';
 import { formatQuizOptionLabel } from './content/englishContentFormat';
-import { getTopicProgressKeys, stripTranslation } from './content/englishProgressKeys';
+import { getDialogueSpeechText, getTopicProgressKeys, stripTranslation } from './content/englishProgressKeys';
 import {
   checkEnglishContentApi,
   getTodayEnglishContextApi,
@@ -924,7 +924,7 @@ export function EnglishTopicPage() {
                 const isCurrent = index === dialogueIndex;
                 const isRight = sentence.startsWith('B:');
                 const isLast = index === topic.dialogue.length - 1;
-                const messageText = cleanSentence(englishSentence);
+                const messageText = getDialogueSpeechText(sentence);
                 const spoken = readFeedback[messageText];
                 const messageFeedback = spoken ? getWordFeedback(messageText, spoken) : null;
                 return (
@@ -975,10 +975,10 @@ export function EnglishTopicPage() {
                             >
                               {isListening ? 'Đang nghe…' : record.score > 0 ? 'Đọc lại' : 'Đọc tin nhắn'}
                             </button>
-                            <button className="english-today-button ghost" type="button" onClick={() => speakText(cleanSentence(sentence))} disabled={isListening}>
+                            <button className="english-today-button ghost" type="button" onClick={() => speakText(messageText)} disabled={isListening}>
                               🔊 Nghe mẫu
                             </button>
-                            <button className="english-today-button ghost" type="button" onClick={() => speakSlowly(cleanSentence(sentence))} disabled={isListening}>
+                            <button className="english-today-button ghost" type="button" onClick={() => speakSlowly(messageText)} disabled={isListening}>
                               🐢 Chậm
                             </button>
                           </div>

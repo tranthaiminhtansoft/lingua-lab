@@ -9,6 +9,15 @@ export function stripTranslation(text: string): string {
   return text.replace(/\s*\([^)]*\)\s*$/, '').trim();
 }
 
+/**
+ * Get the English-only text of a dialogue message for speech synthesis.
+ * Removes both the speaker label and the trailing Vietnamese translation.
+ * Example: "A: Hello. (Xin chào.)" -> "Hello."
+ */
+export function getDialogueSpeechText(message: string): string {
+  return stripTranslation(message).replace(/^[A-Z]:\s*/, '').trim();
+}
+
 export type TopicProgressKeys = {
   vocabTerms: string[];
   grammarExamples: string[];
