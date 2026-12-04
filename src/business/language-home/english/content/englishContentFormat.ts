@@ -12,6 +12,19 @@ export function formatQuizOptionLabel(index: number): string {
   return `${String.fromCharCode(65 + index)}.`;
 }
 
+const PART_OF_SPEECH_LABEL = /\((n|v|adj|adv|phrase|phr\.?\s*v|prep|pron|conj|det|aux|interj)\)/gi;
+
+/** Split a vocabulary meaning into one line per recognized part-of-speech label. */
+export function splitVocabularyMeanings(meaning: string): string[] {
+  const matches = [...meaning.matchAll(PART_OF_SPEECH_LABEL)];
+  if (matches.length < 2) return [meaning.trim()];
+  return matches.map((match, index) => {
+    const start = match.index ?? 0;
+    const end = matches[index + 1]?.index ?? meaning.length;
+    return meaning.slice(start, end).trim();
+  }).filter(Boolean);
+}
+
 /**
  * Normalise the free-text `questionType` column to the two supported values.
  * Unknown values fall back to `Single Best Answer` so old rows keep working.

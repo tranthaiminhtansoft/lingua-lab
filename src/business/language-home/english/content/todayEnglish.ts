@@ -81,9 +81,9 @@ function rotate<T>(items: T[], offset: number): T[] {
   return [...items.slice(start), ...items.slice(0, start)];
 }
 
-function pickDailyVocab(topic: EnglishTopic, seed: number, size = 9): EnglishVocabularyItem[] {
+function pickDailyVocab(topic: EnglishTopic, seed: number): EnglishVocabularyItem[] {
   const ordered = rotate(topic.vocab, seed);
-  return ordered.slice(0, Math.min(size, ordered.length));
+  return ordered;
 }
 
 function pickDailyDialogue(topic: EnglishTopic, seed: number): string[] {

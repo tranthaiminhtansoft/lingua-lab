@@ -433,6 +433,27 @@
   margin-top: 3px;
 }
 
+.english-vocab-pronunciation,
+.english-vocab-meanings,
+.english-vocab-score {
+  color: #697382;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.english-vocab-pronunciation {
+  margin-top: 4px;
+}
+
+.english-vocab-meanings {
+  margin-top: 4px;
+}
+
+.english-vocab-score {
+  margin-top: 2.25em;
+  font-weight: 600;
+}
+
 .english-today-item .score-low,
 .english-today-item .score-mid,
 .english-today-item .score-high {
