@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useNavigate, useBlocker } from 'react-router-dom';
 import { formatQuizOptionLabel } from './content/englishContentFormat';
 import { getDialogueSpeechText, getTopicProgressKeys, stripTranslation } from './content/englishProgressKeys';
+import { splitVocabularyMeanings } from './content/englishContentFormat';
 import {
   checkEnglishContentApi,
   getTodayEnglishContextApi,
@@ -706,12 +707,13 @@ export function EnglishTopicPage() {
           <h4>Từ vựng hôm nay</h4>
           <div className="english-today-list english-today-vocab-grid">
             {topic.vocab.map((item) => {
-              const vp = topicProgress?.vocabulary[item.term] ?? { score: 0, completed: false };
-              const spoken = readFeedback[item.term];
-              const termFeedback = spoken ? getWordFeedback(item.term, spoken) : null;
-              return (
-                <div className="english-today-item" key={item.term}>
-                  <strong>
+                const vp = topicProgress?.vocabulary[item.term] ?? { score: 0, completed: false };
+                const spoken = readFeedback[item.term];
+                const termFeedback = spoken ? getWordFeedback(item.term, spoken) : null;
+                const meanings = splitVocabularyMeanings(item.meaning);
+                return (
+                  <div className="english-today-item" key={item.term}>
+                    <strong>
                     {item.term.split(/\s+/).map((word, wordIndex) => (
                       <span
                         key={`${item.term}-${wordIndex}`}
@@ -727,11 +729,15 @@ export function EnglishTopicPage() {
                         {word}{' '}
                       </span>
                     ))}
-                  </strong>
-                  <span>
-                    {item.meaning} · {formatIpa(item.pronunciation)} · Phát âm: <span className={scoreClass(vp.score)}>{vp.score}%</span>
+                    </strong>
+                  <div className="english-vocab-pronunciation">{formatIpa(item.pronunciation)}</div>
+                  <div className="english-vocab-meanings">
+                    {meanings.map((meaning, index) => <div key={`${item.term}-meaning-${index}`}>{meaning}</div>)}
+                  </div>
+                  <div className="english-vocab-score">
+                    Phát âm: <span className={scoreClass(vp.score)}>{vp.score}%</span>
                     {vp.completed ? ' (đạt ngưỡng)' : ' (chưa đạt)'}
-                  </span>
+                  </div>
                   {item.synonyms && (() => {
                     const blocks = parseVocabNotes(item.synonyms);
                     if (!blocks) {
