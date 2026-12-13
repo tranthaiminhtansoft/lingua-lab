@@ -829,28 +829,41 @@
 
 .english-progress-note {
   margin-top: 10px;
-  padding: 12px 14px;
-  border: 1px solid #d8dbe6;
-  border-radius: 10px;
-  background: #fffdf8;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.6;
   color: #35405a;
 }
 
+.english-progress-rules {
+  padding: 10px 12px;
+  border: 1px solid #e6dcc8;
+  border-radius: 8px;
+  background: #fff9e8;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+}
+
 .english-progress-rules strong {
-  display: block;
-  margin-bottom: 4px;
+  display: inline-block;
+  margin-bottom: 6px;
   font-size: 13px;
   color: #18253a;
+  border-bottom: 1px dashed #d8cfae;
+  padding-bottom: 2px;
 }
 
 .english-progress-rules ul {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 16px;
   display: grid;
   gap: 4px;
+}
+
+@media (max-width: 700px) {
+  .english-progress-note {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

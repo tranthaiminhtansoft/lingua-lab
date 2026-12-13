@@ -149,19 +149,19 @@ export function TodayEnglishPage() {
           </div>
           <div className="english-progress-note">
             <div className="english-progress-rules">
-              <strong>Quy tắc:</strong>
+              <strong>Quy tắc</strong>
               <ul>
-                <li>Cập nhật dữ liệu mới nhất (thường khi mở trang sẽ tự động cập nhật).</li>
-                <li>Hãy trung thực nỗ lực làm phần trăm cao nhất theo khả năng (đạt mức xanh lá) cho các chủ đề đang hiển thị bên dưới.</li>
-                <li>Tiến độ chỉ đạt tuyệt đối khi tất cả các chủ đề đều hoàn thành phần trăm ở mức xanh lá (&gt;= 85%).</li>
+                <li>Tự cập nhật dữ liệu khi mở trang.</li>
+                <li>Luyện trung thực, cố đạt mức xanh lá ở các chủ đề đang có.</li>
+                <li>100% chỉ khi tất cả chủ đề đạt xanh lá (&gt;= 85%).</li>
               </ul>
             </div>
             <div className="english-progress-rules">
-              <strong>Tiêu chí đánh giá:</strong>
+              <strong>Tiêu chí đánh giá</strong>
               <ul>
-                <li><span className="score-low">0–49%</span>: Chưa đạt. Còn đọc sai/nói thiếu nhiều từ; cần nghe mẫu, đọc chậm và luyện lại.</li>
-                <li><span className="score-mid">50–84%</span>: Tạm ổn. Đã nói được phần lớn nội dung nhưng còn sai phát âm/thiếu từ; cần luyện thêm để lên xanh lá.</li>
-                <li><span className="score-high">85–100%</span>: Đạt (xanh lá). Đọc đúng, đủ từ và rõ ràng; giữ ổn định để hoàn thành chủ đề.</li>
+                <li><span className="score-low">0–49%</span>: Chưa đạt — sai/thiếu nhiều, nghe mẫu và luyện lại.</li>
+                <li><span className="score-mid">50–84%</span>: Tạm ổn — còn sai/thiếu, cần luyện thêm.</li>
+                <li><span className="score-high">85–100%</span>: Đạt xanh — đọc đúng, đủ, rõ.</li>
               </ul>
             </div>
           </div>
