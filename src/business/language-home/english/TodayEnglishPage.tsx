@@ -266,27 +266,33 @@ export function TodayEnglishPage() {
                   </div>
                   <div className={`english-topic-progress-ring ${scoreClass(tp.progress)}`} aria-label={`Tiến độ ${tp.progress}%`}>
                     <svg viewBox="0 0 36 36" width="52" height="52">
-                      <defs>
-                        <clipPath id={`fill-${topic.id}`}>
-                          <rect x="0" y={36 - (36 * tp.progress) / 100} width="36" height={(36 * tp.progress) / 100} />
-                        </clipPath>
-                      </defs>
+                      {tp.progress > 0 && (
+                        <defs>
+                          <clipPath id={`fill-${topic.id}`}>
+                            <rect x="0" y={36 - (36 * tp.progress) / 100} width="36" height={(36 * tp.progress) / 100} />
+                          </clipPath>
+                        </defs>
+                      )}
                       <circle cx="18" cy="18" r="15.5" fill="#f6f4ef" stroke="#e7e5de" strokeWidth="2.5" />
-                      <circle
-                        cx="18"
-                        cy="18"
-                        r="15.5"
-                        fill={tp.progress >= 85 ? '#22c55e' : tp.progress >= 50 ? '#f59e0b' : '#ef4444'}
-                        clipPath={`url(#fill-${topic.id})`}
-                        opacity="0.28"
-                      />
-                      <circle
-                        cx="18" cy="18" r="15.5" fill="none"
-                        stroke={tp.progress >= 85 ? '#22c55e' : tp.progress >= 50 ? '#f59e0b' : '#ef4444'}
-                        strokeWidth="2.8" strokeLinecap="round"
-                        strokeDasharray={`${(tp.progress / 100) * 97.4} 97.4`}
-                        transform="rotate(-90 18 18)"
-                      />
+                      {tp.progress > 0 && (
+                        <>
+                          <circle
+                            cx="18"
+                            cy="18"
+                            r="15.5"
+                            fill={progressColor(tp.progress)}
+                            clipPath={`url(#fill-${topic.id})`}
+                            opacity="0.35"
+                          />
+                          <circle
+                            cx="18" cy="18" r="15.5" fill="none"
+                            stroke={progressColor(tp.progress)}
+                            strokeWidth="2.8" strokeLinecap="round"
+                            strokeDasharray={`${(tp.progress / 100) * 97.4} 97.4`}
+                            transform="rotate(-90 18 18)"
+                          />
+                        </>
+                      )}
                       <text x="18" y="21" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#18253a">
                         {tp.progress}%
                       </text>
@@ -353,6 +359,14 @@ function scoreClass(score: number): string {
   if (score >= 85) return 'score-high';
   if (score >= 50) return 'score-mid';
   return 'score-low';
+}
+
+function progressColor(progress: number): string {
+  const p = Math.max(0, Math.min(100, progress));
+  const mix = (from: [number, number, number], to: [number, number, number], t: number) =>
+    `rgb(${Math.round(from[0] + (to[0] - from[0]) * t)}, ${Math.round(from[1] + (to[1] - from[1]) * t)}, ${Math.round(from[2] + (to[2] - from[2]) * t)})`;
+  if (p <= 50) return mix([239, 68, 68], [245, 158, 11], p / 50);
+  return mix([245, 158, 11], [34, 197, 94], (p - 50) / 50);
 }
 
 function frequencyLabel(frequency: string): string {
