@@ -152,17 +152,18 @@ export function TodayEnglishPage() {
             <div className="english-progress-rules">
               <strong>Quy tắc</strong>
               <ul>
-                <li>Tự cập nhật dữ liệu khi mở trang.</li>
-                <li>Luyện trung thực, cố đạt mức xanh lá ở các chủ đề đang có.</li>
-                <li>100% chỉ khi tất cả chủ đề đạt xanh lá (&gt;= 85%).</li>
+                <li>Mở trang sẽ tự kiểm tra dữ liệu mới.</li>
+                <li>Luyện trung thực, cố đạt mức xanh lá cho chủ đề đang học.</li>
+                <li>Chỉ đạt 100% khi tất cả chủ đề đạt xanh lá (&gt;= 85%).</li>
               </ul>
             </div>
             <div className="english-progress-rules">
               <strong>Tiêu chí đánh giá</strong>
               <ul>
-                <li><span className="score-low">0–49%</span>: Chưa đạt — sai/thiếu nhiều, nghe mẫu và luyện lại.</li>
-                <li><span className="score-mid">50–84%</span>: Tạm ổn — còn sai/thiếu, cần luyện thêm.</li>
-                <li><span className="score-high">85–100%</span>: Đạt xanh — đọc đúng, đủ, rõ.</li>
+                <li><strong>0%</strong>: vòng tròn rỗng, chưa bắt đầu (chưa có mốc).</li>
+                <li><span className="score-low">1–49%</span>: vòng đỏ dâng từ đáy lên, thẻ có mốc <strong>CHƯA ĐẠT</strong>.</li>
+                <li><span className="score-mid">50–84%</span>: vòng vàng/cam dâng từ đáy lên, vẫn là <strong>CHƯA ĐẠT</strong>.</li>
+                <li><span className="score-high">85–100%</span>: vòng xanh lá dâng đầy; khi đạt sẽ hiện băng rôn <strong>ĐẠT</strong>.</li>
               </ul>
             </div>
           </div>
