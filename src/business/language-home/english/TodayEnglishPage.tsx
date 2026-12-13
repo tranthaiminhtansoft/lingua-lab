@@ -188,7 +188,6 @@ export function TodayEnglishPage() {
           >
             {isChecking ? 'Đang kiểm tra…' : 'Kiểm tra bản mới'}
           </button>
-          <p>Tổng thể chỉ đạt 100% khi tất cả chủ đề đạt 100%.</p>
         </aside>
       </section>
 
