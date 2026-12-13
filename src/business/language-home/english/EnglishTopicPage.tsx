@@ -5,6 +5,7 @@ import {
   getSynonymExample,
   getSynonymWord,
   groupSynonyms,
+  splitTermAndPos,
 } from './content/englishContentFormat';
 import { getDialogueSpeechText, getTopicProgressKeys, stripTranslation } from './content/englishProgressKeys';
 import { splitVocabularyMeanings } from './content/englishContentFormat';
@@ -269,23 +270,62 @@ function stopSampleAudio() {
   }
 }
 
-function speakText(text: string) {
+function pickEnglishVoice(): SpeechSynthesisVoice | null {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length === 0) return null;
+  const enVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith('en'));
+  const pool = enVoices.length > 0 ? enVoices : voices;
+  const preferredNames = [
+    'samantha',
+    'google us english',
+    'microsoft aria',
+    'microsoft jenny',
+    'microsoft guy',
+    'alex',
+    'ava',
+    'allison',
+    'english united states',
+  ];
+  const score = (voice: SpeechSynthesisVoice) => {
+    const name = voice.name.toLowerCase();
+    const lang = voice.lang.toLowerCase();
+    let value = 0;
+    if (lang === 'en-us') value += 100;
+    else if (lang.startsWith('en-us')) value += 90;
+    else if (lang.startsWith('en')) value += 60;
+    if (voice.localService) value += 20;
+    const preferredIndex = preferredNames.findIndex((item) => name.includes(item));
+    if (preferredIndex >= 0) value += 40 - preferredIndex;
+    if (name.includes('natural')) value += 10;
+    return value;
+  };
+  return [...pool].sort((a, b) => score(b) - score(a))[0] ?? null;
+}
+
+function speakEnglish(text: string, rate: number) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  utterance.rate = 0.85;
-  window.speechSynthesis.speak(utterance);
+  const speak = () => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = pickEnglishVoice();
+    utterance.lang = voice?.lang || 'en-US';
+    if (voice) utterance.voice = voice;
+    utterance.rate = rate;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    window.speechSynthesis.speak(utterance);
+  };
+  // Small delay avoids Chrome/Safari cancel()+speak() clipping.
+  window.setTimeout(speak, 60);
+}
+
+function speakText(text: string) {
+  speakEnglish(text, 0.9);
 }
 
 function speakSlowly(text: string) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  utterance.rate = 0.55;
-  utterance.pitch = 0.9;
-  window.speechSynthesis.speak(utterance);
+  speakEnglish(text, 0.6);
 }
 
 export function EnglishTopicPage() {
@@ -311,6 +351,14 @@ export function EnglishTopicPage() {
   const timerRef = useRef<HTMLDivElement | null>(null);
   const dialogueInitRef = useRef<string | null>(null);
   const blocker = useBlocker(timerDeadline !== null && !showFailModal);
+
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return;
+    const load = () => window.speechSynthesis.getVoices();
+    load();
+    window.speechSynthesis.addEventListener?.('voiceschanged', load);
+    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', load);
+  }, []);
 
   useEffect(() => {
     void checkEnglishContentApi();
@@ -709,28 +757,32 @@ export function EnglishTopicPage() {
           <div className="english-today-list english-today-vocab-grid">
             {topic.vocab.map((item) => {
                 const vp = topicProgress?.vocabulary[item.term] ?? { score: 0, completed: false };
-                const spoken = readFeedback[item.term];
-                const termFeedback = spoken ? getWordFeedback(item.term, spoken) : null;
+                const { word: speakWord, pos: termPos } = splitTermAndPos(item.term);
+                const spoken = readFeedback[speakWord];
+                const termFeedback = spoken ? getWordFeedback(speakWord, spoken) : null;
                 const meanings = splitVocabularyMeanings(item.meaning);
                 return (
                   <div className="english-today-item" key={item.term}>
-                    <strong>
-                    {item.term.split(/\s+/).map((word, wordIndex) => (
-                      <span
-                        key={`${item.term}-${wordIndex}`}
-                        className={termFeedback
-                          ? termFeedback[wordIndex] === 'good'
-                            ? 'score-high'
-                            : termFeedback[wordIndex] === 'near'
-                              ? 'score-mid'
-                              : 'score-low'
-                          : undefined}
-                        style={{ marginRight: 4 }}
-                      >
-                        {word}{' '}
-                      </span>
-                    ))}
-                    </strong>
+                    <div className="english-vocab-term">
+                      <strong>
+                        {speakWord.split(/\s+/).map((word, wordIndex) => (
+                          <span
+                            key={`${item.term}-${wordIndex}`}
+                            className={termFeedback
+                              ? termFeedback[wordIndex] === 'good'
+                                ? 'score-high'
+                                : termFeedback[wordIndex] === 'near'
+                                  ? 'score-mid'
+                                  : 'score-low'
+                              : undefined}
+                            style={{ marginRight: 4 }}
+                          >
+                            {word}{' '}
+                          </span>
+                        ))}
+                      </strong>
+                      {termPos && <span className="english-term-pos">{termPos}</span>}
+                    </div>
                   <div className="english-vocab-pronunciation">{formatIpa(item.pronunciation)}</div>
                   <div className="english-vocab-meanings">
                     {meanings.map((meaning, index) => <div key={`${item.term}-meaning-${index}`}>{meaning}</div>)}
@@ -765,19 +817,19 @@ export function EnglishTopicPage() {
                     <button
                       className={`english-today-button secondary${isListening ? ' listening' : ''}`}
                       type="button"
-                      onClick={() => handleReadAloud(item.term, item.term, 'vocab')}
+                      onClick={() => handleReadAloud(speakWord, item.term, 'vocab')}
                       disabled={isListening || vp.completed}
                     >
                       {vp.completed ? 'Đã đạt' : isListening ? 'Đang nghe…' : vp.score > 0 ? 'Đọc lại' : 'Đọc từ này'}
                     </button>
-                    <button className="english-today-button ghost" type="button" onClick={() => speakText(item.term)} disabled={isListening}>
+                    <button className="english-today-button ghost" type="button" onClick={() => speakText(speakWord)} disabled={isListening}>
                       🔊 Nghe mẫu
                     </button>
-                    <button className="english-today-button ghost" type="button" onClick={() => speakSlowly(item.term)} disabled={isListening}>
+                    <button className="english-today-button ghost" type="button" onClick={() => speakSlowly(speakWord)} disabled={isListening}>
                       🐢 Chậm
                     </button>
                   </div>
-                  {readNotice?.target === item.term && (
+                  {readNotice?.target === speakWord && (
                     <div style={{ marginTop: 8, fontSize: 11, color: '#c0392b', lineHeight: 1.5 }}>
                       {readNotice.message}
                     </div>
@@ -805,7 +857,7 @@ export function EnglishTopicPage() {
                     </div>
                     <div className="english-synonym-list">
                       {group.items.map((item, index) => {
-                        const word = getSynonymWord(item.term);
+                        const { word, pos } = splitTermAndPos(item.term);
                         const example = getSynonymExample(item.term);
                         const sp = topicProgress?.vocabulary[word] ?? { score: 0, completed: false };
                         const spoken = readFeedback[word];
@@ -815,9 +867,7 @@ export function EnglishTopicPage() {
                             <div className="english-synonym-main">
                               <div className="english-synonym-term">
                                 <strong className={feedback?.[0] === 'missed' ? 'score-low' : undefined}>{word}</strong>
-                                {item.term.includes('(') && (
-                                  <span className="english-synonym-pos">{item.term.split('\n')[0].replace(word, '').trim()}</span>
-                                )}
+                                {pos && <span className="english-term-pos">{pos}</span>}
                               </div>
                               {item.pronunciation && <div className="english-synonym-ipa">{item.pronunciation}</div>}
                               {example && <div className="english-synonym-example">{example}</div>}

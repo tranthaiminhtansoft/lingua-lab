@@ -38,11 +38,17 @@ export function formatQuizOptionLabel(index: number): string {
 
 const PART_OF_SPEECH_LABEL = /\((n|v|adj|adv|phrase|phr\.?\s*v|prep|pron|conj|det|aux|interj)\)/gi;
 
+/** Split a term like "energy level (n)" into word and trailing POS/type label. */
+export function splitTermAndPos(term: string): { word: string; pos: string } {
+  const firstLine = (term.split(/\r?\n/)[0] ?? '').trim();
+  const m = firstLine.match(/^(.*?)(\s*(?:\([^)]*\)\s*)+)$/);
+  if (!m) return { word: firstLine, pos: '' };
+  return { word: m[1].trim(), pos: m[2].trim() };
+}
+
 /** Get the word to speak/score from a synonym cell such as "lately (adv)\nEx: ...". */
 export function getSynonymWord(term: string): string {
-  return (term.split(/\r?\n/)[0] ?? '')
-    .replace(/\s*\([^)]*\)\s*$/, '')
-    .trim();
+  return splitTermAndPos(term).word;
 }
 
 /** Get the example line below a synonym word, if any. */

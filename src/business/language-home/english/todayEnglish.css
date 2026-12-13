@@ -483,21 +483,24 @@
   gap: 2px;
 }
 
-.english-synonym-term {
+.english-synonym-term,
+.english-vocab-term {
   display: flex;
   gap: 6px;
   align-items: baseline;
   flex-wrap: wrap;
 }
 
-.english-synonym-term strong {
+.english-synonym-term strong,
+.english-vocab-term strong {
   font-size: 15px;
   color: #18253a;
 }
 
-.english-synonym-pos {
-  color: #697382;
+.english-term-pos {
+  color: #8a93a1;
   font-size: 12px;
+  font-weight: 400;
 }
 
 .english-synonym-example {
@@ -1099,4 +1102,52 @@
   color: #9aa3af;
   font-size: 14px;
   padding: 0 8px;
+}
+
+.english-today-refresh.is-clamped {
+  position: relative;
+}
+
+.english-content-more {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 48px 16px 14px;
+  background: linear-gradient(to bottom, rgba(255, 254, 250, 0), rgba(255, 254, 250, 0.96) 40%, #fffefa);
+  display: flex;
+  justify-content: center;
+}
+
+.english-content-more-button {
+  border: 1px solid #d8dbe6;
+  background: #fff;
+  color: #394eaa;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.english-content-modal {
+  max-width: 640px;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+}
+
+.english-content-modal-body {
+  overflow-y: auto;
+  min-height: 0;
+  display: grid;
+  gap: 10px;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.english-today-refresh.is-clamped .english-content-panel-body {
+  padding-bottom: 28px;
 }
