@@ -238,14 +238,33 @@ export function TodayEnglishPage() {
                 onClick={() => handleSelectTopic(topic)}
                 disabled={!available}
               >
-                <span className={`english-today-badge ${available ? 'available' : 'coming'}`}>
-                  {available ? frequencyLabel(topic.frequency) : `Coming soon · còn ${daysUntilAvailable(topic, today)} ngày`}
-                </span>
+                {!available && <div className="english-topic-coming-soon-stripe" aria-hidden="true"><span>COMING SOON</span></div>}
+                {available && tp.completed && <div className="english-topic-ribbon" aria-label="Đạt">ĐẠT</div>}
+                {available && !tp.completed && <div className="english-topic-stamp" aria-label="Chưa đạt">CHƯA ĐẠT</div>}
+                <div className="english-topic-card-top">
+                  <span className={`english-today-badge ${available ? 'available' : 'coming'}`}>
+                    {available ? frequencyLabel(topic.frequency) : `Coming soon · còn ${daysUntilAvailable(topic, today)} ngày`}
+                  </span>
+                </div>
                 <h3 className="english-today-topic-title">{topic.title}</h3>
                 <p className="english-today-topic-desc">{topic.description}</p>
-                <div className="english-today-topic-meta">
-                  Từ vựng · Grammar · Ví dụ · Quiz · Đọc to · Tiến độ: <span className={scoreClass(tp.progress)}>{tp.progress}%</span>
-                </div>
+                {available && (
+                  <div className={`english-topic-progress-ring ${scoreClass(tp.progress)}`} aria-label={`Tiến độ ${tp.progress}%`}>
+                    <svg viewBox="0 0 36 36" width="44" height="44">
+                      <circle cx="18" cy="18" r="15.5" fill="none" stroke="#e7e5de" strokeWidth="3" />
+                      <circle
+                        cx="18" cy="18" r="15.5" fill="none"
+                        stroke={tp.progress >= 85 ? '#2f7a55' : tp.progress >= 50 ? '#b7791f' : '#c0392b'}
+                        strokeWidth="3" strokeLinecap="round"
+                        strokeDasharray={`${(tp.progress / 100) * 97.4} 97.4`}
+                        transform="rotate(-90 18 18)"
+                      />
+                      <text x="18" y="21" textAnchor="middle" fontSize="9" fontWeight="700" fill="#18253a">
+                        {tp.progress}%
+                      </text>
+                    </svg>
+                  </div>
+                )}
               </button>
             );
           })}

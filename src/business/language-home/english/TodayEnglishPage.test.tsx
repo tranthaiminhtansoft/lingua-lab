@@ -48,7 +48,7 @@ test('refresh applies a newer content version fetched as JSON', async () => {
   );
 
   expect(await screen.findByText(/Lỗi dữ liệu|Không tải được bản mới/)).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra bản mới' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Bấm vào đây để lấy dữ liệu mới' }));
 
   expect(await screen.findByText(/Đã cập nhật nội dung lên bản 2026.11.22/)).toBeInTheDocument();
   expect(screen.getByText(/Bản đang dùng: 2026.11.22/)).toBeInTheDocument();

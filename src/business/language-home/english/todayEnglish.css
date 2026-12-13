@@ -199,6 +199,8 @@
 }
 
 .english-today-topic {
+  position: relative;
+  overflow: hidden;
   padding: 16px;
   border: 1px solid #e7e5de;
   border-radius: 16px;
@@ -221,9 +223,12 @@
 }
 
 .english-today-topic.coming {
-  opacity: .72;
   cursor: not-allowed;
   background: #faf8f3;
+}
+
+.english-today-topic.coming > :not(.english-topic-coming-soon-stripe) {
+  opacity: 0.55;
 }
 
 .english-today-badge {
@@ -890,4 +895,89 @@
   background: #394eaa;
   border-color: #394eaa;
   color: #fff;
+}
+
+.english-topic-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.english-topic-progress-ring {
+  flex: 0 0 auto;
+}
+
+.english-topic-stamp {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  padding: 4px 8px;
+  border: 2px solid #c0392b;
+  color: #c0392b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transform: rotate(12deg);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.english-topic-stamp::before,
+.english-topic-stamp::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 2px;
+  background: rgba(192, 57, 43, 0.55);
+}
+.english-topic-stamp::before { transform: rotate(18deg); }
+.english-topic-stamp::after { transform: rotate(-18deg); }
+
+.english-topic-ribbon {
+  position: absolute;
+  top: 14px;
+  right: -28px;
+  width: 110px;
+  text-align: center;
+  background: #2f7a55;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 0;
+  transform: rotate(35deg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+
+.english-topic-coming-soon-stripe {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.english-topic-coming-soon-stripe span {
+  display: inline-block;
+  padding: 10px 80px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #1a1a1a;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f5c400,
+    #f5c400 12px,
+    #1f1f1f 12px,
+    #1f1f1f 24px
+  );
+  border: 2px solid #1f1f1f;
+  transform: rotate(-18deg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
