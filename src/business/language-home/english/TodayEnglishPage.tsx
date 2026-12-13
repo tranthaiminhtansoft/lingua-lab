@@ -187,7 +187,7 @@ export function TodayEnglishPage() {
             disabled={isChecking}
             onClick={() => void handleRefresh()}
           >
-            {isChecking ? 'Đang kiểm tra…' : 'Kiểm tra bản mới'}
+            {isChecking ? 'Đang kiểm tra…' : 'Bấm vào đây để lấy dữ liệu mới'}
           </button>
         </aside>
       </section>
