@@ -17,13 +17,13 @@ import type { TodayEnglishContext } from './content/todayEnglish';
 import { getTopicTimeLimit } from './content/todayEnglish';
 import { useEnglishContent } from './content/englishContentStore';
 import {
+  createEmptyProgress,
   readProgress,
   writeProgress,
   getTopicProgress,
   updateVocabularyScore,
   updateGrammarScore,
   updateDialogueScore,
-  resetDialogueProgress,
   resetTopicProgress,
   PASSING_SCORE,
 } from './progress/englishProgress';
@@ -297,7 +297,7 @@ export function EnglishTopicPage() {
     [content.synonyms],
   );
   const [context, setContext] = useState<TodayEnglishContext | null>(null);
-  const [progress, setProgress] = useState(readProgress);
+  const [progress, setProgress] = useState(() => createEmptyProgress());
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [dialogueIndex, setDialogueIndex] = useState(0);
   const [isListening, setIsListening] = useState(false);
@@ -338,16 +338,7 @@ export function EnglishTopicPage() {
     return () => window.clearTimeout(id);
   }, [topicId]);
 
-  useEffect(() => {
-    // Keep progress in sync with the current day.
-    const refresh = () => setProgress(readProgress());
-    const interval = window.setInterval(refresh, 30_000);
-    document.addEventListener('visibilitychange', refresh);
-    return () => {
-      window.clearInterval(interval);
-      document.removeEventListener('visibilitychange', refresh);
-    };
-  }, []);
+  // Draft attempt starts from 0% on entry; official progress is only updated on submit.
 
 
   const topic = useMemo(
@@ -366,29 +357,16 @@ export function EnglishTopicPage() {
     if (!topic) return;
     if (dialogueInitRef.current === topic.id) return;
     dialogueInitRef.current = topic.id;
-
-    const sessionKey = `english-dialogue-session-${topic.id}`;
     const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic, synonymWords);
-    let nextState = readProgress();
-    const current = getTopicProgress(nextState, topic.id, vocabTerms, grammarExamples, dialogueSentences);
-    const dialogueDone = dialogueSentences.length > 0 && dialogueSentences.every((s) => current.dialogue[s]?.completed);
-
-    let hasSession = false;
-    try { hasSession = sessionStorage.getItem(sessionKey) === '1'; } catch { /* ignore */ }
-
-    if (!hasSession && !dialogueDone && dialogueSentences.length > 0) {
-      nextState = resetDialogueProgress(nextState, topic.id, vocabTerms, grammarExamples, dialogueSentences);
-      queueMicrotask(() => {
-        setProgress(nextState);
-        writeProgress(nextState);
-      });
-    }
-    try { sessionStorage.setItem(sessionKey, '1'); } catch { /* ignore */ }
-
-    const finalProgress = getTopicProgress(nextState, topic.id, vocabTerms, grammarExamples, dialogueSentences);
-    const firstIncomplete = dialogueSentences.findIndex((s) => !finalProgress.dialogue[s]?.completed);
+    const fresh = resetTopicProgress(createEmptyProgress(), topic.id);
+    // ensure topic exists in draft
+    getTopicProgress(fresh, topic.id, vocabTerms, grammarExamples, dialogueSentences);
     queueMicrotask(() => {
-      setDialogueIndex(firstIncomplete === -1 ? Math.max(0, dialogueSentences.length - 1) : firstIncomplete);
+      setProgress(fresh);
+      setReadFeedback({});
+      setReadNotice(null);
+      setQuizAnswers({});
+      setDialogueIndex(0);
     });
   }, [topic, synonymWords]);
 
@@ -449,13 +427,28 @@ export function EnglishTopicPage() {
     if (!confirmed) return;
     const nextState = resetTopicProgress(progress, topic.id);
     setProgress(nextState);
-    writeProgress(nextState);
     setReadFeedback({});
     setReadNotice(null);
     setDialogueIndex(0);
     setQuizAnswers({});
     try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
     dialogueInitRef.current = null;
+  }
+
+  function handleSubmitTopic() {
+    if (!topic) return;
+    const keys = getTopicProgressKeys(topic, synonymWords);
+    const draft = getTopicProgress(progress, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
+    const officialState = readProgress();
+    const official = getTopicProgress(officialState, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
+    const draftIsBetter = draft.progress > official.progress || (draft.progress === official.progress && draft.completed && !official.completed);
+    if (draftIsBetter) {
+      const next = { ...officialState, topics: { ...officialState.topics, [topic.id]: draft } };
+      writeProgress(next);
+      window.alert(`Đã nộp bài. Đã lưu kết quả mới: ${draft.progress}%.`);
+    } else {
+      window.alert(`Đã nộp bài. Giữ kết quả cao hơn: ${official.progress}% (lần này: ${draft.progress}%).`);
+    }
   }
 
   function handleQuizAnswer(questionIndex: number, optionIndex: number) {
@@ -491,7 +484,6 @@ export function EnglishTopicPage() {
     setQuizAnswers({});
     const nextState = resetTopicProgress(progress, topic.id);
     setProgress(nextState);
-    writeProgress(nextState);
     setShowFailModal(false);
     try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
     dialogueInitRef.current = null;
@@ -511,8 +503,7 @@ export function EnglishTopicPage() {
       try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
       const nextState = resetTopicProgress(progress, topic.id);
       setProgress(nextState);
-      writeProgress(nextState);
-    }
+      }
     setReadFeedback({});
     setReadNotice(null);
     setDialogueIndex(0);
@@ -538,8 +529,7 @@ export function EnglishTopicPage() {
       try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
       const nextState = resetTopicProgress(progress, topic.id);
       setProgress(nextState);
-      writeProgress(nextState);
-    }
+      }
     setReadFeedback({});
     setReadNotice(null);
     setDialogueIndex(0);
@@ -580,7 +570,6 @@ export function EnglishTopicPage() {
       }
     }
     setProgress(nextState);
-    writeProgress(nextState);
     playFeedbackSound(score >= PASSING_SCORE);
     if (key && kind === 'dialogue' && score >= PASSING_SCORE) {
       const completedIndex = dialogueSentences.indexOf(key);
@@ -693,12 +682,15 @@ export function EnglishTopicPage() {
             <h4>Tiến độ chủ đề</h4>
             <div className="english-today-score">
               <div>
-                <strong className={scoreClass(topicProgress.progress)}>{topicProgress.progress}%</strong> hoàn thành · Cần đạt 100%.
+                <strong className={scoreClass(topicProgress.progress)}>{topicProgress.progress}%</strong> (lần làm này) · Nộp bài để lưu nếu cao hơn kết quả cũ.
               </div>
               <div className="english-today-score-bar">
                 <i style={{ width: `${topicProgress.progress}%` }} />
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+                <button className="english-today-button" type="button" onClick={handleSubmitTopic}>
+                  Nộp bài
+                </button>
                 <button className="english-today-button ghost" type="button" onClick={handleResetTopic}>
                   Luyện tập lại chủ đề
                 </button>
@@ -1119,7 +1111,7 @@ export function EnglishTopicPage() {
         <div className="english-timer-modal-backdrop" role="dialog" aria-modal="true">
           <div className="english-timer-modal">
             <h2>Thoát luyện tập?</h2>
-            <p>Hành động này sẽ thoát luyện tập hiện tại. Tiến độ đã lưu vẫn giữ nguyên, nhưng timer sẽ dừng.</p>
+            <p>Hành động này sẽ thoát luyện tập hiện tại. Nếu chưa nộp bài, kết quả lần làm này sẽ không được lưu (giữ kết quả đã nộp trước đó).</p>
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 12 }}>
               <button className="english-today-button ghost" type="button" onClick={cancelExitPractice}>
                 Ở lại
