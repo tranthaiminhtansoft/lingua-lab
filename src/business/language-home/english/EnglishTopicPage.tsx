@@ -490,6 +490,9 @@ export function EnglishTopicPage() {
     const officialState = readProgress();
     const official = getTopicProgress(officialState, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
     const draftIsBetter = draft.progress > official.progress || (draft.progress === official.progress && draft.completed && !official.completed);
+    sessionStorage.removeItem(`english-timer-${topic.id}`);
+    setTimerDeadline(null);
+    setShowFailModal(false);
     if (draftIsBetter) {
       const next = { ...officialState, topics: { ...officialState.topics, [topic.id]: draft } };
       writeProgress(next);
