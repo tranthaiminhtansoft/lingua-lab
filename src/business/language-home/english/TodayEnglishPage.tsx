@@ -7,7 +7,6 @@ import {
 } from './services/englishContentApi';
 import type { EnglishContentCheckResult } from './services/englishContentApi';
 import type { EnglishTopic, TodayEnglishContext } from './content/todayEnglish';
-import type { EnglishContentBank } from './content/englishContentTypes';
 import { isTopicVisible, daysUntilAvailable } from './content/todayEnglish';
 import { getTopicTimeLimit } from './content/todayEnglish';
 import { useEnglishContent } from './content/englishContentStore';
@@ -172,11 +171,7 @@ export function TodayEnglishPage() {
               </ul>
             </div>
           )}
-          <div className="english-content-update" aria-live="polite">
-            <strong>Nội dung hiện có</strong>
-            <p>{describeContentUpdate(content)}</p>
-            <span>Kiểm tra lúc {lastCheckedAt.toLocaleTimeString('vi-VN')}</span>
-          </div>
+          <p className="english-content-checked-at">Kiểm tra lúc {lastCheckedAt.toLocaleTimeString('vi-VN')}</p>
           <button
             className="english-today-button secondary"
             type="button"
@@ -266,13 +261,6 @@ function describeCheckResult(
     case 'skipped':
       return `Vừa kiểm tra gần đây. Bấm để kiểm tra lại ngay.${warningText}`;
   }
-}
-
-function describeContentUpdate(content: EnglishContentBank): string {
-  const synonymRows = content.synonyms?.length ?? 0;
-  const vocabCount = content.topics.reduce((total, topic) => total + topic.vocab.length, 0);
-  const groupCount = new Set((content.synonyms ?? []).map((item) => item.groupId)).size;
-  return `Tab synonyms: ${synonymRows} dòng / ${groupCount} nhóm, hiển thị 4 cột trên giao diện trong mục “Top từ đồng nghĩa” (Từ, Phiên âm, Nghĩa, Ngữ cảnh). Từ vựng hôm nay hiển thị toàn bộ ${vocabCount} từ của các chủ đề.`;
 }
 
 function scoreClass(score: number): string {
