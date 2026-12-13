@@ -173,6 +173,22 @@ export function TodayEnglishPage() {
           <p aria-live="polite" style={{ color: checkResult?.status === 'fallback' ? '#d32f2f' : 'inherit' }}>
             {describeCheckResult(checkResult, isChecking)}
           </p>
+          {(checkResult?.errors?.length ?? 0) > 0 && (
+            <div className="english-content-issues is-error" aria-live="polite">
+              <strong>Chi tiết lỗi</strong>
+              <ul>
+                {checkResult!.errors!.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}
+              </ul>
+            </div>
+          )}
+          {(checkResult?.warnings?.length ?? 0) > 0 && (
+            <div className="english-content-issues is-warning" aria-live="polite">
+              <strong>Cảnh báo</strong>
+              <ul>
+                {checkResult!.warnings!.map((warning, index) => <li key={`${warning}-${index}`}>{warning}</li>)}
+              </ul>
+            </div>
+          )}
           {(checkResult?.changes?.length ?? 0) > 0 && (
             <div className="english-content-changes" aria-live="polite">
               <strong>Chi tiết thay đổi</strong>
@@ -339,19 +355,18 @@ function describeCheckResult(
   isChecking: boolean,
 ): string {
   if (isChecking || result === null) return 'Đang kiểm tra bản mới…';
-  const warningText = result.warnings?.length ? ` | Cảnh báo: ${result.warnings.join(' | ')}` : '';
   switch (result.status) {
     case 'updated':
-      return `Đã cập nhật nội dung lên bản ${result.version}.${warningText}`;
+      return `Đã cập nhật nội dung lên bản ${result.version}.`;
     case 'current':
-      return `Không có gì để cập nhật.${warningText}`;
+      return 'Không có gì để cập nhật.';
     case 'fallback':
       if (result.errors && result.errors.length > 0) {
-        return `Lỗi dữ liệu: ${result.errors.join(' | ')}${warningText}`;
+        return `Lỗi dữ liệu: không thể dùng bản mới, đang dùng bản đóng gói sẵn.`;
       }
-      return `Không tải được bản mới. Đang dùng bản đóng gói sẵn.${warningText}`;
+      return 'Không tải được bản mới. Đang dùng bản đóng gói sẵn.';
     case 'skipped':
-      return `Vừa kiểm tra gần đây. Bấm để kiểm tra lại ngay.${warningText}`;
+      return 'Vừa kiểm tra gần đây. Bấm để kiểm tra lại ngay.';
   }
 }
 

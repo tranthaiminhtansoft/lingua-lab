@@ -1014,3 +1014,32 @@
   padding: 2px 6px;
   border-radius: 2px;
 }
+
+.english-content-issues {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.english-content-issues strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.english-content-issues ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+.english-content-issues.is-error {
+  border: 1px solid #f0caca;
+  background: #fff6f6;
+  color: #8a2f2f;
+}
+.english-content-issues.is-error strong { color: #c0392b; }
+.english-content-issues.is-warning {
+  border: 1px solid #f0dfb8;
+  background: #fffaf0;
+  color: #7a5a1a;
+}
+.english-content-issues.is-warning strong { color: #b7791f; }
