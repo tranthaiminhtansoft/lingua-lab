@@ -34,3 +34,18 @@ test('reports specific changed content when counts stay the same', () => {
   const changes = describeContentChanges(before, after);
   expect(changes.some((c) => c.includes('Tab topics') && c.includes('cột title'))).toBe(true);
 });
+
+test('reports removed topic with related-content notice and hides its synonym removals', () => {
+  const before = clone();
+  const removed = before.topics[0];
+  const after = clone();
+  after.topics = after.topics.filter((t) => t.id !== removed.id);
+  after.synonyms = (after.synonyms ?? []).filter((s) => s.topicId !== removed.id);
+
+  const changes = describeContentChanges(before, after);
+  expect(changes).toContain(
+    `Tab topics: đã xoá topicId=${removed.id} "${removed.title}" (bao gồm nội dung liên quan: từ vựng, ngữ pháp, quiz, hội thoại, từ đồng nghĩa)`,
+  );
+  expect(changes.some((c) => c.startsWith('Tab synonyms: xóa') && c.includes(`topicId=${removed.id}`))).toBe(false);
+});
+

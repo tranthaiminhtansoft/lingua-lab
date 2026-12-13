@@ -93,7 +93,11 @@ export function describeContentChanges(
   const addedTopics = [...afterIds].filter((id) => !beforeIds.has(id));
   const removedTopics = [...beforeIds].filter((id) => !afterIds.has(id));
   for (const id of addedTopics) changes.push(`Tab topics: thêm dòng topicId=${id}`);
-  for (const id of removedTopics) changes.push(`Tab topics: xóa dòng topicId=${id}`);
+  for (const id of removedTopics) {
+    const topic = before.topics.find((item) => item.id === id);
+    const title = topic?.title ? ` "${topic.title}"` : '';
+    changes.push(`Tab topics: đã xoá topicId=${id}${title} (bao gồm nội dung liên quan: từ vựng, ngữ pháp, quiz, hội thoại, từ đồng nghĩa)`);
+  }
 
   const beforeTopics = indexBy(before.topics, (t) => t.id);
   const afterTopics = indexBy(after.topics, (t) => t.id);
@@ -135,10 +139,13 @@ export function describeContentChanges(
     }));
   }
 
+  const removedTopicIds = new Set(removedTopics);
+  const beforeSynonyms = (before.synonyms ?? []).filter((item) => !removedTopicIds.has(item.topicId));
+  const afterSynonyms = (after.synonyms ?? []).filter((item) => !removedTopicIds.has(item.topicId));
   changes.push(...summarizeListDiff({
     label: 'Tab synonyms',
-    before: before.synonyms ?? [],
-    after: after.synonyms ?? [],
+    before: beforeSynonyms,
+    after: afterSynonyms,
     key: (item) => `${item.groupId}__${item.topicId}__${item.term}`,
     describe: (item) => `groupId=${item.groupId}, topicId=${item.topicId}, term="${item.term.split('\n')[0]}"`,
   }));
