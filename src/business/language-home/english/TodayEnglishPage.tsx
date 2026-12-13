@@ -7,6 +7,7 @@ import {
 } from './services/englishContentApi';
 import type { EnglishContentCheckResult } from './services/englishContentApi';
 import type { EnglishTopic, TodayEnglishContext } from './content/todayEnglish';
+import type { EnglishContentBank } from './content/englishContentTypes';
 import { isTopicVisible, daysUntilAvailable } from './content/todayEnglish';
 import { getTopicTimeLimit } from './content/todayEnglish';
 import { useEnglishContent } from './content/englishContentStore';
@@ -15,6 +16,7 @@ import {
   getTopicProgress,
 } from './progress/englishProgress';
 import { getTopicProgressKeys } from './content/englishProgressKeys';
+import { getSynonymWord } from './content/englishContentFormat';
 import './todayEnglish.css';
 
 export function TodayEnglishPage() {
@@ -26,6 +28,7 @@ export function TodayEnglishPage() {
   const [isChecking, setIsChecking] = useState(false);
   const [today, setToday] = useState(() => new Date());
   const [selectedTopic, setSelectedTopic] = useState<EnglishTopic | null>(null);
+  const [lastCheckedAt, setLastCheckedAt] = useState(() => new Date());
 
   useEffect(() => {
     let active = true;
@@ -63,6 +66,11 @@ export function TodayEnglishPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgress(readProgress());
   }, [today]);
+
+  const synonymWords = useMemo(
+    () => (content.synonyms ?? []).map((item) => getSynonymWord(item.term)).filter(Boolean),
+    [content.synonyms],
+  );
 
   const availableTopicIds = useMemo(
     () => context?.topics.filter((topic) => isTopicAvailableApi(topic, today)).map((topic) => topic.id) ?? [],
@@ -105,6 +113,7 @@ export function TodayEnglishPage() {
     } catch { /* ignore */ }
     const result = await checkEnglishContentApi({ force: true });
     setCheckResult(result);
+    setLastCheckedAt(new Date());
     setIsChecking(false);
   }
 
@@ -155,6 +164,19 @@ export function TodayEnglishPage() {
           <p aria-live="polite" style={{ color: checkResult?.status === 'fallback' ? '#d32f2f' : 'inherit' }}>
             {describeCheckResult(checkResult, isChecking)}
           </p>
+          {(checkResult?.changes?.length ?? 0) > 0 && (
+            <div className="english-content-changes" aria-live="polite">
+              <strong>Chi tiết thay đổi</strong>
+              <ul>
+                {checkResult!.changes!.map((change, index) => <li key={`${change}-${index}`}>{change}</li>)}
+              </ul>
+            </div>
+          )}
+          <div className="english-content-update" aria-live="polite">
+            <strong>Nội dung hiện có</strong>
+            <p>{describeContentUpdate(content)}</p>
+            <span>Kiểm tra lúc {lastCheckedAt.toLocaleTimeString('vi-VN')}</span>
+          </div>
           <button
             className="english-today-button secondary"
             type="button"
@@ -175,7 +197,7 @@ export function TodayEnglishPage() {
         <div className="english-today-topic-grid">
           {context.topics.filter((topic) => isTopicVisible(topic, today)).map((topic) => {
             const available = isTopicAvailableApi(topic, today);
-            const keys = getTopicProgressKeys(topic);
+            const keys = getTopicProgressKeys(topic, synonymWords);
             const tp = getTopicProgress(progress, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
             return (
               <button
@@ -235,7 +257,7 @@ function describeCheckResult(
     case 'updated':
       return `Đã cập nhật nội dung lên bản ${result.version}.${warningText}`;
     case 'current':
-      return `Bạn đang dùng bản nội dung mới nhất.${warningText}`;
+      return `Không có gì để cập nhật.${warningText}`;
     case 'fallback':
       if (result.errors && result.errors.length > 0) {
         return `Lỗi dữ liệu: ${result.errors.join(' | ')}${warningText}`;
@@ -244,6 +266,13 @@ function describeCheckResult(
     case 'skipped':
       return `Vừa kiểm tra gần đây. Bấm để kiểm tra lại ngay.${warningText}`;
   }
+}
+
+function describeContentUpdate(content: EnglishContentBank): string {
+  const synonymRows = content.synonyms?.length ?? 0;
+  const vocabCount = content.topics.reduce((total, topic) => total + topic.vocab.length, 0);
+  const groupCount = new Set((content.synonyms ?? []).map((item) => item.groupId)).size;
+  return `Tab synonyms: ${synonymRows} dòng / ${groupCount} nhóm, hiển thị 4 cột trên giao diện trong mục “Top từ đồng nghĩa” (Từ, Phiên âm, Nghĩa, Ngữ cảnh). Từ vựng hôm nay hiển thị toàn bộ ${vocabCount} từ của các chủ đề.`;
 }
 
 function scoreClass(score: number): string {

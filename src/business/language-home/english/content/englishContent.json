@@ -11,151 +11,115 @@
       "endDate": "2026-12-31",
       "vocab": [
         {
-          "term": "Christmas",
+          "term": "Christmas (n)",
           "meaning": "(n) Giáng sinh",
-          "pronunciation": "/ˈkrɪsməs/",
-          "score": 0
+          "pronunciation": "/ˈkrɪsməs/"
         },
         {
-          "term": "gift",
-          "meaning": "(n) quà tặng",
-          "pronunciation": "/ɡɪft/",
-          "synonyms": "[Khi nói về món quà nói chung, nhất là quà Giáng sinh]\nI bought a small gift for my sister.\n(Tôi đã mua một món quà nhỏ cho em gái.)\n\n[Khi món quà được gói cẩn thận trong hộp hoặc giấy trang trí]\npresent - /ˈprezənt/ - (n) món quà (trang trọng hơn gift)",
-          "score": 0
-        },
-        {
-          "term": "decoration",
+          "term": "decoration (n)",
           "meaning": "(n) đồ trang trí",
-          "pronunciation": "/ˌdekəˈreɪʃən/",
-          "score": 0
+          "pronunciation": "/ˌdekəˈreɪʃən/"
         },
         {
-          "term": "festive",
+          "term": "festive (adj)",
           "meaning": "(adj) mang không khí lễ hội",
           "pronunciation": "/ˈfestɪv/",
-          "synonyms": "[Khi miêu tả không khí, ánh đèn hoặc đồ trang trí mang phong cách lễ hội]\nThe whole street looks festive with all the lights.\n(Cả con phố trông rực rỡ không khí lễ hội nhờ đèn trang trí.)\n\n[Khi nói về cả mùa lễ hội nói chung]\nfestive season - /ˈfestɪv ˈsiːzən/ - (n) mùa lễ hội",
-          "score": 0
+          "synonyms": "[Khi miêu tả không khí, ánh đèn hoặc đồ trang trí mang phong cách lễ hội]\nThe whole street looks festive with all the lights.\n(Cả con phố trông rực rỡ không khí lễ hội nhờ đèn trang trí.)\n\n[Khi nói về cả mùa lễ hội nói chung]\nfestive season - /ˈfestɪv ˈsiːzən/ - (n) mùa lễ hội"
         },
         {
-          "term": "gather",
-          "meaning": "(v) tụ họp",
-          "pronunciation": "/ˈɡæðər/",
-          "synonyms": "[Khi cả gia đình hoặc bạn bè tụ họp ở một nơi]\nThe whole family gathers at my grandparents' house.\n(Cả gia đình tụ họp ở nhà ông bà.)\n\n[Khi muốn nói “quây quần” thân mật hơn]\nget together - /ɡet təˈɡeðər/ - (phr v) quây quần, gặp gỡ",
-          "score": 0
-        },
-        {
-          "term": "family dinner",
+          "term": "family dinner (n)",
           "meaning": "(n) bữa tối gia đình",
-          "pronunciation": "/ˈfæməli ˈdɪnər/",
-          "score": 0
+          "pronunciation": "/ˈfæməli ˈdɪnər/"
         },
         {
-          "term": "carol",
+          "term": "carol (n)",
           "meaning": "(n) bài thánh ca",
-          "pronunciation": "/ˈkærəl/",
-          "score": 0
+          "pronunciation": "/ˈkærəl/"
         },
         {
-          "term": "celebrate",
+          "term": "celebrate (v)",
           "meaning": "(v) ăn mừng, tổ chức",
-          "pronunciation": "/ˈseləbreɪt/",
-          "score": 0
+          "pronunciation": "/ˈseləbreɪt/"
         },
         {
-          "term": "reindeer",
+          "term": "reindeer (n)",
           "meaning": "(n) tuần lộc",
-          "pronunciation": "/ˈreɪndɪr/",
-          "score": 0
+          "pronunciation": "/ˈreɪndɪr/"
         },
         {
-          "term": "ornament",
+          "term": "ornament (n)",
           "meaning": "(n) đồ trang trí",
-          "pronunciation": "/ˈɔːrnəmənt/",
-          "score": 0
+          "pronunciation": "/ˈɔːrnəmənt/"
         },
         {
-          "term": "Santa sack",
+          "term": "Santa sack (n)",
           "meaning": "(n) túi quà của ông già Noel",
-          "pronunciation": "/ˈsæntə sæk/",
-          "score": 0
+          "pronunciation": "/ˈsæntə sæk/"
         },
         {
-          "term": "sleigh",
+          "term": "sleigh (n)",
           "meaning": "(n) xe trượt tuyết",
-          "pronunciation": "/sleɪ/",
-          "score": 0
+          "pronunciation": "/sleɪ/"
         },
         {
-          "term": "elf",
+          "term": "elf (n)",
           "meaning": "(n) chú lùn giúp việc",
-          "pronunciation": "/elf/",
-          "score": 0
+          "pronunciation": "/elf/"
         },
         {
-          "term": "snowman",
+          "term": "snowman (n)",
           "meaning": "(n) người tuyết",
-          "pronunciation": "/ˈsnoʊmæn/",
-          "score": 0
+          "pronunciation": "/ˈsnoʊmæn/"
         },
         {
-          "term": "feast",
+          "term": "feast (n)",
           "meaning": "(n) bữa tiệc thịnh soạn",
-          "pronunciation": "/fiːst/",
-          "score": 0
+          "pronunciation": "/fiːst/"
         },
         {
-          "term": "chimney",
+          "term": "chimney (n)",
           "meaning": "(n) ống khói",
-          "pronunciation": "/ˈtʃɪmni/",
-          "score": 0
+          "pronunciation": "/ˈtʃɪmni/"
         },
         {
-          "term": "fireplace",
+          "term": "fireplace (n)",
           "meaning": "(n) lò sưởi",
-          "pronunciation": "/ˈfaɪərpleɪs/",
-          "score": 0
+          "pronunciation": "/ˈfaɪərpleɪs/"
         },
         {
-          "term": "scarf",
+          "term": "scarf (n)",
           "meaning": "(n) khăn quàng",
-          "pronunciation": "/skɑːrf/",
-          "score": 0
+          "pronunciation": "/skɑːrf/"
         },
         {
-          "term": "turkey",
+          "term": "turkey (n)",
           "meaning": "(n) gà tây",
-          "pronunciation": "/ˈtɜːrki/",
-          "score": 0
+          "pronunciation": "/ˈtɜːrki/"
         },
         {
-          "term": "mince pie",
+          "term": "mince pie (n)",
           "meaning": "(n) bánh nhân mứt",
-          "pronunciation": "/ˌmɪns ˈpaɪ/",
-          "score": 0
+          "pronunciation": "/ˌmɪns ˈpaɪ/"
         },
         {
-          "term": "gingerbread man",
+          "term": "gingerbread man (n)",
           "meaning": "(n) bánh quy gừng hình người",
-          "pronunciation": "/ˈdʒɪndʒərbred mæn/",
-          "score": 0
+          "pronunciation": "/ˈdʒɪndʒərbred mæn/"
         },
         {
-          "term": "yule log cake",
+          "term": "yule log cake (n)",
           "meaning": "(n) bánh khúc gỗ",
-          "pronunciation": "/juːl lɔːɡ keɪk/",
-          "score": 0
+          "pronunciation": "/juːl lɔːɡ keɪk/"
         },
         {
-          "term": "mulled wine",
+          "term": "mulled wine (n)",
           "meaning": "(n) rượu vang nóng",
-          "pronunciation": "/məld waɪn/",
-          "score": 0
+          "pronunciation": "/məld waɪn/"
         },
         {
-          "term": "Secret Santa",
+          "term": "Secret Santa (n)",
           "meaning": "(n) trò bốc thăm tặng quà",
-          "pronunciation": "/ˌsiːkrət ˈsæntə/",
-          "score": 0
+          "pronunciation": "/ˌsiːkrət ˈsæntə/"
         }
       ],
       "grammar": [
@@ -395,79 +359,55 @@
       "endDate": "2027-02-20",
       "vocab": [
         {
-          "term": "Tết",
+          "term": "Tết (n)",
           "meaning": "(n) Tết",
-          "pronunciation": "/tet/",
-          "score": 0
+          "pronunciation": "/tet/"
         },
         {
-          "term": "lucky money",
+          "term": "lucky money (n)",
           "meaning": "(n) lì xì",
           "pronunciation": "/ˈlʌki ˈmʌni/",
-          "synonyms": "[Khi nói về tiền mừng tuổi trong phong bao đỏ]\nChildren receive lucky money from their elders during Tết.\n(Trẻ em nhận tiền lì xì từ người lớn trong dịp Tết.)\n\n[Khi nhấn mạnh chính chiếc phong bao đỏ]\nred envelope - /ˌred ˈenvəloʊp/ - (n) phong bao lì xì",
-          "score": 0
+          "synonyms": "[Khi nói về tiền mừng tuổi trong phong bao đỏ]\nChildren receive lucky money from their elders during Tết.\n(Trẻ em nhận tiền lì xì từ người lớn trong dịp Tết.)\n\n[Khi nhấn mạnh chính chiếc phong bao đỏ]\nred envelope - /ˌred ˈenvəloʊp/ - (n) phong bao lì xì"
         },
         {
-          "term": "family reunion",
+          "term": "family reunion (n)",
           "meaning": "(n) đoàn viên",
-          "pronunciation": "/ˌfæməli riˈjuːniən/",
-          "score": 0
+          "pronunciation": "/ˌfæməli riˈjuːniən/"
         },
         {
-          "term": "ancestors",
-          "meaning": "(n) tổ tiên",
-          "pronunciation": "/ˈænsestərz/",
-          "synonyms": "[Khi nói về việc thờ cúng tổ tiên trong dịp Tết]\nWe light incense to honour our ancestors.\n(Chúng tôi thắp hương để tưởng nhớ tổ tiên.)\n\n[Khi nói về tổ tiên trong gia phả, văn phong trang trọng]\nforebears - /ˈfɔːrberz/ - (n) tổ tiên (ít dùng trong văn nói hằng ngày)",
-          "score": 0
-        },
-        {
-          "term": "incense",
+          "term": "incense (n)",
           "meaning": "(n) hương",
-          "pronunciation": "/ˈɪnsens/",
-          "score": 0
+          "pronunciation": "/ˈɪnsens/"
         },
         {
-          "term": "traditional food",
+          "term": "traditional food (n)",
           "meaning": "(n) đồ ăn truyền thống",
-          "pronunciation": "/trəˈdɪʃənəl fuːd/",
-          "score": 0
+          "pronunciation": "/trəˈdɪʃənəl fuːd/"
         },
         {
-          "term": "sticky rice cake",
+          "term": "sticky rice cake (n)",
           "meaning": "(n) bánh chưng",
-          "pronunciation": "/ˌstɪki ˈraɪs keɪk/",
-          "score": 0
+          "pronunciation": "/ˌstɪki ˈraɪs keɪk/"
         },
         {
-          "term": "visit relatives",
+          "term": "visit relatives (v)",
           "meaning": "(v) thăm họ hàng",
-          "pronunciation": "/ˌvɪzɪt ˈrelətɪvz/",
-          "score": 0
+          "pronunciation": "/ˌvɪzɪt ˈrelətɪvz/"
         },
         {
-          "term": "New Year wish",
+          "term": "New Year wish (n)",
           "meaning": "(n) lời chúc năm mới",
-          "pronunciation": "/ˌnuː jɪr wɪʃ/",
-          "score": 0
+          "pronunciation": "/ˌnuː jɪr wɪʃ/"
         },
         {
-          "term": "peach blossom",
+          "term": "peach blossom (n)",
           "meaning": "(n) hoa đào",
-          "pronunciation": "/piːtʃ ˈblɑːsəm/",
-          "score": 0
+          "pronunciation": "/piːtʃ ˈblɑːsəm/"
         },
         {
-          "term": "first visitor",
-          "meaning": "(n) người đến thăm đầu năm",
-          "pronunciation": "/ˌfɜːrst ˈvɪzɪtər/",
-          "synonyms": "[Khi nói về người đến thăm nhà đầu tiên trong năm mới]\nOur first visitor was my uncle, who brought a peach branch.\n(Người đến thăm nhà đầu tiên năm mới là chú tôi, người mang theo một cành đào.)\n\n[Tục xông đất ở Scotland, gần với tục first visitor của Việt Nam]\nfirst-foot - /ˈfɜːrst fʊt/ - (n) người xông đất",
-          "score": 0
-        },
-        {
-          "term": "red envelope",
+          "term": "red envelope (n)",
           "meaning": "(n) phong bao lì xì",
-          "pronunciation": "/ˌred ˈenvəloʊp/",
-          "score": 0
+          "pronunciation": "/ˌred ˈenvəloʊp/"
         }
       ],
       "grammar": [
@@ -675,79 +615,67 @@
       "endDate": "2027-02-16",
       "vocab": [
         {
-          "term": "Valentine’s Day",
+          "term": "Valentine’s Day (n)",
           "meaning": "(n) Ngày Valentine",
-          "pronunciation": "/ˈvæləntaɪnz deɪ/",
-          "score": 0
+          "pronunciation": "/ˈvæləntaɪnz deɪ/"
         },
         {
-          "term": "romantic",
+          "term": "romantic (adj)",
           "meaning": "(adj) lãng mạn",
-          "pronunciation": "/roʊˈmæntɪk/",
-          "score": 0
+          "pronunciation": "/roʊˈmæntɪk/"
         },
         {
-          "term": "bouquet",
+          "term": "bouquet (n)",
           "meaning": "(n) bó hoa",
           "pronunciation": "/buˈkeɪ/",
-          "synonyms": "[Khi nói về bó hoa tặng trong dịp Valentine]\nHe gave her a bouquet of red roses.\n(Anh ấy tặng cô ấy một bó hồng đỏ.)\n\n[Khi chỉ một bông hoa đơn lẻ]\nsingle rose - /ˈsɪŋɡəl roʊz/ - (n) một bông hồng",
-          "score": 0
+          "synonyms": "[Khi nói về bó hoa tặng trong dịp Valentine]\nHe gave her a bouquet of red roses.\n(Anh ấy tặng cô ấy một bó hồng đỏ.)\n\n[Khi chỉ một bông hoa đơn lẻ]\nsingle rose - /ˈsɪŋɡəl roʊz/ - (n) một bông hồng"
         },
         {
-          "term": "chocolate",
+          "term": "chocolate (n)",
           "meaning": "(n) sô cô la",
-          "pronunciation": "/ˈtʃɑːklət/",
-          "score": 0
+          "pronunciation": "/ˈtʃɑːklət/"
         },
         {
-          "term": "date",
+          "term": "date (n)",
           "meaning": "(n) cuộc hẹn",
-          "pronunciation": "/deɪt/",
-          "score": 0
+          "pronunciation": "/deɪt/"
         },
         {
-          "term": "surprise",
+          "term": "surprise (n)",
           "meaning": "(n) bất ngờ",
-          "pronunciation": "/sərˈpraɪz/",
-          "score": 0
+          "pronunciation": "/sərˈpraɪz/"
         },
         {
-          "term": "love letter",
+          "term": "love letter (n)",
           "meaning": "(n) thư tình",
-          "pronunciation": "/ˈlʌv ˌletər/",
-          "score": 0
+          "pronunciation": "/ˈlʌv ˌletər/"
         },
         {
-          "term": "propose",
+          "term": "propose (v)",
           "meaning": "(v) cầu hôn",
           "pronunciation": "/prəˈpoʊz/",
-          "synonyms": "[Khi nói về việc cầu hôn ai đó]\nHe proposed to her at the candlelit dinner.\n(Anh ấy cầu hôn cô ấy trong bữa tối dưới ánh nến.)\n\n[Khi nói về việc đính hôn sau khi được nhận lời]\nget engaged - /ɡet ɪnˈɡeɪdʒd/ - (phr v) đính hôn",
-          "score": 0
+          "synonyms": "[Khi nói về việc cầu hôn ai đó]\nHe proposed to her at the candlelit dinner.\n(Anh ấy cầu hôn cô ấy trong bữa tối dưới ánh nến.)\n\n[Khi nói về việc đính hôn sau khi được nhận lời]\nget engaged - /ɡet ɪnˈɡeɪdʒd/ - (phr v) đính hôn"
         },
         {
-          "term": "couple",
+          "term": "couple (n)",
           "meaning": "(n) cặp đôi",
-          "pronunciation": "/ˈkʌpəl/",
-          "score": 0
+          "pronunciation": "/ˈkʌpəl/"
         },
         {
-          "term": "candlelit dinner",
+          "term": "candlelit dinner (n)",
           "meaning": "(n) bữa tối dưới ánh nến",
-          "pronunciation": "/ˈkændəllɪt ˈdɪnər/",
-          "score": 0
+          "pronunciation": "/ˈkændəllɪt ˈdɪnər/"
         },
         {
-          "term": "anniversary",
+          "term": "anniversary (n)",
           "meaning": "(n) kỷ niệm",
-          "pronunciation": "/ˌænɪˈvɜːrsəri/",
-          "score": 0
+          "pronunciation": "/ˌænɪˈvɜːrsəri/"
         },
         {
-          "term": "affection",
+          "term": "affection (n)",
           "meaning": "(n) sự trìu mến",
           "pronunciation": "/əˈfekʃən/",
-          "synonyms": "[Khi nói về tình cảm trìu mến, dịu dàng]\nShe showed her affection with a handwritten card.\n(Cô ấy thể hiện sự trìu mến bằng một tấm thiệp viết tay.)\n\n[Khi nói về tình yêu sâu đậm hơn]\nlove - /lʌv/ - (n) tình yêu",
-          "score": 0
+          "synonyms": "[Khi nói về tình cảm trìu mến, dịu dàng]\nShe showed her affection with a handwritten card.\n(Cô ấy thể hiện sự trìu mến bằng một tấm thiệp viết tay.)\n\n[Khi nói về tình yêu sâu đậm hơn]\nlove - /lʌv/ - (n) tình yêu"
         }
       ],
       "grammar": [
@@ -955,79 +883,67 @@
       "endDate": "2027-01-03",
       "vocab": [
         {
-          "term": "New Year’s Day",
+          "term": "New Year’s Day (n)",
           "meaning": "(n) Ngày đầu năm mới",
-          "pronunciation": "/ˌnuː jɪrz ˈdeɪ/",
-          "score": 0
+          "pronunciation": "/ˌnuː jɪrz ˈdeɪ/"
         },
         {
-          "term": "resolution",
+          "term": "resolution (n)",
           "meaning": "(n) quyết tâm",
           "pronunciation": "/ˌrezəˈluːʃən/",
-          "synonyms": "[Khi nói về quyết tâm đặt ra cho năm mới]\nMy New Year's resolution is to read more books.\n(Quyết tâm năm mới của tôi là đọc nhiều sách hơn.)\n\n[Khi nói về việc giữ được quyết tâm đó]\nkeep a resolution - /kiːp ə ˌrezəˈluːʃən/ - (phr) giữ được quyết tâm",
-          "score": 0
+          "synonyms": "[Khi nói về quyết tâm đặt ra cho năm mới]\nMy New Year's resolution is to read more books.\n(Quyết tâm năm mới của tôi là đọc nhiều sách hơn.)\n\n[Khi nói về việc giữ được quyết tâm đó]\nkeep a resolution - /kiːp ə ˌrezəˈluːʃən/ - (phr) giữ được quyết tâm"
         },
         {
-          "term": "fresh start",
+          "term": "fresh start (n)",
           "meaning": "(n) khởi đầu mới",
-          "pronunciation": "/ˌfreʃ ˈstɑːrt/",
-          "score": 0
+          "pronunciation": "/ˌfreʃ ˈstɑːrt/"
         },
         {
-          "term": "goal",
+          "term": "goal (n)",
           "meaning": "(n) mục tiêu",
-          "pronunciation": "/ɡoʊl/",
-          "score": 0
+          "pronunciation": "/ɡoʊl/"
         },
         {
-          "term": "achieve",
+          "term": "achieve (v)",
           "meaning": "(v) đạt được",
-          "pronunciation": "/əˈtʃiːv/",
-          "score": 0
+          "pronunciation": "/əˈtʃiːv/"
         },
         {
-          "term": "habit",
+          "term": "habit (n)",
           "meaning": "(n) thói quen",
-          "pronunciation": "/ˈhæbɪt/",
-          "score": 0
+          "pronunciation": "/ˈhæbɪt/"
         },
         {
-          "term": "exercise",
+          "term": "exercise (v)",
           "meaning": "(v) tập thể dục",
-          "pronunciation": "/ˈeksərsaɪz/",
-          "score": 0
+          "pronunciation": "/ˈeksərsaɪz/"
         },
         {
-          "term": "save money",
+          "term": "save money (v)",
           "meaning": "(v) tiết kiệm",
-          "pronunciation": "/ˌseɪv ˈmʌni/",
-          "score": 0
+          "pronunciation": "/ˌseɪv ˈmʌni/"
         },
         {
-          "term": "countdown",
+          "term": "countdown (n)",
           "meaning": "(n) đếm ngược",
           "pronunciation": "/ˈkaʊntdaʊn/",
-          "synonyms": "[Khi nói về màn đếm ngược đón năm mới]\nWe watched the countdown on TV at midnight.\n(Chúng tôi xem màn đếm ngược trên TV lúc nửa đêm.)\n\n[Khi nói về màn bắn pháo hoa đêm giao thừa]\nfireworks display - /ˈfaɪərwɜːrks dɪˈspleɪ/ - (n) màn bắn pháo hoa",
-          "score": 0
+          "synonyms": "[Khi nói về màn đếm ngược đón năm mới]\nWe watched the countdown on TV at midnight.\n(Chúng tôi xem màn đếm ngược trên TV lúc nửa đêm.)\n\n[Khi nói về màn bắn pháo hoa đêm giao thừa]\nfireworks display - /ˈfaɪərwɜːrks dɪˈspleɪ/ - (n) màn bắn pháo hoa"
         },
         {
-          "term": "fireworks",
+          "term": "fireworks (n)",
           "meaning": "(n) pháo hoa",
-          "pronunciation": "/ˈfaɪərwɜːrks/",
-          "score": 0
+          "pronunciation": "/ˈfaɪərwɜːrks/"
         },
         {
-          "term": "toast",
+          "term": "toast (n)(v)",
           "meaning": "(n)(v) chúc mừng",
-          "pronunciation": "/toʊst/",
-          "score": 0
+          "pronunciation": "/toʊst/"
         },
         {
-          "term": "stick to",
+          "term": "stick to (v)",
           "meaning": "(v) kiên trì",
           "pronunciation": "/ˌstɪk ˈtuː/",
-          "synonyms": "[Khi nói về việc kiên trì với kế hoạch hoặc thói quen đã đặt ra]\nIt's hard to stick to a new habit after January.\n(Khó mà kiên trì với thói quen mới sau tháng Một.)\n\n[Khi nói về việc từ bỏ]\ngive up - /ɡɪv ʌp/ - (phr v) từ bỏ",
-          "score": 0
+          "synonyms": "[Khi nói về việc kiên trì với kế hoạch hoặc thói quen đã đặt ra]\nIt's hard to stick to a new habit after January.\n(Khó mà kiên trì với thói quen mới sau tháng Một.)\n\n[Khi nói về việc từ bỏ]\ngive up - /ɡɪv ʌp/ - (phr v) từ bỏ"
         }
       ],
       "grammar": [
@@ -1235,79 +1151,67 @@
       "endDate": "none",
       "vocab": [
         {
-          "term": "emotion",
+          "term": "emotion (n)",
           "meaning": "(n) cảm xúc",
-          "pronunciation": "/ɪˈmoʊʃən/",
-          "score": 0
+          "pronunciation": "/ɪˈmoʊʃən/"
         },
         {
-          "term": "anxiety",
+          "term": "anxiety (n)",
           "meaning": "(n) lo âu",
           "pronunciation": "/æŋˈzaɪəti/",
-          "synonyms": "[Khi nói về cảm giác lo âu kéo dài, không chỉ hồi hộp nhất thời]\nShe felt a wave of anxiety before the meeting.\n(Cô ấy cảm thấy một cơn lo âu trước cuộc họp.)\n\n[Khi chỉ sự hồi hộp nhẹ, thoáng qua]\nnervousness - /ˈnɜːrvəsnəs/ - (n) sự hồi hộp",
-          "score": 0
+          "synonyms": "[Khi nói về cảm giác lo âu kéo dài, không chỉ hồi hộp nhất thời]\nShe felt a wave of anxiety before the meeting.\n(Cô ấy cảm thấy một cơn lo âu trước cuộc họp.)\n\n[Khi chỉ sự hồi hộp nhẹ, thoáng qua]\nnervousness - /ˈnɜːrvəsnəs/ - (n) sự hồi hộp"
         },
         {
-          "term": "habit",
+          "term": "habit (n)",
           "meaning": "(n) thói quen",
-          "pronunciation": "/ˈhæbɪt/",
-          "score": 0
+          "pronunciation": "/ˈhæbɪt/"
         },
         {
-          "term": "motivation",
+          "term": "motivation (n)",
           "meaning": "(n) động lực",
-          "pronunciation": "/ˌmoʊtəˈveɪʃən/",
-          "score": 0
+          "pronunciation": "/ˌmoʊtəˈveɪʃən/"
         },
         {
-          "term": "mindset",
+          "term": "mindset (n)",
           "meaning": "(n) tư duy",
-          "pronunciation": "/ˈmaɪndset/",
-          "score": 0
+          "pronunciation": "/ˈmaɪndset/"
         },
         {
-          "term": "trigger",
+          "term": "trigger (n)(v)",
           "meaning": "(n)(v) kích hoạt",
           "pronunciation": "/ˈtrɪɡər/",
-          "synonyms": "[Khi nói về tác nhân kích hoạt một cảm xúc hoặc phản ứng]\nLoud noises are a common trigger for my anxiety.\n(Tiếng ồn lớn là tác nhân kích hoạt lo âu thường gặp của tôi.)\n\n[Khi dùng như động từ với nghĩa gây ra]\nset off - /set ɔːf/ - (phr v) kích hoạt, gây ra",
-          "score": 0
+          "synonyms": "[Khi nói về tác nhân kích hoạt một cảm xúc hoặc phản ứng]\nLoud noises are a common trigger for my anxiety.\n(Tiếng ồn lớn là tác nhân kích hoạt lo âu thường gặp của tôi.)\n\n[Khi dùng như động từ với nghĩa gây ra]\nset off - /set ɔːf/ - (phr v) kích hoạt, gây ra"
         },
         {
-          "term": "coping mechanism",
+          "term": "coping mechanism (n)",
           "meaning": "(n) cơ chế đối phó",
-          "pronunciation": "/ˈkoʊpɪŋ ˈmekəˌnɪzəm/",
-          "score": 0
+          "pronunciation": "/ˈkoʊpɪŋ ˈmekəˌnɪzəm/"
         },
         {
-          "term": "resilience",
+          "term": "resilience (n)",
           "meaning": "(n) khả năng phục hồi",
           "pronunciation": "/rɪˈzɪliəns/",
-          "synonyms": "[Khi nói về khả năng đứng dậy sau khó khăn]\nResilience helps us recover from setbacks.\n(Khả năng phục hồi giúp chúng ta vượt qua thất bại.)\n\n[Khi nói về việc phục hồi sau một cú sốc cụ thể]\nbounce back - /baʊns bæk/ - (phr v) phục hồi, đứng dậy",
-          "score": 0
+          "synonyms": "[Khi nói về khả năng đứng dậy sau khó khăn]\nResilience helps us recover from setbacks.\n(Khả năng phục hồi giúp chúng ta vượt qua thất bại.)\n\n[Khi nói về việc phục hồi sau một cú sốc cụ thể]\nbounce back - /baʊns bæk/ - (phr v) phục hồi, đứng dậy"
         },
         {
-          "term": "empathy",
+          "term": "empathy (n)",
           "meaning": "(n) đồng cảm",
-          "pronunciation": "/ˈempəθi/",
-          "score": 0
+          "pronunciation": "/ˈempəθi/"
         },
         {
-          "term": "burnout",
+          "term": "burnout (n)",
           "meaning": "(n) kiệt sức",
-          "pronunciation": "/ˈbɜːrnaʊt/",
-          "score": 0
+          "pronunciation": "/ˈbɜːrnaʊt/"
         },
         {
-          "term": "self-talk",
+          "term": "self-talk (n)",
           "meaning": "(n) đối thoại với bản thân",
-          "pronunciation": "/ˌself ˈtɔːk/",
-          "score": 0
+          "pronunciation": "/ˌself ˈtɔːk/"
         },
         {
-          "term": "mindfulness",
+          "term": "mindfulness (n)",
           "meaning": "(n) chánh niệm",
-          "pronunciation": "/ˈmaɪndfəlnəs/",
-          "score": 0
+          "pronunciation": "/ˈmaɪndfəlnəs/"
         }
       ],
       "grammar": [
@@ -1516,119 +1420,77 @@
       "theme": "weekend",
       "vocab": [
         {
-          "term": "Church",
+          "term": "Church (n)",
           "meaning": "(n) Giáo hội",
           "pronunciation": "/tʃɜːrtʃ/",
-          "synonyms": "[Mang nghĩa Giáo hội / Giáo xứ]\nShe converted to the Catholic Church.\n\n[Mang nghĩa là Nhà Thờ]\nSometimes I also go to Mass at Ben Cat Church near my house\n\n[Khi nhấn mạnh cộng đồng người dân trong xứ đạo]\nParish - /ˈperɪʃ/ - (n) Giáo xứ (đơn vị hành chính & cộng đoàn giáo dân địa phương)\n\n[Khi nhấn mạnh là nhà thờ lớn nhất thành phố hay còn gọi là nhà thờ Chánh Toà]\nNotre-Dame Cathedral - /ˌnoʊtrə ˈdeɪm kəˈθiːdrəl/ - Nhà thờ Đức Bà",
-          "score": 0
+          "synonyms": "[Mang nghĩa Giáo hội / Giáo xứ]\nShe converted to the Catholic Church.\n\n[Mang nghĩa là Nhà Thờ]\nSometimes I also go to Mass at Ben Cat Church near my house\n\n[Khi nhấn mạnh cộng đồng người dân trong xứ đạo]\nParish - /ˈperɪʃ/ - (n) Giáo xứ (đơn vị hành chính & cộng đoàn giáo dân địa phương)\n\n[Khi nhấn mạnh là nhà thờ lớn nhất thành phố hay còn gọi là nhà thờ Chánh Toà]\nNotre-Dame Cathedral - /ˌnoʊtrə ˈdeɪm kəˈθiːdrəl/ - Nhà thờ Đức Bà"
         },
         {
-          "term": "Catholic",
-          "meaning": "(n)(a) người theo / thuộc về Công Giáo",
-          "pronunciation": "/ˈkæθlɪk/",
-          "synonyms": "[Khi không rõ nhánh đạo]\nChristian - /ˈkrɪstʃən/ - (n)(a) người theo / thuộc về đạo Chúa (có thể dùng chung cho Tin Lành)\n\n[Theo đạo từ khi còn nằm trong nôi]\ncradle Catholic - /ˈkreɪdl ˈkæθlɪk/\n\n[Tân tòng (người mới theo đạo nhưng đã hoàn tất việc học đạo)]\nconverted Catholic - /kənˈvɜːrtɪd ˈkæθlɪk/",
-          "score": 0
-        },
-        {
-          "term": "Catechumen",
+          "term": "Catechumen (n)",
           "meaning": "(n) Dự tòng (người đang học để theo đạo)",
-          "pronunciation": "/ˌkætəˈkjuːmən/",
-          "score": 0
+          "pronunciation": "/ˌkætəˈkjuːmən/"
         },
         {
-          "term": "Protestant",
+          "term": "Protestant (n)(a)",
           "meaning": "(n)(a) người theo / thuộc về Tin Lành",
-          "pronunciation": "/ˈprɑːtɪstənt/",
-          "score": 0
+          "pronunciation": "/ˈprɑːtɪstənt/"
         },
         {
-          "term": "Bible",
-          "meaning": "sách Kinh Thánh",
-          "pronunciation": "/ˈbaɪbl/",
-          "score": 0
+          "term": "Bible (n)",
+          "meaning": "(n) sách Kinh Thánh",
+          "pronunciation": "/ˈbaɪbl/"
         },
         {
-          "term": "The Body of Christ",
-          "meaning": "Mình Thánh Chúa Kitô",
-          "pronunciation": "/ðə ˈbɑːdi əv kraɪst/",
-          "score": 0
+          "term": "The Body of Christ (n)",
+          "meaning": "(n) Mình Thánh Chúa Kitô",
+          "pronunciation": "/ðə ˈbɑːdi əv kraɪst/"
         },
         {
-          "term": "Rosary",
-          "meaning": "Chuỗi Mân Côi",
+          "term": "Rosary (n)",
+          "meaning": "(n) Chuỗi Mân Côi",
           "pronunciation": "/ˈroʊzəri/",
-          "synonyms": "[Lần hạt]\npray the Rosary",
-          "score": 0
+          "synonyms": "[Lần hạt]\npray the Rosary"
         },
         {
-          "term": "Holy water",
-          "meaning": "nước thánh",
-          "pronunciation": "/ˈhoʊli ˈwɔːtər/",
-          "score": 0
+          "term": "Holy water (n)",
+          "meaning": "(n) nước thánh",
+          "pronunciation": "/ˈhoʊli ˈwɔːtər/"
         },
         {
-          "term": "choir",
-          "meaning": "ca đoàn",
-          "pronunciation": "/ˈkwaɪər/",
-          "score": 0
+          "term": "choir (n)",
+          "meaning": "(n) ca đoàn",
+          "pronunciation": "/ˈkwaɪər/"
         },
         {
-          "term": "altar server",
-          "meaning": "Lễ Sinh",
-          "pronunciation": "/ˈɔːltər ˈsɜːrvər/",
-          "synonyms": "[Ám chỉ các bé trai Lễ Sinh]\naltar boy - /ˈɔːltər bɔɪ/ - Lễ Sinh nam",
-          "score": 0
+          "term": "make the Sign of the Cross (phr v)",
+          "meaning": "(phr v) làm dấu Thánh Giá",
+          "pronunciation": "/meɪk ðə saɪn əv ðə krɔːs/"
         },
         {
-          "term": "make the Sign of the Cross",
-          "meaning": "làm dấu Thánh Giá",
-          "pronunciation": "/meɪk ðə saɪn əv ðə krɔːs/",
-          "score": 0
-        },
-        {
-          "term": "drop my child off at catechism",
-          "meaning": "chở con tôi đi học giáo lý",
+          "term": "drop my child off at catechism (phr v)",
+          "meaning": "(phr v) chở con tôi đi học giáo lý",
           "pronunciation": "/drɑːp maɪ tʃaɪld ɔːf ət ˈkætəkɪzəm/",
-          "synonyms": "[Kể về thói quen hằng tuần]\nI drop my kid off at catechism, and then I go to the market\n(Tôi chở con đi học giáo lý rồi sau đó tôi đi chợ)\n\n[Mới làm xong cách đây vài phút]\nI've just taken my child to catechism\n(Tôi vừa mới đưa con tôi đi học giáo lý)",
-          "score": 0
+          "synonyms": "[Kể về thói quen hằng tuần]\nI drop my kid off at catechism, and then I go to the market\n(Tôi chở con đi học giáo lý rồi sau đó tôi đi chợ)\n\n[Mới làm xong cách đây vài phút]\nI've just taken my child to catechism\n(Tôi vừa mới đưa con tôi đi học giáo lý)"
         },
         {
-          "term": "go to church",
-          "meaning": "đi lễ Công Giáo",
-          "pronunciation": "/ɡoʊ tə tʃɜːrtʃ/",
-          "synonyms": "[Dùng với người cùng Công Giáo]\ngo to Mass (lưu ý phải viết hoa để tránh phân biệt với đời sống, khoa học)",
-          "score": 0
+          "term": "go to Confession (phr v)",
+          "meaning": "(phr v) đi xưng tội",
+          "pronunciation": "/ɡoʊ tə kənˈfeʃn/"
         },
         {
-          "term": "go to Confession",
-          "meaning": "đi xưng tội",
-          "pronunciation": "/ɡoʊ tə kənˈfeʃn/",
-          "score": 0
+          "term": "go up for Communion (phr v)",
+          "meaning": "(phr v) đi lên rước lễ",
+          "pronunciation": "/ɡoʊ ʌp fɔːr kəˈmjuːnjən/"
         },
         {
-          "term": "go up for Communion",
-          "meaning": "đi lên rước lễ",
-          "pronunciation": "/ɡoʊ ʌp fɔːr kəˈmjuːnjən/",
-          "score": 0
+          "term": "go to Adoration (phr v)",
+          "meaning": "(phr v) đi chầu Thánh Thể",
+          "pronunciation": "/ɡoʊ tə ˌædəˈreɪʃn/"
         },
         {
-          "term": "go to Adoration",
-          "meaning": "đi chầu Thánh Thể",
-          "pronunciation": "/ɡoʊ tə ˌædəˈreɪʃn/",
-          "score": 0
-        },
-        {
-          "term": "say grace",
-          "meaning": "đọc kinh trước bữa ăn",
-          "pronunciation": "/seɪ ɡreɪs/",
-          "score": 0
-        },
-        {
-          "term": "works of mercy",
-          "meaning": "việc bác ái",
-          "pronunciation": "/wɜːrks əv ˈmɜːrsi/",
-          "synonyms": "[Sử dụng chung trong xã hội]\ndo charity work - /duː ˈtʃærəti wɜːrk/ - việc từ thiện",
-          "score": 0
+          "term": "say grace (phr v)",
+          "meaning": "(phr v) đọc kinh trước bữa ăn",
+          "pronunciation": "/seɪ ɡreɪs/"
         }
       ],
       "grammar": [
@@ -1874,79 +1736,67 @@
       "theme": "weekend",
       "vocab": [
         {
-          "term": "market",
+          "term": "market (n)",
           "meaning": "(n) chợ",
           "pronunciation": "/ˈmɑːrkɪt/",
-          "synonyms": "[Khi dùng trong chủ đề \"Weekend market shopping\"]\nMarket is a useful word in this topic.\n(Chợ là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"market\" naturally in a short sentence about weekend market shopping.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Weekend market shopping\"]\nMarket is a useful word in this topic.\n(Chợ là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"market\" naturally in a short sentence about weekend market shopping."
         },
         {
-          "term": "fresh",
+          "term": "fresh (adj)",
           "meaning": "(adj) tươi",
           "pronunciation": "/freʃ/",
-          "synonyms": "[Khi dùng trong chủ đề \"Weekend market shopping\"]\nFresh is a useful word in this topic.\n(Tươi là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"fresh\" naturally in a short sentence about weekend market shopping.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Weekend market shopping\"]\nFresh is a useful word in this topic.\n(Tươi là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"fresh\" naturally in a short sentence about weekend market shopping."
         },
         {
-          "term": "bargain",
+          "term": "bargain (n)",
           "meaning": "(n) món hời",
           "pronunciation": "/ˈbɑːrɡən/",
-          "synonyms": "[Khi dùng trong chủ đề \"Weekend market shopping\"]\nBargain is a useful word in this topic.\n(Món hời là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"bargain\" naturally in a short sentence about weekend market shopping.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Weekend market shopping\"]\nBargain is a useful word in this topic.\n(Món hời là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"bargain\" naturally in a short sentence about weekend market shopping."
         },
         {
-          "term": "vendor",
+          "term": "vendor (n)",
           "meaning": "(n) người bán hàng",
-          "pronunciation": "/ˈvendər/",
-          "score": 0
+          "pronunciation": "/ˈvendər/"
         },
         {
-          "term": "weigh",
+          "term": "weigh (n)",
           "meaning": "(n) cân",
-          "pronunciation": "/weɪ/",
-          "score": 0
+          "pronunciation": "/weɪ/"
         },
         {
-          "term": "bag",
+          "term": "bag (n)",
           "meaning": "(n) túi",
-          "pronunciation": "/bæɡ/",
-          "score": 0
+          "pronunciation": "/bæɡ/"
         },
         {
-          "term": "reusable bag",
+          "term": "reusable bag (n)",
           "meaning": "(n) túi tái sử dụng",
-          "pronunciation": "/riˈjuːzəbəl bæɡ/",
-          "score": 0
+          "pronunciation": "/riˈjuːzəbəl bæɡ/"
         },
         {
-          "term": "receipt",
+          "term": "receipt (n)",
           "meaning": "(n) hoá đơn",
-          "pronunciation": "/rɪˈsiːt/",
-          "score": 0
+          "pronunciation": "/rɪˈsiːt/"
         },
         {
-          "term": "cash",
+          "term": "cash (n)",
           "meaning": "(n) tiền mặt",
-          "pronunciation": "/kæʃ/",
-          "score": 0
+          "pronunciation": "/kæʃ/"
         },
         {
-          "term": "loose change",
+          "term": "loose change (n)",
           "meaning": "(n) tiền lẻ",
-          "pronunciation": "/ˌluːs ˈtʃeɪndʒ/",
-          "score": 0
+          "pronunciation": "/ˌluːs ˈtʃeɪndʒ/"
         },
         {
-          "term": "stall",
+          "term": "stall (n)",
           "meaning": "(n) sạp hàng",
-          "pronunciation": "/stɔːl/",
-          "score": 0
+          "pronunciation": "/stɔːl/"
         },
         {
-          "term": "ripe",
+          "term": "ripe (adj)",
           "meaning": "(adj) chín",
-          "pronunciation": "/raɪp/",
-          "score": 0
+          "pronunciation": "/raɪp/"
         }
       ],
       "grammar": [
@@ -2155,79 +2005,67 @@
       "theme": "weekend",
       "vocab": [
         {
-          "term": "hang out",
+          "term": "hang out (v)",
           "meaning": "(v) đi chơi",
           "pronunciation": "/ˌhæŋ ˈaʊt/",
-          "synonyms": "[Khi dùng trong chủ đề \"Going out with friends\"]\nHang out is a useful word in this topic.\n(Đi chơi là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"hang out\" naturally in a short sentence about going out with friends.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Going out with friends\"]\nHang out is a useful word in this topic.\n(Đi chơi là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"hang out\" naturally in a short sentence about going out with friends."
         },
         {
-          "term": "café",
+          "term": "café (n)",
           "meaning": "(n) quán cà phê",
           "pronunciation": "/kæˈfeɪ/",
-          "synonyms": "[Khi dùng trong chủ đề \"Going out with friends\"]\nCafé is a useful word in this topic.\n(Quán cà phê là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"café\" naturally in a short sentence about going out with friends.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Going out with friends\"]\nCafé is a useful word in this topic.\n(Quán cà phê là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"café\" naturally in a short sentence about going out with friends."
         },
         {
-          "term": "cinema",
+          "term": "cinema (n)",
           "meaning": "(n) rạp chiếu phim",
           "pronunciation": "/ˈsɪnəmə/",
-          "synonyms": "[Khi dùng trong chủ đề \"Going out with friends\"]\nCinema is a useful word in this topic.\n(Rạp chiếu phim là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"cinema\" naturally in a short sentence about going out with friends.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Going out with friends\"]\nCinema is a useful word in this topic.\n(Rạp chiếu phim là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"cinema\" naturally in a short sentence about going out with friends."
         },
         {
-          "term": "meet up",
+          "term": "meet up (v)",
           "meaning": "(v) gặp nhau",
-          "pronunciation": "/ˌmiːt ˈʌp/",
-          "score": 0
+          "pronunciation": "/ˌmiːt ˈʌp/"
         },
         {
-          "term": "reservation",
+          "term": "reservation (n)",
           "meaning": "(n) đặt chỗ",
-          "pronunciation": "/ˌrezərˈveɪʃən/",
-          "score": 0
+          "pronunciation": "/ˌrezərˈveɪʃən/"
         },
         {
-          "term": "traffic",
+          "term": "traffic (n)",
           "meaning": "(n) giao thông",
-          "pronunciation": "/ˈtræfɪk/",
-          "score": 0
+          "pronunciation": "/ˈtræfɪk/"
         },
         {
-          "term": "running late",
+          "term": "running late (phrase)",
           "meaning": "(phrase) đang trễ giờ",
-          "pronunciation": "/ˌrʌnɪŋ ˈleɪt/",
-          "score": 0
+          "pronunciation": "/ˌrʌnɪŋ ˈleɪt/"
         },
         {
-          "term": "split the tab",
+          "term": "split the tab (n)",
           "meaning": "(n) chia hoá đơn",
-          "pronunciation": "/ˌsplɪt ðə ˈtæb/",
-          "score": 0
+          "pronunciation": "/ˌsplɪt ðə ˈtæb/"
         },
         {
-          "term": "taxi",
+          "term": "taxi (n)",
           "meaning": "(n) taxi",
-          "pronunciation": "/ˈtæksi/",
-          "score": 0
+          "pronunciation": "/ˈtæksi/"
         },
         {
-          "term": "catch a movie",
+          "term": "catch a movie (v)",
           "meaning": "(v) xem phim",
-          "pronunciation": "/ˌkætʃ ə ˈmuːvi/",
-          "score": 0
+          "pronunciation": "/ˌkætʃ ə ˈmuːvi/"
         },
         {
-          "term": "rain check",
+          "term": "rain check (v)",
           "meaning": "(v) dời lịch",
-          "pronunciation": "/ˈreɪn tʃek/",
-          "score": 0
+          "pronunciation": "/ˈreɪn tʃek/"
         },
         {
-          "term": "turn up",
+          "term": "turn up (v)",
           "meaning": "(v) đến",
-          "pronunciation": "/ˌtɜːrn ˈʌp/",
-          "score": 0
+          "pronunciation": "/ˌtɜːrn ˈʌp/"
         }
       ],
       "grammar": [
@@ -2436,79 +2274,67 @@
       "theme": "weekend",
       "vocab": [
         {
-          "term": "sleep in",
+          "term": "sleep in (v)",
           "meaning": "(v) ngủ nướng",
           "pronunciation": "/ˌsliːp ˈɪn/",
-          "synonyms": "[Khi dùng trong chủ đề \"Rest and recharge at home\"]\nSleep in is a useful word in this topic.\n(Ngủ nướng là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"sleep in\" naturally in a short sentence about rest and recharge at home.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Rest and recharge at home\"]\nSleep in is a useful word in this topic.\n(Ngủ nướng là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"sleep in\" naturally in a short sentence about rest and recharge at home."
         },
         {
-          "term": "unwind",
+          "term": "unwind (v)",
           "meaning": "(v) thư giãn",
           "pronunciation": "/ʌnˈwaɪnd/",
-          "synonyms": "[Khi dùng trong chủ đề \"Rest and recharge at home\"]\nUnwind is a useful word in this topic.\n(Thư giãn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"unwind\" naturally in a short sentence about rest and recharge at home.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Rest and recharge at home\"]\nUnwind is a useful word in this topic.\n(Thư giãn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"unwind\" naturally in a short sentence about rest and recharge at home."
         },
         {
-          "term": "nap",
+          "term": "nap (n)",
           "meaning": "(n) ngủ trưa",
           "pronunciation": "/næp/",
-          "synonyms": "[Khi dùng trong chủ đề \"Rest and recharge at home\"]\nNap is a useful word in this topic.\n(Ngủ trưa là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"nap\" naturally in a short sentence about rest and recharge at home.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Rest and recharge at home\"]\nNap is a useful word in this topic.\n(Ngủ trưa là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"nap\" naturally in a short sentence about rest and recharge at home."
         },
         {
-          "term": "recharge",
+          "term": "recharge (v)",
           "meaning": "(v) nạp năng lượng",
-          "pronunciation": "/ˌriːˈtʃɑːrdʒ/",
-          "score": 0
+          "pronunciation": "/ˌriːˈtʃɑːrdʒ/"
         },
         {
-          "term": "pajamas",
+          "term": "pajamas (n)",
           "meaning": "(n) đồ ngủ",
-          "pronunciation": "/pəˈdʒɑːməz/",
-          "score": 0
+          "pronunciation": "/pəˈdʒɑːməz/"
         },
         {
-          "term": "cozy",
+          "term": "cozy (adj)",
           "meaning": "(adj) ấm cúng",
-          "pronunciation": "/ˈkoʊzi/",
-          "score": 0
+          "pronunciation": "/ˈkoʊzi/"
         },
         {
-          "term": "no alarm",
+          "term": "no alarm (phrase)",
           "meaning": "(phrase) không đặt báo thức",
-          "pronunciation": "/ˌnoʊ əˈlɑːrm/",
-          "score": 0
+          "pronunciation": "/ˌnoʊ əˈlɑːrm/"
         },
         {
-          "term": "binge-watch",
+          "term": "binge-watch (n)",
           "meaning": "(n) xem liên tục",
-          "pronunciation": "/ˈbɪndʒ wɑːtʃ/",
-          "score": 0
+          "pronunciation": "/ˈbɪndʒ wɑːtʃ/"
         },
         {
-          "term": "lazy",
+          "term": "lazy (adj)",
           "meaning": "(adj) lười",
-          "pronunciation": "/ˈleɪzi/",
-          "score": 0
+          "pronunciation": "/ˈleɪzi/"
         },
         {
-          "term": "downtime",
+          "term": "downtime (n)",
           "meaning": "(n) thời gian nghỉ",
-          "pronunciation": "/ˈdaʊntaɪm/",
-          "score": 0
+          "pronunciation": "/ˈdaʊntaɪm/"
         },
         {
-          "term": "take a break",
+          "term": "take a break (v)",
           "meaning": "(v) nghỉ ngơi",
-          "pronunciation": "/ˌteɪk ə ˈbreɪk/",
-          "score": 0
+          "pronunciation": "/ˌteɪk ə ˈbreɪk/"
         },
         {
-          "term": "screen time",
+          "term": "screen time (n)",
           "meaning": "(n) thời gian dùng màn hình",
-          "pronunciation": "/ˈskriːn taɪm/",
-          "score": 0
+          "pronunciation": "/ˈskriːn taɪm/"
         }
       ],
       "grammar": [
@@ -2717,79 +2543,67 @@
       "theme": "weekend",
       "vocab": [
         {
-          "term": "chore",
+          "term": "chore (n)",
           "meaning": "(n) việc nhà",
           "pronunciation": "/tʃɔːr/",
-          "synonyms": "[Khi dùng trong chủ đề \"Household chores and cleaning\"]\nChore is a useful word in this topic.\n(Việc nhà là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"chore\" naturally in a short sentence about household chores and cleaning.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Household chores and cleaning\"]\nChore is a useful word in this topic.\n(Việc nhà là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"chore\" naturally in a short sentence about household chores and cleaning."
         },
         {
-          "term": "laundry",
+          "term": "laundry (v)",
           "meaning": "(v) giặt đồ",
           "pronunciation": "/ˈlɔːndri/",
-          "synonyms": "[Khi dùng trong chủ đề \"Household chores and cleaning\"]\nLaundry is a useful word in this topic.\n(Giặt đồ là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"laundry\" naturally in a short sentence about household chores and cleaning.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Household chores and cleaning\"]\nLaundry is a useful word in this topic.\n(Giặt đồ là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"laundry\" naturally in a short sentence about household chores and cleaning."
         },
         {
-          "term": "dishes",
+          "term": "dishes (v)",
           "meaning": "(v) rửa bát",
           "pronunciation": "/ˈdɪʃɪz/",
-          "synonyms": "[Khi dùng trong chủ đề \"Household chores and cleaning\"]\nDishes is a useful word in this topic.\n(Rửa bát là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"dishes\" naturally in a short sentence about household chores and cleaning.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Household chores and cleaning\"]\nDishes is a useful word in this topic.\n(Rửa bát là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"dishes\" naturally in a short sentence about household chores and cleaning."
         },
         {
-          "term": "vacuum",
+          "term": "vacuum (v)",
           "meaning": "(v) hút bụi",
-          "pronunciation": "/ˈvækjuːm/",
-          "score": 0
+          "pronunciation": "/ˈvækjuːm/"
         },
         {
-          "term": "tidy up",
+          "term": "tidy up (v)",
           "meaning": "(v) dọn dẹp",
-          "pronunciation": "/ˌtaɪdi ˈʌp/",
-          "score": 0
+          "pronunciation": "/ˌtaɪdi ˈʌp/"
         },
         {
-          "term": "take out the trash",
+          "term": "take out the trash (v)",
           "meaning": "(v) đổ rác",
-          "pronunciation": "/ˌteɪk aʊt ðə ˈtræʃ/",
-          "score": 0
+          "pronunciation": "/ˌteɪk aʊt ðə ˈtræʃ/"
         },
         {
-          "term": "dust",
+          "term": "dust (v)",
           "meaning": "(v) lau bụi",
-          "pronunciation": "/dʌst/",
-          "score": 0
+          "pronunciation": "/dʌst/"
         },
         {
-          "term": "mop",
+          "term": "mop (v)",
           "meaning": "(v) lau nhà",
-          "pronunciation": "/mɑːp/",
-          "score": 0
+          "pronunciation": "/mɑːp/"
         },
         {
-          "term": "clean",
+          "term": "clean (n)",
           "meaning": "(n) dọn sạch",
-          "pronunciation": "/kliːn/",
-          "score": 0
+          "pronunciation": "/kliːn/"
         },
         {
-          "term": "declutter",
+          "term": "declutter (n)",
           "meaning": "(n) dọn đồ thừa",
-          "pronunciation": "/diːˈklʌtər/",
-          "score": 0
+          "pronunciation": "/diːˈklʌtər/"
         },
         {
-          "term": "fold the laundry",
+          "term": "fold the laundry (v)",
           "meaning": "(v) gấp đồ giặt",
-          "pronunciation": "/ˌfoʊld ðə ˈlɔːndri/",
-          "score": 0
+          "pronunciation": "/ˌfoʊld ðə ˈlɔːndri/"
         },
         {
-          "term": "sweep the floor",
+          "term": "sweep the floor (v)",
           "meaning": "(v) quét nhà",
-          "pronunciation": "/ˌswiːp ðə ˈflɔːr/",
-          "score": 0
+          "pronunciation": "/ˌswiːp ðə ˈflɔːr/"
         }
       ],
       "grammar": [
@@ -2999,79 +2813,67 @@
       "theme": "devops",
       "vocab": [
         {
-          "term": "incident",
+          "term": "incident (n)",
           "meaning": "(n) sự cố",
           "pronunciation": "/ˈɪnsɪdənt/",
-          "synonyms": "[Khi dùng trong chủ đề \"DevOps team meeting\"]\nIncident is a useful word in this topic.\n(Sự cố là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"incident\" naturally in a short sentence about devops team meeting.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"DevOps team meeting\"]\nIncident is a useful word in this topic.\n(Sự cố là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"incident\" naturally in a short sentence about devops team meeting."
         },
         {
-          "term": "rollback",
+          "term": "rollback (n)",
           "meaning": "(n) khôi phục phiên bản cũ",
           "pronunciation": "/ˈroʊlbæk/",
-          "synonyms": "[Khi dùng trong chủ đề \"DevOps team meeting\"]\nRollback is a useful word in this topic.\n(Khôi phục phiên bản cũ là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"rollback\" naturally in a short sentence about devops team meeting.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"DevOps team meeting\"]\nRollback is a useful word in this topic.\n(Khôi phục phiên bản cũ là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"rollback\" naturally in a short sentence about devops team meeting."
         },
         {
-          "term": "deployment",
+          "term": "deployment (n)",
           "meaning": "(n) triển khai",
           "pronunciation": "/dɪˈplɔɪmənt/",
-          "synonyms": "[Khi dùng trong chủ đề \"DevOps team meeting\"]\nDeployment is a useful word in this topic.\n(Triển khai là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"deployment\" naturally in a short sentence about devops team meeting.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"DevOps team meeting\"]\nDeployment is a useful word in this topic.\n(Triển khai là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"deployment\" naturally in a short sentence about devops team meeting."
         },
         {
-          "term": "pipeline",
+          "term": "pipeline (n)",
           "meaning": "(n) quy trình CI/CD",
-          "pronunciation": "/ˈpaɪplaɪn/",
-          "score": 0
+          "pronunciation": "/ˈpaɪplaɪn/"
         },
         {
-          "term": "outage",
+          "term": "outage (n)",
           "meaning": "(n) gián đoạn dịch vụ",
-          "pronunciation": "/ˈaʊtɪdʒ/",
-          "score": 0
+          "pronunciation": "/ˈaʊtɪdʒ/"
         },
         {
-          "term": "root cause",
+          "term": "root cause (n)",
           "meaning": "(n) nguyên nhân gốc",
-          "pronunciation": "/ˌruːt ˈkɔːz/",
-          "score": 0
+          "pronunciation": "/ˌruːt ˈkɔːz/"
         },
         {
-          "term": "monitoring",
+          "term": "monitoring (v)",
           "meaning": "(v) giám sát",
-          "pronunciation": "/ˈmɑːnɪtərɪŋ/",
-          "score": 0
+          "pronunciation": "/ˈmɑːnɪtərɪŋ/"
         },
         {
-          "term": "runbook",
+          "term": "runbook (n)",
           "meaning": "(n) tài liệu xử lý",
-          "pronunciation": "/ˈrʌnbʊk/",
-          "score": 0
+          "pronunciation": "/ˈrʌnbʊk/"
         },
         {
-          "term": "postmortem",
+          "term": "postmortem (n)",
           "meaning": "(n) đánh giá sau sự cố",
-          "pronunciation": "/ˌpoʊstˈmɔːrtəm/",
-          "score": 0
+          "pronunciation": "/ˌpoʊstˈmɔːrtəm/"
         },
         {
-          "term": "escalation",
+          "term": "escalation (v)",
           "meaning": "(v) leo thang sự cố",
-          "pronunciation": "/ˌeskəˈleɪʃən/",
-          "score": 0
+          "pronunciation": "/ˌeskəˈleɪʃən/"
         },
         {
-          "term": "on-call",
+          "term": "on-call (n)",
           "meaning": "(n) trực sự cố",
-          "pronunciation": "/ˌɑːn ˈkɔːl/",
-          "score": 0
+          "pronunciation": "/ˌɑːn ˈkɔːl/"
         },
         {
-          "term": "mitigation",
+          "term": "mitigation (n)",
           "meaning": "(n) biện pháp giảm thiểu",
-          "pronunciation": "/ˌmɪtɪˈɡeɪʃən/",
-          "score": 0
+          "pronunciation": "/ˌmɪtɪˈɡeɪʃən/"
         }
       ],
       "grammar": [
@@ -3280,79 +3082,67 @@
       "theme": "neighbor",
       "vocab": [
         {
-          "term": "good morning",
+          "term": "good morning (n)",
           "meaning": "(n) chào buổi sáng",
           "pronunciation": "/ɡʊd ˈmɔːrnɪŋ/",
-          "synonyms": "[Khi dùng trong chủ đề \"Morning greetings with neighbors\"]\nGood morning is a useful word in this topic.\n(Chào buổi sáng là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"good morning\" naturally in a short sentence about morning greetings with neighbors.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Morning greetings with neighbors\"]\nGood morning is a useful word in this topic.\n(Chào buổi sáng là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"good morning\" naturally in a short sentence about morning greetings with neighbors."
         },
         {
-          "term": "how’s it going",
+          "term": "how’s it going (n)",
           "meaning": "(n) dạo này thế nào",
           "pronunciation": "/ˌhaʊz ɪt ˈɡoʊɪŋ/",
-          "synonyms": "[Khi dùng trong chủ đề \"Morning greetings with neighbors\"]\nHow’s it going is a useful word in this topic.\n(Dạo này thế nào là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"how’s it going\" naturally in a short sentence about morning greetings with neighbors.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Morning greetings with neighbors\"]\nHow’s it going is a useful word in this topic.\n(Dạo này thế nào là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"how’s it going\" naturally in a short sentence about morning greetings with neighbors."
         },
         {
-          "term": "lovely weather",
+          "term": "lovely weather (n)",
           "meaning": "(n) thời tiết đẹp",
           "pronunciation": "/ˈlʌvli ˈweðər/",
-          "synonyms": "[Khi dùng trong chủ đề \"Morning greetings with neighbors\"]\nLovely weather is a useful word in this topic.\n(Thời tiết đẹp là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"lovely weather\" naturally in a short sentence about morning greetings with neighbors.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Morning greetings with neighbors\"]\nLovely weather is a useful word in this topic.\n(Thời tiết đẹp là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"lovely weather\" naturally in a short sentence about morning greetings with neighbors."
         },
         {
-          "term": "commute",
+          "term": "commute (n)",
           "meaning": "(n) đi lại hàng ngày",
-          "pronunciation": "/kəˈmjuːt/",
-          "score": 0
+          "pronunciation": "/kəˈmjuːt/"
         },
         {
-          "term": "catch up",
+          "term": "catch up (v)",
           "meaning": "(v) trò chuyện cập nhật",
-          "pronunciation": "/ˌkætʃ ˈʌp/",
-          "score": 0
+          "pronunciation": "/ˌkætʃ ˈʌp/"
         },
         {
-          "term": "have a good one",
+          "term": "have a good one (n)",
           "meaning": "(n) chúc một ngày tốt lành",
-          "pronunciation": "/ˌhæv ə ˈɡʊd wʌn/",
-          "score": 0
+          "pronunciation": "/ˌhæv ə ˈɡʊd wʌn/"
         },
         {
-          "term": "neighbor",
+          "term": "neighbor (n)",
           "meaning": "(n) hàng xóm",
-          "pronunciation": "/ˈneɪbər/",
-          "score": 0
+          "pronunciation": "/ˈneɪbər/"
         },
         {
-          "term": "small talk",
+          "term": "small talk (n)",
           "meaning": "(n) chuyện xã giao ngắn",
-          "pronunciation": "/ˈsmɔːl tɔːk/",
-          "score": 0
+          "pronunciation": "/ˈsmɔːl tɔːk/"
         },
         {
-          "term": "take care",
+          "term": "take care (n)",
           "meaning": "(n) giữ gìn sức khoẻ",
-          "pronunciation": "/ˌteɪk ˈker/",
-          "score": 0
+          "pronunciation": "/ˌteɪk ˈker/"
         },
         {
-          "term": "elevator",
+          "term": "elevator (n)",
           "meaning": "(n) thang máy",
-          "pronunciation": "/ˈeləveɪtər/",
-          "score": 0
+          "pronunciation": "/ˈeləveɪtər/"
         },
         {
-          "term": "front door",
+          "term": "front door (adj)",
           "meaning": "(adj) cửa chính",
-          "pronunciation": "/ˌfrʌnt ˈdɔːr/",
-          "score": 0
+          "pronunciation": "/ˌfrʌnt ˈdɔːr/"
         },
         {
-          "term": "have a nice day",
+          "term": "have a nice day (n)",
           "meaning": "(n) chúc ngày tốt lành",
-          "pronunciation": "/ˌhæv ə ˈnaɪs ˈdeɪ/",
-          "score": 0
+          "pronunciation": "/ˌhæv ə ˈnaɪs ˈdeɪ/"
         }
       ],
       "grammar": [
@@ -3561,79 +3351,67 @@
       "theme": "meals",
       "vocab": [
         {
-          "term": "breakfast",
+          "term": "breakfast (n)",
           "meaning": "(n) bữa sáng",
           "pronunciation": "/ˈbrekfəst/",
-          "synonyms": "[Khi dùng trong chủ đề \"Breakfast, lunch, and dinner\"]\nBreakfast is a useful word in this topic.\n(Bữa sáng là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"breakfast\" naturally in a short sentence about breakfast, lunch, and dinner.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Breakfast, lunch, and dinner\"]\nBreakfast is a useful word in this topic.\n(Bữa sáng là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"breakfast\" naturally in a short sentence about breakfast, lunch, and dinner."
         },
         {
-          "term": "lunch",
+          "term": "lunch (n)",
           "meaning": "(n) bữa trưa",
           "pronunciation": "/lʌntʃ/",
-          "synonyms": "[Khi dùng trong chủ đề \"Breakfast, lunch, and dinner\"]\nLunch is a useful word in this topic.\n(Bữa trưa là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"lunch\" naturally in a short sentence about breakfast, lunch, and dinner.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Breakfast, lunch, and dinner\"]\nLunch is a useful word in this topic.\n(Bữa trưa là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"lunch\" naturally in a short sentence about breakfast, lunch, and dinner."
         },
         {
-          "term": "dinner",
+          "term": "dinner (n)",
           "meaning": "(n) bữa tối",
           "pronunciation": "/ˈdɪnər/",
-          "synonyms": "[Khi dùng trong chủ đề \"Breakfast, lunch, and dinner\"]\nDinner is a useful word in this topic.\n(Bữa tối là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"dinner\" naturally in a short sentence about breakfast, lunch, and dinner.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Breakfast, lunch, and dinner\"]\nDinner is a useful word in this topic.\n(Bữa tối là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"dinner\" naturally in a short sentence about breakfast, lunch, and dinner."
         },
         {
-          "term": "portion",
+          "term": "portion (n)",
           "meaning": "(n) khẩu phần",
-          "pronunciation": "/ˈpɔːrʃən/",
-          "score": 0
+          "pronunciation": "/ˈpɔːrʃən/"
         },
         {
-          "term": "skip a meal",
+          "term": "skip a meal (v)",
           "meaning": "(v) bỏ bữa",
-          "pronunciation": "/ˌskɪp ə ˈmiːl/",
-          "score": 0
+          "pronunciation": "/ˌskɪp ə ˈmiːl/"
         },
         {
-          "term": "eat out",
+          "term": "eat out (v)",
           "meaning": "(v) ăn ngoài",
-          "pronunciation": "/ˌiːt ˈaʊt/",
-          "score": 0
+          "pronunciation": "/ˌiːt ˈaʊt/"
         },
         {
-          "term": "home-cooked",
+          "term": "home-cooked (adj)",
           "meaning": "(adj) nấu tại nhà",
-          "pronunciation": "/ˌhoʊm ˈkʊkt/",
-          "score": 0
+          "pronunciation": "/ˌhoʊm ˈkʊkt/"
         },
         {
-          "term": "leftovers",
+          "term": "leftovers (n)",
           "meaning": "(n) đồ ăn thừa",
-          "pronunciation": "/ˈleftoʊvərz/",
-          "score": 0
+          "pronunciation": "/ˈleftoʊvərz/"
         },
         {
-          "term": "balanced meal",
+          "term": "balanced meal (n)",
           "meaning": "(n) bữa ăn cân đối",
-          "pronunciation": "/ˌbælənst ˈmiːl/",
-          "score": 0
+          "pronunciation": "/ˌbælənst ˈmiːl/"
         },
         {
-          "term": "snack",
+          "term": "snack (n)",
           "meaning": "(n) bữa phụ",
-          "pronunciation": "/snæk/",
-          "score": 0
+          "pronunciation": "/snæk/"
         },
         {
-          "term": "bowl",
+          "term": "bowl (n)",
           "meaning": "(n) cái bát",
-          "pronunciation": "/boʊl/",
-          "score": 0
+          "pronunciation": "/boʊl/"
         },
         {
-          "term": "grilled",
+          "term": "grilled (adj)",
           "meaning": "(adj) món nướng",
-          "pronunciation": "/ɡrɪld/",
-          "score": 0
+          "pronunciation": "/ɡrɪld/"
         }
       ],
       "grammar": [
@@ -3841,79 +3619,67 @@
       "endDate": "none",
       "vocab": [
         {
-          "term": "energy level",
+          "term": "energy level (n)",
           "meaning": "(n) mức năng lượng",
           "pronunciation": "/ˈenərdʒi ˌlevəl/",
-          "synonyms": "[Khi dùng trong chủ đề \"Autumn routine & energy\"]\nEnergy level is a useful word in this topic.\n(Mức năng lượng là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"energy level\" naturally in a short sentence about autumn routine & energy.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Autumn routine & energy\"]\nEnergy level is a useful word in this topic.\n(Mức năng lượng là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"energy level\" naturally in a short sentence about autumn routine & energy."
         },
         {
-          "term": "get back into a routine",
+          "term": "get back into a routine (n)",
           "meaning": "(n) trở lại thói quen",
           "pronunciation": "/ɡet bæk ˈɪntu ə ruːˈtiːn/",
-          "synonyms": "[Khi dùng trong chủ đề \"Autumn routine & energy\"]\nGet back into a routine is a useful word in this topic.\n(Trở lại thói quen là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"get back into a routine\" naturally in a short sentence about autumn routine & energy.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Autumn routine & energy\"]\nGet back into a routine is a useful word in this topic.\n(Trở lại thói quen là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"get back into a routine\" naturally in a short sentence about autumn routine & energy."
         },
         {
-          "term": "wrap up warm",
+          "term": "wrap up warm (n)",
           "meaning": "(n) mặc ấm",
           "pronunciation": "/ˌræp ʌp ˈwɔːrm/",
-          "synonyms": "[Khi dùng trong chủ đề \"Autumn routine & energy\"]\nWrap up warm is a useful word in this topic.\n(Mặc ấm là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"wrap up warm\" naturally in a short sentence about autumn routine & energy.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Autumn routine & energy\"]\nWrap up warm is a useful word in this topic.\n(Mặc ấm là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"wrap up warm\" naturally in a short sentence about autumn routine & energy."
         },
         {
-          "term": "cozy",
+          "term": "cozy (adj)",
           "meaning": "(adj) ấm cúng",
-          "pronunciation": "/ˈkoʊzi/",
-          "score": 0
+          "pronunciation": "/ˈkoʊzi/"
         },
         {
-          "term": "daylight",
+          "term": "daylight (n)",
           "meaning": "(n) ánh sáng ban ngày",
-          "pronunciation": "/ˈdeɪlaɪt/",
-          "score": 0
+          "pronunciation": "/ˈdeɪlaɪt/"
         },
         {
-          "term": "schedule",
+          "term": "schedule (n)",
           "meaning": "(n) lịch trình",
-          "pronunciation": "/ˈskedʒuːl/",
-          "score": 0
+          "pronunciation": "/ˈskedʒuːl/"
         },
         {
-          "term": "stay active",
+          "term": "stay active (n)",
           "meaning": "(n) duy trì vận động",
-          "pronunciation": "/ˌsteɪ ˈæktɪv/",
-          "score": 0
+          "pronunciation": "/ˌsteɪ ˈæktɪv/"
         },
         {
-          "term": "mood",
+          "term": "mood (n)",
           "meaning": "(n) tâm trạng",
-          "pronunciation": "/muːd/",
-          "score": 0
+          "pronunciation": "/muːd/"
         },
         {
-          "term": "balanced",
+          "term": "balanced (adj)",
           "meaning": "(adj) cân bằng",
-          "pronunciation": "/ˈbælənst/",
-          "score": 0
+          "pronunciation": "/ˈbælənst/"
         },
         {
-          "term": "sunlight",
+          "term": "sunlight (n)",
           "meaning": "(n) ánh sáng mặt trời",
-          "pronunciation": "/ˈsʌnlaɪt/",
-          "score": 0
+          "pronunciation": "/ˈsʌnlaɪt/"
         },
         {
-          "term": "layer up",
+          "term": "layer up (n)",
           "meaning": "(n) mặc nhiều lớp",
-          "pronunciation": "/ˌleɪər ˈʌp/",
-          "score": 0
+          "pronunciation": "/ˌleɪər ˈʌp/"
         },
         {
-          "term": "seasonal",
+          "term": "seasonal (adj)",
           "meaning": "(adj) theo mùa",
-          "pronunciation": "/ˈsiːzənəl/",
-          "score": 0
+          "pronunciation": "/ˈsiːzənəl/"
         }
       ],
       "grammar": [
@@ -4121,79 +3887,67 @@
       "endDate": "none",
       "vocab": [
         {
-          "term": "on track",
+          "term": "on track (phrase)",
           "meaning": "(phrase) đúng tiến độ",
           "pronunciation": "/ˌɑːn ˈtræk/",
-          "synonyms": "[Khi dùng trong chủ đề \"Work update in English\"]\nOn track is a useful word in this topic.\n(Đúng tiến độ là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"on track\" naturally in a short sentence about work update in english.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Work update in English\"]\nOn track is a useful word in this topic.\n(Đúng tiến độ là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"on track\" naturally in a short sentence about work update in english."
         },
         {
-          "term": "blocker",
+          "term": "blocker (n)",
           "meaning": "(n) điểm chặn",
           "pronunciation": "/ˈblɑːkər/",
-          "synonyms": "[Khi dùng trong chủ đề \"Work update in English\"]\nBlocker is a useful word in this topic.\n(Điểm chặn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"blocker\" naturally in a short sentence about work update in english.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Work update in English\"]\nBlocker is a useful word in this topic.\n(Điểm chặn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"blocker\" naturally in a short sentence about work update in english."
         },
         {
-          "term": "hand off",
+          "term": "hand off (v)",
           "meaning": "(v) bàn giao",
           "pronunciation": "/ˌhænd ˈɔːf/",
-          "synonyms": "[Khi dùng trong chủ đề \"Work update in English\"]\nHand off is a useful word in this topic.\n(Bàn giao là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"hand off\" naturally in a short sentence about work update in english.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Work update in English\"]\nHand off is a useful word in this topic.\n(Bàn giao là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"hand off\" naturally in a short sentence about work update in english."
         },
         {
-          "term": "deadline",
+          "term": "deadline (n)",
           "meaning": "(n) hạn chót",
-          "pronunciation": "/ˈdedlaɪn/",
-          "score": 0
+          "pronunciation": "/ˈdedlaɪn/"
         },
         {
-          "term": "progress update",
+          "term": "progress update (n)",
           "meaning": "(n) cập nhật tiến độ",
-          "pronunciation": "/ˈprɑːɡres ˈʌpdeɪt/",
-          "score": 0
+          "pronunciation": "/ˈprɑːɡres ˈʌpdeɪt/"
         },
         {
-          "term": "dependency",
+          "term": "dependency (n)",
           "meaning": "(n) phụ thuộc",
-          "pronunciation": "/dɪˈpendənsi/",
-          "score": 0
+          "pronunciation": "/dɪˈpendənsi/"
         },
         {
-          "term": "prioritize",
+          "term": "prioritize (v)",
           "meaning": "(v) ưu tiên",
-          "pronunciation": "/praɪˈɔːrətaɪz/",
-          "score": 0
+          "pronunciation": "/praɪˈɔːrətaɪz/"
         },
         {
-          "term": "follow up",
+          "term": "follow up (v)",
           "meaning": "(v) theo dõi tiếp",
-          "pronunciation": "/ˌfɑːloʊ ˈʌp/",
-          "score": 0
+          "pronunciation": "/ˌfɑːloʊ ˈʌp/"
         },
         {
-          "term": "workload",
+          "term": "workload (n)",
           "meaning": "(n) khối lượng công việc",
-          "pronunciation": "/ˈwɜːrkloʊd/",
-          "score": 0
+          "pronunciation": "/ˈwɜːrkloʊd/"
         },
         {
-          "term": "scope creep",
+          "term": "scope creep (n)",
           "meaning": "(n) phình phạm vi",
-          "pronunciation": "/ˈskoʊp kriːp/",
-          "score": 0
+          "pronunciation": "/ˈskoʊp kriːp/"
         },
         {
-          "term": "milestone",
+          "term": "milestone (n)",
           "meaning": "(n) cột mốc",
-          "pronunciation": "/ˈmaɪlstoʊn/",
-          "score": 0
+          "pronunciation": "/ˈmaɪlstoʊn/"
         },
         {
-          "term": "bandwidth",
+          "term": "bandwidth (n)",
           "meaning": "(n) khả năng xử lý",
-          "pronunciation": "/ˈbændwɪdθ/",
-          "score": 0
+          "pronunciation": "/ˈbændwɪdθ/"
         }
       ],
       "grammar": [
@@ -4401,79 +4155,67 @@
       "endDate": "2026-11-30",
       "vocab": [
         {
-          "term": "deal",
+          "term": "deal (n)",
           "meaning": "(n) ưu đãi",
           "pronunciation": "/diːl/",
-          "synonyms": "[Khi dùng trong chủ đề \"Black Friday shopping\"]\nDeal is a useful word in this topic.\n(Ưu đãi là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"deal\" naturally in a short sentence about black friday shopping.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Black Friday shopping\"]\nDeal is a useful word in this topic.\n(Ưu đãi là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"deal\" naturally in a short sentence about black friday shopping."
         },
         {
-          "term": "discount",
+          "term": "discount (n)",
           "meaning": "(n) giảm giá",
           "pronunciation": "/ˈdɪskaʊnt/",
-          "synonyms": "[Khi dùng trong chủ đề \"Black Friday shopping\"]\nDiscount is a useful word in this topic.\n(Giảm giá là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"discount\" naturally in a short sentence about black friday shopping.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Black Friday shopping\"]\nDiscount is a useful word in this topic.\n(Giảm giá là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"discount\" naturally in a short sentence about black friday shopping."
         },
         {
-          "term": "worth it",
+          "term": "worth it (phrase)",
           "meaning": "(phrase) đáng giá",
           "pronunciation": "/ˌwɜːrθ ˈɪt/",
-          "synonyms": "[Khi dùng trong chủ đề \"Black Friday shopping\"]\nWorth it is a useful word in this topic.\n(Đáng giá là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"worth it\" naturally in a short sentence about black friday shopping.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Black Friday shopping\"]\nWorth it is a useful word in this topic.\n(Đáng giá là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"worth it\" naturally in a short sentence about black friday shopping."
         },
         {
-          "term": "bargain",
+          "term": "bargain (n)",
           "meaning": "(n) món hời",
-          "pronunciation": "/ˈbɑːrɡən/",
-          "score": 0
+          "pronunciation": "/ˈbɑːrɡən/"
         },
         {
-          "term": "checkout",
+          "term": "checkout (n)",
           "meaning": "(n) thanh toán",
-          "pronunciation": "/ˈtʃekaʊt/",
-          "score": 0
+          "pronunciation": "/ˈtʃekaʊt/"
         },
         {
-          "term": "limited offer",
+          "term": "limited offer (n)",
           "meaning": "(n) ưu đãi giới hạn",
-          "pronunciation": "/ˌlɪmɪtɪd ˈɔːfər/",
-          "score": 0
+          "pronunciation": "/ˌlɪmɪtɪd ˈɔːfər/"
         },
         {
-          "term": "compare prices",
+          "term": "compare prices (n)",
           "meaning": "(n) so sánh giá",
-          "pronunciation": "/kəmˌper ˈpraɪsɪz/",
-          "score": 0
+          "pronunciation": "/kəmˌper ˈpraɪsɪz/"
         },
         {
-          "term": "in stock",
+          "term": "in stock (phrase)",
           "meaning": "(phrase) còn hàng",
-          "pronunciation": "/ˌɪn ˈstɑːk/",
-          "score": 0
+          "pronunciation": "/ˌɪn ˈstɑːk/"
         },
         {
-          "term": "sold out",
+          "term": "sold out (phrase)",
           "meaning": "(phrase) hết hàng",
-          "pronunciation": "/ˌsoʊld ˈaʊt/",
-          "score": 0
+          "pronunciation": "/ˌsoʊld ˈaʊt/"
         },
         {
-          "term": "flash sale",
+          "term": "flash sale (n)",
           "meaning": "(n) ưu đãi chớp nhoáng",
-          "pronunciation": "/ˈflæʃ seɪl/",
-          "score": 0
+          "pronunciation": "/ˈflæʃ seɪl/"
         },
         {
-          "term": "impulse buy",
+          "term": "impulse buy (n)",
           "meaning": "(n) mua bốc đồng",
-          "pronunciation": "/ˈɪmpʌls baɪ/",
-          "score": 0
+          "pronunciation": "/ˈɪmpʌls baɪ/"
         },
         {
-          "term": "return policy",
+          "term": "return policy (adj)",
           "meaning": "(adj) chính sách đổi trả",
-          "pronunciation": "/rɪˈtɜːrn ˌpɑːləsi/",
-          "score": 0
+          "pronunciation": "/rɪˈtɜːrn ˌpɑːləsi/"
         }
       ],
       "grammar": [
@@ -4683,79 +4425,67 @@
       "theme": "devops",
       "vocab": [
         {
-          "term": "release window",
+          "term": "release window (n)",
           "meaning": "(n) cửa sổ phát hành",
           "pronunciation": "/rɪˈliːs ˈwɪndoʊ/",
-          "synonyms": "[Khi dùng trong chủ đề \"DevOps release planning\"]\nRelease window is a useful word in this topic.\n(Cửa sổ phát hành là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"release window\" naturally in a short sentence about devops release planning.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"DevOps release planning\"]\nRelease window is a useful word in this topic.\n(Cửa sổ phát hành là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"release window\" naturally in a short sentence about devops release planning."
         },
         {
-          "term": "code freeze",
+          "term": "code freeze (n)",
           "meaning": "(n) đóng băng mã nguồn",
           "pronunciation": "/ˌkoʊd ˈfriːz/",
-          "synonyms": "[Khi dùng trong chủ đề \"DevOps release planning\"]\nCode freeze is a useful word in this topic.\n(Đóng băng mã nguồn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"code freeze\" naturally in a short sentence about devops release planning.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"DevOps release planning\"]\nCode freeze is a useful word in this topic.\n(Đóng băng mã nguồn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"code freeze\" naturally in a short sentence about devops release planning."
         },
         {
-          "term": "staging",
+          "term": "staging (n)",
           "meaning": "(n) môi trường thử",
           "pronunciation": "/ˈsteɪdʒɪŋ/",
-          "synonyms": "[Khi dùng trong chủ đề \"DevOps release planning\"]\nStaging is a useful word in this topic.\n(Môi trường thử là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"staging\" naturally in a short sentence about devops release planning.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"DevOps release planning\"]\nStaging is a useful word in this topic.\n(Môi trường thử là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"staging\" naturally in a short sentence about devops release planning."
         },
         {
-          "term": "canary",
+          "term": "canary (n)",
           "meaning": "(n) phát hành thử",
-          "pronunciation": "/kəˈneri/",
-          "score": 0
+          "pronunciation": "/kəˈneri/"
         },
         {
-          "term": "approval",
+          "term": "approval (n)",
           "meaning": "(n) phê duyệt",
-          "pronunciation": "/əˈpruːvəl/",
-          "score": 0
+          "pronunciation": "/əˈpruːvəl/"
         },
         {
-          "term": "rollback plan",
+          "term": "rollback plan (n)",
           "meaning": "(n) phương án khôi phục",
-          "pronunciation": "/ˈroʊlbæk plæn/",
-          "score": 0
+          "pronunciation": "/ˈroʊlbæk plæn/"
         },
         {
-          "term": "go/no-go",
+          "term": "go/no-go (n)",
           "meaning": "(n) quyết định triển khai hay không",
-          "pronunciation": "/ˌɡoʊ noʊ ˈɡoʊ/",
-          "score": 0
+          "pronunciation": "/ˌɡoʊ noʊ ˈɡoʊ/"
         },
         {
-          "term": "capacity",
+          "term": "capacity (n)",
           "meaning": "(n) năng lực hệ thống",
-          "pronunciation": "/kəˈpæsəti/",
-          "score": 0
+          "pronunciation": "/kəˈpæsəti/"
         },
         {
-          "term": "smoke test",
+          "term": "smoke test (n)",
           "meaning": "(n) kiểm tra nhanh",
-          "pronunciation": "/ˈsmoʊk test/",
-          "score": 0
+          "pronunciation": "/ˈsmoʊk test/"
         },
         {
-          "term": "changelog",
+          "term": "changelog (n)",
           "meaning": "(n) nhật ký thay đổi",
-          "pronunciation": "/ˈtʃeɪndʒlɔːɡ/",
-          "score": 0
+          "pronunciation": "/ˈtʃeɪndʒlɔːɡ/"
         },
         {
-          "term": "feature flag",
+          "term": "feature flag (n)",
           "meaning": "(n) cờ tính năng",
-          "pronunciation": "/ˈfiːtʃər flæɡ/",
-          "score": 0
+          "pronunciation": "/ˈfiːtʃər flæɡ/"
         },
         {
-          "term": "hotfix",
+          "term": "hotfix (n)",
           "meaning": "(n) bản vá nóng",
-          "pronunciation": "/ˈhɑːtfɪks/",
-          "score": 0
+          "pronunciation": "/ˈhɑːtfɪks/"
         }
       ],
       "grammar": [
@@ -4964,79 +4694,67 @@
       "theme": "neighbor",
       "vocab": [
         {
-          "term": "weekend plans",
+          "term": "weekend plans (n)",
           "meaning": "(n) kế hoạch cuối tuần",
           "pronunciation": "/ˌwiːkˈend plænz/",
-          "synonyms": "[Khi dùng trong chủ đề \"Weekend catch-up with neighbors\"]\nWeekend plans is a useful word in this topic.\n(Kế hoạch cuối tuần là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"weekend plans\" naturally in a short sentence about weekend catch-up with neighbors.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Weekend catch-up with neighbors\"]\nWeekend plans is a useful word in this topic.\n(Kế hoạch cuối tuần là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"weekend plans\" naturally in a short sentence about weekend catch-up with neighbors."
         },
         {
-          "term": "forecast",
+          "term": "forecast (n)",
           "meaning": "(n) dự báo thời tiết",
           "pronunciation": "/ˈfɔːrkæst/",
-          "synonyms": "[Khi dùng trong chủ đề \"Weekend catch-up with neighbors\"]\nForecast is a useful word in this topic.\n(Dự báo thời tiết là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"forecast\" naturally in a short sentence about weekend catch-up with neighbors.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Weekend catch-up with neighbors\"]\nForecast is a useful word in this topic.\n(Dự báo thời tiết là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"forecast\" naturally in a short sentence about weekend catch-up with neighbors."
         },
         {
-          "term": "garden",
+          "term": "garden (n)",
           "meaning": "(n) khu vườn",
           "pronunciation": "/ˈɡɑːrdən/",
-          "synonyms": "[Khi dùng trong chủ đề \"Weekend catch-up with neighbors\"]\nGarden is a useful word in this topic.\n(Khu vườn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"garden\" naturally in a short sentence about weekend catch-up with neighbors.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Weekend catch-up with neighbors\"]\nGarden is a useful word in this topic.\n(Khu vườn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"garden\" naturally in a short sentence about weekend catch-up with neighbors."
         },
         {
-          "term": "local market",
+          "term": "local market (n)",
           "meaning": "(n) chợ địa phương",
-          "pronunciation": "/ˌloʊkəl ˈmɑːrkɪt/",
-          "score": 0
+          "pronunciation": "/ˌloʊkəl ˈmɑːrkɪt/"
         },
         {
-          "term": "lend",
+          "term": "lend (v)",
           "meaning": "(v) cho mượn",
-          "pronunciation": "/lend/",
-          "score": 0
+          "pronunciation": "/lend/"
         },
         {
-          "term": "borrow",
+          "term": "borrow (v)",
           "meaning": "(v) mượn",
-          "pronunciation": "/ˈbɑːroʊ/",
-          "score": 0
+          "pronunciation": "/ˈbɑːroʊ/"
         },
         {
-          "term": "catch up",
+          "term": "catch up (v)",
           "meaning": "(v) trò chuyện",
-          "pronunciation": "/ˌkætʃ ˈʌp/",
-          "score": 0
+          "pronunciation": "/ˌkætʃ ˈʌp/"
         },
         {
-          "term": "take care of",
+          "term": "take care of (v)",
           "meaning": "(v) chăm sóc",
-          "pronunciation": "/ˌteɪk ˈker əv/",
-          "score": 0
+          "pronunciation": "/ˌteɪk ˈker əv/"
         },
         {
-          "term": "have a good weekend",
+          "term": "have a good weekend (n)",
           "meaning": "(n) chúc cuối tuần vui vẻ",
-          "pronunciation": "/ˌhæv ə ɡʊd ˌwiːkˈend/",
-          "score": 0
+          "pronunciation": "/ˌhæv ə ɡʊd ˌwiːkˈend/"
         },
         {
-          "term": "fence",
+          "term": "fence (n)",
           "meaning": "(n) hàng rào",
-          "pronunciation": "/fens/",
-          "score": 0
+          "pronunciation": "/fens/"
         },
         {
-          "term": "ladder",
+          "term": "ladder (n)",
           "meaning": "(n) cái thang",
-          "pronunciation": "/ˈlædər/",
-          "score": 0
+          "pronunciation": "/ˈlædər/"
         },
         {
-          "term": "herbs",
+          "term": "herbs (n)",
           "meaning": "(n) rau thơm",
-          "pronunciation": "/ɜːrbz/",
-          "score": 0
+          "pronunciation": "/ɜːrbz/"
         }
       ],
       "grammar": [
@@ -5246,79 +4964,67 @@
       "theme": "meals",
       "vocab": [
         {
-          "term": "menu",
+          "term": "menu (n)",
           "meaning": "(n) thực đơn",
           "pronunciation": "/ˈmenjuː/",
-          "synonyms": "[Khi dùng trong chủ đề \"Eating out and ordering food\"]\nMenu is a useful word in this topic.\n(Thực đơn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"menu\" naturally in a short sentence about eating out and ordering food.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Eating out and ordering food\"]\nMenu is a useful word in this topic.\n(Thực đơn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"menu\" naturally in a short sentence about eating out and ordering food."
         },
         {
-          "term": "recommendation",
+          "term": "recommendation (n)",
           "meaning": "(n) gợi ý",
           "pronunciation": "/ˌrekəmenˈdeɪʃən/",
-          "synonyms": "[Khi dùng trong chủ đề \"Eating out and ordering food\"]\nRecommendation is a useful word in this topic.\n(Gợi ý là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"recommendation\" naturally in a short sentence about eating out and ordering food.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Eating out and ordering food\"]\nRecommendation is a useful word in this topic.\n(Gợi ý là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"recommendation\" naturally in a short sentence about eating out and ordering food."
         },
         {
-          "term": "order",
+          "term": "order (v)",
           "meaning": "(v) gọi món",
           "pronunciation": "/ˈɔːrdər/",
-          "synonyms": "[Khi dùng trong chủ đề \"Eating out and ordering food\"]\nOrder is a useful word in this topic.\n(Gọi món là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"order\" naturally in a short sentence about eating out and ordering food.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Eating out and ordering food\"]\nOrder is a useful word in this topic.\n(Gọi món là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"order\" naturally in a short sentence about eating out and ordering food."
         },
         {
-          "term": "spicy",
+          "term": "spicy (adj)",
           "meaning": "(adj) cay",
-          "pronunciation": "/ˈspaɪsi/",
-          "score": 0
+          "pronunciation": "/ˈspaɪsi/"
         },
         {
-          "term": "bill",
+          "term": "bill (n)",
           "meaning": "(n) hoá đơn",
-          "pronunciation": "/bɪl/",
-          "score": 0
+          "pronunciation": "/bɪl/"
         },
         {
-          "term": "split the bill",
+          "term": "split the bill (n)",
           "meaning": "(n) chia hoá đơn",
-          "pronunciation": "/ˌsplɪt ðə ˈbɪl/",
-          "score": 0
+          "pronunciation": "/ˌsplɪt ðə ˈbɪl/"
         },
         {
-          "term": "takeaway",
+          "term": "takeaway (n)",
           "meaning": "(n) đồ mang về",
-          "pronunciation": "/ˈteɪkəweɪ/",
-          "score": 0
+          "pronunciation": "/ˈteɪkəweɪ/"
         },
         {
-          "term": "tip",
+          "term": "tip (n)",
           "meaning": "(n) tiền boa",
-          "pronunciation": "/tɪp/",
-          "score": 0
+          "pronunciation": "/tɪp/"
         },
         {
-          "term": "reservation",
+          "term": "reservation (n)",
           "meaning": "(n) đặt bàn",
-          "pronunciation": "/ˌrezərˈveɪʃən/",
-          "score": 0
+          "pronunciation": "/ˌrezərˈveɪʃən/"
         },
         {
-          "term": "vegetarian",
+          "term": "vegetarian (n)",
           "meaning": "(n) món chay",
-          "pronunciation": "/ˌvedʒəˈteriən/",
-          "score": 0
+          "pronunciation": "/ˌvedʒəˈteriən/"
         },
         {
-          "term": "table for two",
+          "term": "table for two (n)",
           "meaning": "(n) bàn hai người",
-          "pronunciation": "/ˌteɪbəl fər ˈtuː/",
-          "score": 0
+          "pronunciation": "/ˌteɪbəl fər ˈtuː/"
         },
         {
-          "term": "lemonade",
+          "term": "lemonade (n)",
           "meaning": "(n) nước chanh",
-          "pronunciation": "/ˌleməˈneɪd/",
-          "score": 0
+          "pronunciation": "/ˌleməˈneɪd/"
         }
       ],
       "grammar": [
@@ -5528,79 +5234,67 @@
       "theme": "meals",
       "vocab": [
         {
-          "term": "groceries",
+          "term": "groceries (n)",
           "meaning": "(n) thực phẩm mua về",
           "pronunciation": "/ˈɡroʊsəriz/",
-          "synonyms": "[Khi dùng trong chủ đề \"Meal prep and healthy eating\"]\nGroceries is a useful word in this topic.\n(Thực phẩm mua về là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"groceries\" naturally in a short sentence about meal prep and healthy eating.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Meal prep and healthy eating\"]\nGroceries is a useful word in this topic.\n(Thực phẩm mua về là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"groceries\" naturally in a short sentence about meal prep and healthy eating."
         },
         {
-          "term": "ingredients",
+          "term": "ingredients (n)",
           "meaning": "(n) nguyên liệu",
           "pronunciation": "/ɪnˈɡriːdiənts/",
-          "synonyms": "[Khi dùng trong chủ đề \"Meal prep and healthy eating\"]\nIngredients is a useful word in this topic.\n(Nguyên liệu là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"ingredients\" naturally in a short sentence about meal prep and healthy eating.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Meal prep and healthy eating\"]\nIngredients is a useful word in this topic.\n(Nguyên liệu là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"ingredients\" naturally in a short sentence about meal prep and healthy eating."
         },
         {
-          "term": "recipe",
+          "term": "recipe (n)",
           "meaning": "(n) công thức nấu ăn",
           "pronunciation": "/ˈresəpi/",
-          "synonyms": "[Khi dùng trong chủ đề \"Meal prep and healthy eating\"]\nRecipe is a useful word in this topic.\n(Công thức nấu ăn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"recipe\" naturally in a short sentence about meal prep and healthy eating.",
-          "score": 0
+          "synonyms": "[Khi dùng trong chủ đề \"Meal prep and healthy eating\"]\nRecipe is a useful word in this topic.\n(Công thức nấu ăn là từ hữu ích trong chủ đề này.)\n\n[Cách dùng / lưu ý]\nUse \"recipe\" naturally in a short sentence about meal prep and healthy eating."
         },
         {
-          "term": "portion",
+          "term": "portion (n)",
           "meaning": "(n) khẩu phần",
-          "pronunciation": "/ˈpɔːrʃən/",
-          "score": 0
+          "pronunciation": "/ˈpɔːrʃən/"
         },
         {
-          "term": "protein",
+          "term": "protein (n)",
           "meaning": "(n) chất đạm",
-          "pronunciation": "/ˈproʊtiːn/",
-          "score": 0
+          "pronunciation": "/ˈproʊtiːn/"
         },
         {
-          "term": "sugary",
+          "term": "sugary (adj)",
           "meaning": "(adj) nhiều đường",
-          "pronunciation": "/ˈʃʊɡəri/",
-          "score": 0
+          "pronunciation": "/ˈʃʊɡəri/"
         },
         {
-          "term": "stay hydrated",
+          "term": "stay hydrated (v)",
           "meaning": "(v) uống đủ nước",
-          "pronunciation": "/ˌsteɪ ˈhaɪdreɪtɪd/",
-          "score": 0
+          "pronunciation": "/ˌsteɪ ˈhaɪdreɪtɪd/"
         },
         {
-          "term": "junk food",
+          "term": "junk food (n)",
           "meaning": "(n) đồ ăn vặt không lành mạnh",
-          "pronunciation": "/ˈdʒʌŋk fuːd/",
-          "score": 0
+          "pronunciation": "/ˈdʒʌŋk fuːd/"
         },
         {
-          "term": "meal prep",
+          "term": "meal prep (v)",
           "meaning": "(v) chuẩn bị bữa ăn",
-          "pronunciation": "/ˈmiːl prep/",
-          "score": 0
+          "pronunciation": "/ˈmiːl prep/"
         },
         {
-          "term": "yogurt",
+          "term": "yogurt (n)",
           "meaning": "(n) sữa chua",
-          "pronunciation": "/ˈjoʊɡərt/",
-          "score": 0
+          "pronunciation": "/ˈjoʊɡərt/"
         },
         {
-          "term": "vegetables",
+          "term": "vegetables (n)",
           "meaning": "(n) rau củ",
-          "pronunciation": "/ˈvedʒtəbəlz/",
-          "score": 0
+          "pronunciation": "/ˈvedʒtəbəlz/"
         },
         {
-          "term": "whole grains",
+          "term": "whole grains (n)",
           "meaning": "(n) ngũ cốc nguyên hạt",
-          "pronunciation": "/ˌhoʊl ˈɡreɪnz/",
-          "score": 0
+          "pronunciation": "/ˌhoʊl ˈɡreɪnz/"
         }
       ],
       "grammar": [
@@ -5798,6 +5492,208 @@
           "B: Sure. This practice helps me feel more confident."
         ]
       ]
+    }
+  ],
+  "synonyms": [
+    {
+      "groupId": "1",
+      "topicId": "hectic-day",
+      "term": "lately (adv)\nEx: I haven't been sleeping great lately",
+      "pronunciation": "/ˈleɪt.li/",
+      "meaning": "dạo gần đây",
+      "context": "Nhấn mạnh trạng thái/thói quen/cảm giác kéo dài tới hiện tại"
+    },
+    {
+      "groupId": "1",
+      "topicId": "hectic-day",
+      "term": "recently (adv)\nEx: I tried a new coffee shop recently, and it was great.",
+      "pronunciation": "/ˈriː.sənt.li/",
+      "meaning": "dạo gần đây",
+      "context": "Nhấn mạnh một sự việc/lần trải nghiệm xảy ra gần đây"
+    },
+    {
+      "groupId": "2",
+      "topicId": "hectic-day",
+      "term": "beforehand (adv)\nEx: Make sure all Kubernetes secrets are created in the namespace beforehand, or the pods will crash.",
+      "pronunciation": "/bɪˈfɔː.hænd/ ",
+      "meaning": "trước, từ trước",
+      "context": "Làm/biết trước một hành động hay tình huống cụ thể (thường có ý chuẩn bị hoặc phòng ngừa, đời thường)."
+    },
+    {
+      "groupId": "2",
+      "topicId": "hectic-day",
+      "term": "in advance (adv. phr.)\nEx: You need to submit a firewall request in advance so the security team can whitelist the IP.",
+      "pronunciation": "/ɪn ədˈvæns/",
+      "meaning": "trước, từ trước",
+      "context": "Đặt chỗ, thanh toán, thông báo trước một sự kiện, thời hạn sắp tới (trang trọng & phổ biến)."
+    },
+    {
+      "groupId": "2",
+      "topicId": "hectic-day",
+      "term": "previously (adv)\nEx: This cluster was previously managed by another team. ",
+      "pronunciation": "/ˈpriː.vi.əs.li/",
+      "meaning": "trước đây",
+      "context": "Nói về cái đã từng có/xảy ra trước đó trong quá khứ (mang tính liệt kê, giải thích hoặc đối chiếu với hiện tại), ít nhấn mạnh yếu tố \"chuẩn bị để đón đầu\"."
+    },
+    {
+      "groupId": "1",
+      "topicId": "christmas-celebration",
+      "term": "gift (n)\nEx: I bought a small gift for my sister.",
+      "pronunciation": "/ɡɪft/",
+      "meaning": "quà tặng",
+      "context": "Nói về món quà nói chung, nhất là quà Giáng sinh."
+    },
+    {
+      "groupId": "1",
+      "topicId": "christmas-celebration",
+      "term": "present (n)\nEx: She wrapped the present in red paper.",
+      "pronunciation": "/ˈprezənt/",
+      "meaning": "món quà (trang trọng hơn gift)",
+      "context": "Khi món quà được gói cẩn thận trong hộp hoặc giấy trang trí."
+    },
+    {
+      "groupId": "2",
+      "topicId": "christmas-celebration",
+      "term": "gather (v)\nEx: The whole family gathers at my grandparents' house.",
+      "pronunciation": "/ˈɡæðər/",
+      "meaning": "tụ họp",
+      "context": "Cả gia đình hoặc bạn bè tụ họp ở một nơi."
+    },
+    {
+      "groupId": "2",
+      "topicId": "christmas-celebration",
+      "term": "get together (phr v)\nEx: We usually get together for dinner on Christmas Eve.",
+      "pronunciation": "/ɡet təˈɡeðər/",
+      "meaning": "quây quần, gặp gỡ",
+      "context": "Sắc thái thân mật hơn, nhấn mạnh gặp gỡ/quây quần."
+    },
+    {
+      "groupId": "1",
+      "topicId": "sunday-mass",
+      "term": "Catholic (n)(a)\nEx: She converted to the Catholic Church.",
+      "pronunciation": "/ˈkæθlɪk/",
+      "meaning": "người theo / thuộc về Công Giáo",
+      "context": "Cách gọi chung người/thuộc về Công Giáo."
+    },
+    {
+      "groupId": "1",
+      "topicId": "sunday-mass",
+      "term": "Christian (n)(a)\nEx: He is a Christian, but not a Catholic.",
+      "pronunciation": "/ˈkrɪstʃən/",
+      "meaning": "người theo / thuộc về đạo Chúa (nghĩa rộng, có thể gồm Tin Lành)",
+      "context": "Khi không rõ nhánh đạo; nghĩa rộng hơn Catholic."
+    },
+    {
+      "groupId": "1",
+      "topicId": "sunday-mass",
+      "term": "cradle Catholic (n)\nEx: I am a cradle Catholic and have gone to church since I was a child.",
+      "pronunciation": "/ˈkreɪdl ˈkæθlɪk/",
+      "meaning": "người sinh ra đã theo đạo Công Giáo",
+      "context": "Theo đạo từ khi còn nhỏ/từ khi còn nằm trong nôi."
+    },
+    {
+      "groupId": "1",
+      "topicId": "sunday-mass",
+      "term": "converted Catholic (n)\nEx: She is a converted Catholic who joined the Church last year.",
+      "pronunciation": "/kənˈvɜːrtɪd ˈkæθlɪk/",
+      "meaning": "người mới cải đạo sang Công Giáo",
+      "context": "Tân tòng (đã hoàn tất việc học đạo/cải đạo)."
+    },
+    {
+      "groupId": "2",
+      "topicId": "sunday-mass",
+      "term": "altar server (n)\nEx: My son is an altar server at our local church.",
+      "pronunciation": "/ˈɔːltər ˈsɜːrvər/",
+      "meaning": "lễ sinh",
+      "context": "Cách gọi chung."
+    },
+    {
+      "groupId": "2",
+      "topicId": "sunday-mass",
+      "term": "altar boy (n)\nEx: He used to be an altar boy when he was young.",
+      "pronunciation": "/ˈɔːltər bɔɪ/",
+      "meaning": "lễ sinh nam",
+      "context": "Ám chỉ bé trai lễ sinh."
+    },
+    {
+      "groupId": "3",
+      "topicId": "sunday-mass",
+      "term": "go to church (phr v)\nEx: We usually go to church on Sunday morning.",
+      "pronunciation": "/ɡoʊ tə ˈtʃɜːrtʃ/",
+      "meaning": "đi lễ / đi nhà thờ",
+      "context": "Cách nói chung."
+    },
+    {
+      "groupId": "3",
+      "topicId": "sunday-mass",
+      "term": "go to Mass (phr v)\nEx: We usually go to Mass on Sunday morning.",
+      "pronunciation": "/ɡoʊ tə ˈmæs/",
+      "meaning": "đi lễ (Công Giáo)",
+      "context": "Dùng với người cùng Công Giáo; viết hoa \"Mass\" để tránh nhầm nghĩa đời sống/khoa học."
+    },
+    {
+      "groupId": "4",
+      "topicId": "sunday-mass",
+      "term": "works of mercy (phr n)\nEx: Our parish organizes works of mercy for the poor.",
+      "pronunciation": "/ˌwɜːrks əv ˈmɜːrsi/",
+      "meaning": "việc bác ái",
+      "context": "Cách nói trong bối cảnh tôn giáo/Công Giáo."
+    },
+    {
+      "groupId": "4",
+      "topicId": "sunday-mass",
+      "term": "do charity work (phr v)\nEx: She likes to do charity work on weekends.",
+      "pronunciation": "/duː ˈtʃærəti wɜːrk/",
+      "meaning": "làm việc từ thiện",
+      "context": "Sử dụng chung trong xã hội."
+    },
+    {
+      "groupId": "1",
+      "topicId": "tet-lunar-new-year",
+      "term": "ancestors (n)\nEx: We light incense to honour our ancestors.",
+      "pronunciation": "/ˈænsestərz/",
+      "meaning": "tổ tiên",
+      "context": "Dùng phổ biến khi nói về thờ cúng/tưởng nhớ tổ tiên."
+    },
+    {
+      "groupId": "1",
+      "topicId": "tet-lunar-new-year",
+      "term": "forebears (n)\nEx: His forebears came from central Vietnam.",
+      "pronunciation": "/ˈfɔːrberz/",
+      "meaning": "tổ tiên",
+      "context": "Trang trọng hơn, ít dùng trong văn nói hằng ngày."
+    },
+    {
+      "groupId": "2",
+      "topicId": "tet-lunar-new-year",
+      "term": "first visitor (n)\nEx: Our first visitor was my uncle, who brought a peach branch.",
+      "pronunciation": "/ˌfɜːrst ˈvɪzɪtər/",
+      "meaning": "người đến thăm đầu năm",
+      "context": "Cách nói chung về người đến thăm nhà đầu tiên trong năm mới."
+    },
+    {
+      "groupId": "2",
+      "topicId": "tet-lunar-new-year",
+      "term": "first-foot (n)\nEx: In Scotland, the first-foot brings good luck for the new year.",
+      "pronunciation": "/ˈfɜːrst fʊt/",
+      "meaning": "người xông đất",
+      "context": "Tục xông đất ở Scotland, gần với tục đầu năm ở Việt Nam."
+    },
+    {
+      "groupId": "1",
+      "topicId": "working-day",
+      "term": "theoretically (adv)\nEx: Theoretically, this should work, but we need to test it.",
+      "pronunciation": "/ˌθɪəˈret.ɪ.kli/",
+      "meaning": "về mặt lý thuyết",
+      "context": "Nói theo lý thuyết; có thể mang sắc thái \"chưa chắc thực tế\"."
+    },
+    {
+      "groupId": "1",
+      "topicId": "working-day",
+      "term": "in theory (adv phr)\nEx: In theory, if we leave at seven, we'll beat the rush hour.",
+      "pronunciation": "/ɪn ˈθɪri/",
+      "meaning": "trên lý thuyết",
+      "context": "Ngắn gọn, tự nhiên trong hội thoại."
     }
   ]
 }

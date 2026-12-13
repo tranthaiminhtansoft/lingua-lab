@@ -331,6 +331,165 @@
   }
 }
 
+.english-content-changes {
+  padding: 10px 12px;
+  border: 1px solid #cfe3d5;
+  border-radius: 10px;
+  background: #f2faf5;
+  color: #35405a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.english-content-changes strong {
+  display: block;
+  color: #2f7a55;
+  margin-bottom: 4px;
+}
+
+.english-content-changes ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.english-content-update {
+  padding: 10px 12px;
+  border: 1px solid #dfe6f5;
+  border-radius: 10px;
+  background: #f4f7ff;
+  color: #35405a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.english-content-update strong {
+  display: block;
+  color: #18253a;
+  margin-bottom: 4px;
+}
+
+.english-content-update p {
+  margin: 0 0 4px;
+}
+
+.english-content-update span {
+  color: #697382;
+  font-size: 11px;
+}
+
+.english-synonym-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.english-synonym-group {
+  padding: 10px 12px;
+  border: 1px solid #e7e5de;
+  border-radius: 12px;
+  background: #fbfaf6;
+}
+
+.english-synonym-group-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #18253a;
+  margin-bottom: 6px;
+}
+
+.english-synonym-list {
+  display: grid;
+  gap: 10px;
+}
+
+.english-synonym-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding-top: 8px;
+  border-top: 1px solid #e7e5de;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #35405a;
+}
+
+.english-synonym-main {
+  display: grid;
+  gap: 2px;
+}
+
+.english-synonym-term {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.english-synonym-term strong {
+  font-size: 15px;
+  color: #18253a;
+}
+
+.english-synonym-pos {
+  color: #697382;
+  font-size: 12px;
+}
+
+.english-synonym-example {
+  font-size: 12px;
+  color: #35405a;
+  white-space: pre-wrap;
+}
+
+.english-synonym-score {
+  font-size: 11px;
+  color: #697382;
+  margin-top: 2px;
+}
+
+.english-synonym-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.english-synonym-actions .english-today-button {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.english-synonym-ipa {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #697382;
+}
+
+.english-synonym-context {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #4a5a72;
+  white-space: pre-wrap;
+  padding-left: 10px;
+  border-left: 2px solid #e3e7ef;
+}
+
+.english-synonym-notice {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #c0392b;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .english-synonym-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
 .english-today-grammar-head {
   display: flex;
   align-items: center;

@@ -3,6 +3,7 @@ import type { EnglishContentBank } from '../content/englishContentTypes';
 import { getTodayEnglishContext, isTopicAvailable } from '../content/todayEnglish';
 import { getActiveEnglishContent, setActiveEnglishContent } from '../content/englishContentStore';
 import { parseEnglishContent } from '../content/englishContentValidation';
+import { describeContentChanges } from '../content/englishContentDiff';
 import { fetchEnglishContentFromSheet, isGoogleSheetUrl } from './englishContentSheet';
 
 export type EnglishContentVersion = {
@@ -16,6 +17,8 @@ export type EnglishContentCheckResult = EnglishContentVersion & {
   status: EnglishContentCheckStatus;
   errors?: string[];
   warnings?: string[];
+  /** What actually changed compared with the bank used before this check. */
+  changes?: string[];
 };
 
 const DEFAULT_CONTENT_PATH = 'content/english-content.json';
@@ -78,6 +81,7 @@ export async function checkEnglishContentApi(
   options: { force?: boolean } = {},
 ): Promise<EnglishContentCheckResult> {
   const now = Date.now();
+  const previous = getActiveEnglishContent();
   if (options.force) {
     try {
       localStorage.removeItem(CONTENT_CHECK_STORAGE_KEY);
@@ -125,8 +129,18 @@ export async function checkEnglishContentApi(
     }
 
     if (!content) return resultFor('fallback', errors.length > 0 ? errors : ['Dữ liệu không hợp lệ.'], warnings);
-    if (!setActiveEnglishContent(content, options.force)) return resultFor('current', undefined, warnings);
-    return { status: 'updated', version: content.version, updatedAt: content.updatedAt, errors: [], warnings };
+    const changes = describeContentChanges(previous, content);
+    if (!setActiveEnglishContent(content, options.force)) {
+      return { ...resultFor('current', undefined, warnings), changes };
+    }
+    return {
+      status: changes.length > 0 ? 'updated' : 'current',
+      version: content.version,
+      updatedAt: content.updatedAt,
+      errors: [],
+      warnings,
+      changes,
+    };
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Lỗi không xác định.";
     return resultFor('fallback', [`Lỗi mạng: ${msg}`]);

@@ -1,0 +1,51 @@
+groupId,topicId,term,pronunciation,meaning,context
+1,hectic-day,"lately (adv)
+Ex: I haven't been sleeping great lately",/ˈleɪt.li/,dạo gần đây,Nhấn mạnh trạng thái/thói quen/cảm giác kéo dài tới hiện tại
+1,hectic-day,"recently (adv)
+Ex: I tried a new coffee shop recently, and it was great.",/ˈriː.sənt.li/,dạo gần đây,Nhấn mạnh một sự việc/lần trải nghiệm xảy ra gần đây
+2,hectic-day,"beforehand (adv)
+Ex: Make sure all Kubernetes secrets are created in the namespace beforehand, or the pods will crash.",/bɪˈfɔː.hænd/ ,"trước, từ trước","Làm/biết trước một hành động hay tình huống cụ thể (thường có ý chuẩn bị hoặc phòng ngừa, đời thường)."
+2,hectic-day,"in advance (adv. phr.)
+Ex: You need to submit a firewall request in advance so the security team can whitelist the IP.",/ɪn ədˈvæns/,"trước, từ trước","Đặt chỗ, thanh toán, thông báo trước một sự kiện, thời hạn sắp tới (trang trọng & phổ biến)."
+2,hectic-day,"previously (adv)
+Ex: This cluster was previously managed by another team. ",/ˈpriː.vi.əs.li/,trước đây,"Nói về cái đã từng có/xảy ra trước đó trong quá khứ (mang tính liệt kê, giải thích hoặc đối chiếu với hiện tại), ít nhấn mạnh yếu tố ""chuẩn bị để đón đầu""."
+1,christmas-celebration,"gift (n)
+Ex: I bought a small gift for my sister.",/ɡɪft/,quà tặng,"Nói về món quà nói chung, nhất là quà Giáng sinh."
+1,christmas-celebration,"present (n)
+Ex: She wrapped the present in red paper.",/ˈprezənt/,món quà (trang trọng hơn gift),Khi món quà được gói cẩn thận trong hộp hoặc giấy trang trí.
+2,christmas-celebration,"gather (v)
+Ex: The whole family gathers at my grandparents' house.",/ˈɡæðər/,tụ họp,Cả gia đình hoặc bạn bè tụ họp ở một nơi.
+2,christmas-celebration,"get together (phr v)
+Ex: We usually get together for dinner on Christmas Eve.",/ɡet təˈɡeðər/,"quây quần, gặp gỡ","Sắc thái thân mật hơn, nhấn mạnh gặp gỡ/quây quần."
+1,sunday-mass,"Catholic (n)(a)
+Ex: She converted to the Catholic Church.",/ˈkæθlɪk/,người theo / thuộc về Công Giáo,Cách gọi chung người/thuộc về Công Giáo.
+1,sunday-mass,"Christian (n)(a)
+Ex: He is a Christian, but not a Catholic.",/ˈkrɪstʃən/,"người theo / thuộc về đạo Chúa (nghĩa rộng, có thể gồm Tin Lành)",Khi không rõ nhánh đạo; nghĩa rộng hơn Catholic.
+1,sunday-mass,"cradle Catholic (n)
+Ex: I am a cradle Catholic and have gone to church since I was a child.",/ˈkreɪdl ˈkæθlɪk/,người sinh ra đã theo đạo Công Giáo,Theo đạo từ khi còn nhỏ/từ khi còn nằm trong nôi.
+1,sunday-mass,"converted Catholic (n)
+Ex: She is a converted Catholic who joined the Church last year.",/kənˈvɜːrtɪd ˈkæθlɪk/,người mới cải đạo sang Công Giáo,Tân tòng (đã hoàn tất việc học đạo/cải đạo).
+2,sunday-mass,"altar server (n)
+Ex: My son is an altar server at our local church.",/ˈɔːltər ˈsɜːrvər/,lễ sinh,Cách gọi chung.
+2,sunday-mass,"altar boy (n)
+Ex: He used to be an altar boy when he was young.",/ˈɔːltər bɔɪ/,lễ sinh nam,Ám chỉ bé trai lễ sinh.
+3,sunday-mass,"go to church (phr v)
+Ex: We usually go to church on Sunday morning.",/ɡoʊ tə ˈtʃɜːrtʃ/,đi lễ / đi nhà thờ,Cách nói chung.
+3,sunday-mass,"go to Mass (phr v)
+Ex: We usually go to Mass on Sunday morning.",/ɡoʊ tə ˈmæs/,đi lễ (Công Giáo),"Dùng với người cùng Công Giáo; viết hoa ""Mass"" để tránh nhầm nghĩa đời sống/khoa học."
+4,sunday-mass,"works of mercy (phr n)
+Ex: Our parish organizes works of mercy for the poor.",/ˌwɜːrks əv ˈmɜːrsi/,việc bác ái,Cách nói trong bối cảnh tôn giáo/Công Giáo.
+4,sunday-mass,"do charity work (phr v)
+Ex: She likes to do charity work on weekends.",/duː ˈtʃærəti wɜːrk/,làm việc từ thiện,Sử dụng chung trong xã hội.
+1,tet-lunar-new-year,"ancestors (n)
+Ex: We light incense to honour our ancestors.",/ˈænsestərz/,tổ tiên,Dùng phổ biến khi nói về thờ cúng/tưởng nhớ tổ tiên.
+1,tet-lunar-new-year,"forebears (n)
+Ex: His forebears came from central Vietnam.",/ˈfɔːrberz/,tổ tiên,"Trang trọng hơn, ít dùng trong văn nói hằng ngày."
+2,tet-lunar-new-year,"first visitor (n)
+Ex: Our first visitor was my uncle, who brought a peach branch.",/ˌfɜːrst ˈvɪzɪtər/,người đến thăm đầu năm,Cách nói chung về người đến thăm nhà đầu tiên trong năm mới.
+2,tet-lunar-new-year,"first-foot (n)
+Ex: In Scotland, the first-foot brings good luck for the new year.",/ˈfɜːrst fʊt/,người xông đất,"Tục xông đất ở Scotland, gần với tục đầu năm ở Việt Nam."
+1,working-day,"theoretically (adv)
+Ex: Theoretically, this should work, but we need to test it.",/ˌθɪəˈret.ɪ.kli/,về mặt lý thuyết,"Nói theo lý thuyết; có thể mang sắc thái ""chưa chắc thực tế""."
+1,working-day,"in theory (adv phr)
+Ex: In theory, if we leave at seven, we'll beat the rush hour.",/ɪn ˈθɪri/,trên lý thuyết,"Ngắn gọn, tự nhiên trong hội thoại."

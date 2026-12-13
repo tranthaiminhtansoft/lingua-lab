@@ -93,6 +93,30 @@ describe('parseEnglishSheetTabs', () => {
     expect(result.content?.topics[0].frequency).toBe('daily');
   });
 
+  it('parses synonym rows with groupId and context', () => {
+    const result = parseEnglishSheetTabs(tabs({
+      synonyms: [
+        {
+          groupId: '1',
+          topicId: 'hectic-day',
+          term: 'lately (adv)\nEx: I haven\'t been sleeping great lately',
+          pronunciation: '/ˈleɪt.li/',
+          meaning: '(adv) dạo gần đây',
+          context: 'Nhấn mạnh thói quen kéo dài',
+          score: '0',
+        },
+      ],
+    }), BUNDLED_ENGLISH_CONTENT);
+    expect(result.content).not.toBeNull();
+    expect(result.content!.synonyms).toHaveLength(1);
+    expect(result.content!.synonyms![0]).toMatchObject({
+      groupId: '1',
+      topicId: 'hectic-day',
+      pronunciation: '/ˈleɪt.li/',
+      score: 0,
+    });
+  });
+
   it('warns when timeLimit is blank but keeps content', () => {
     const result = parseEnglishSheetTabs(tabs({ topics: [{ ...baseTopic, timeLimit: '' }] }), BUNDLED_ENGLISH_CONTENT);
     expect(result.content).not.toBeNull();

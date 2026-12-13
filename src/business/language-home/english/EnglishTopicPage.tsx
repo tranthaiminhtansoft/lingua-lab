@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useNavigate, useBlocker } from 'react-router-dom';
-import { formatQuizOptionLabel } from './content/englishContentFormat';
+import {
+  formatQuizOptionLabel,
+  getSynonymExample,
+  getSynonymWord,
+  groupSynonyms,
+} from './content/englishContentFormat';
 import { getDialogueSpeechText, getTopicProgressKeys, stripTranslation } from './content/englishProgressKeys';
 import { splitVocabularyMeanings } from './content/englishContentFormat';
 import {
@@ -287,6 +292,10 @@ export function EnglishTopicPage() {
   const { topicId } = useParams();
   const navigate = useNavigate();
   const content = useEnglishContent();
+  const synonymWords = useMemo(
+    () => (content.synonyms ?? []).map((item) => getSynonymWord(item.term)).filter(Boolean),
+    [content.synonyms],
+  );
   const [context, setContext] = useState<TodayEnglishContext | null>(null);
   const [progress, setProgress] = useState(readProgress);
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
@@ -348,9 +357,9 @@ export function EnglishTopicPage() {
 
   const topicProgress = useMemo(() => {
     if (!topic) return null;
-    const keys = getTopicProgressKeys(topic);
+    const keys = getTopicProgressKeys(topic, synonymWords);
     return getTopicProgress(progress, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
-  }, [progress, topic]);
+  }, [progress, topic, synonymWords]);
 
 
   useEffect(() => {
@@ -359,7 +368,7 @@ export function EnglishTopicPage() {
     dialogueInitRef.current = topic.id;
 
     const sessionKey = `english-dialogue-session-${topic.id}`;
-    const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic);
+    const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic, synonymWords);
     let nextState = readProgress();
     const current = getTopicProgress(nextState, topic.id, vocabTerms, grammarExamples, dialogueSentences);
     const dialogueDone = dialogueSentences.length > 0 && dialogueSentences.every((s) => current.dialogue[s]?.completed);
@@ -381,7 +390,7 @@ export function EnglishTopicPage() {
     queueMicrotask(() => {
       setDialogueIndex(firstIncomplete === -1 ? Math.max(0, dialogueSentences.length - 1) : firstIncomplete);
     });
-  }, [topic]);
+  }, [topic, synonymWords]);
 
   useEffect(() => {
     if (!timerDeadline) return;
@@ -549,7 +558,7 @@ export function EnglishTopicPage() {
   function applyReadScore(score: number, key?: string, kind: 'vocab' | 'grammar' | 'dialogue' = 'vocab') {
     if (!topic) return;
     const topicIdValue = topic.id;
-    const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic);
+    const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic, synonymWords);
     let nextState = progress;
     if (key && kind === 'vocab') {
       nextState = updateVocabularyScore(nextState, topicIdValue, key, score, vocabTerms, grammarExamples, dialogueSentences);
@@ -786,6 +795,76 @@ export function EnglishTopicPage() {
             })}
           </div>
         </div>
+
+        {(() => {
+          const topicSynonyms = (content.synonyms ?? []).filter((s) => s.topicId === topic.id);
+          if (topicSynonyms.length === 0) return null;
+          return (
+          <div className="english-today-block">
+            <h4>Top từ đồng nghĩa</h4>
+            <div className="english-synonym-groups">
+              {groupSynonyms(topicSynonyms).map((group) => {
+                const groupMeaning = group.items[0]?.meaning ?? '';
+                const groupKey = `${group.topicId}__${group.groupId}`;
+                return (
+                  <div className="english-synonym-group" key={groupKey}>
+                    <div className="english-synonym-group-title">
+                      {group.groupId}. {groupMeaning}
+                    </div>
+                    <div className="english-synonym-list">
+                      {group.items.map((item, index) => {
+                        const word = getSynonymWord(item.term);
+                        const example = getSynonymExample(item.term);
+                        const sp = topicProgress?.vocabulary[word] ?? { score: 0, completed: false };
+                        const spoken = readFeedback[word];
+                        const feedback = spoken ? getWordFeedback(word, spoken) : null;
+                        return (
+                          <div className="english-synonym-row" key={`${groupKey}-${index}`}>
+                            <div className="english-synonym-main">
+                              <div className="english-synonym-term">
+                                <strong className={feedback?.[0] === 'missed' ? 'score-low' : undefined}>{word}</strong>
+                                {item.term.includes('(') && (
+                                  <span className="english-synonym-pos">{item.term.split('\n')[0].replace(word, '').trim()}</span>
+                                )}
+                              </div>
+                              {item.pronunciation && <div className="english-synonym-ipa">{item.pronunciation}</div>}
+                              {example && <div className="english-synonym-example">{example}</div>}
+                              <div className="english-synonym-score">
+                                Phát âm: <span className={scoreClass(sp.score)}>{sp.score}%</span>
+                                {sp.completed ? ' (đạt ngưỡng)' : ' (chưa đạt)'}
+                              </div>
+                              <div className="english-synonym-actions">
+                                <button
+                                  className={`english-today-button secondary${isListening ? ' listening' : ''}`}
+                                  type="button"
+                                  onClick={() => handleReadAloud(word, word, 'vocab')}
+                                  disabled={isListening || sp.completed}
+                                >
+                                  {sp.completed ? 'Đã đạt' : isListening ? 'Đang nghe…' : sp.score > 0 ? 'Đọc lại' : 'Đọc từ này'}
+                                </button>
+                                <button className="english-today-button ghost" type="button" onClick={() => speakText(word)} disabled={isListening}>
+                                  🔊 Nghe mẫu
+                                </button>
+                                <button className="english-today-button ghost" type="button" onClick={() => speakSlowly(word)} disabled={isListening}>
+                                  🐢 Chậm
+                                </button>
+                              </div>
+                              {readNotice?.target === word && (
+                                <div className="english-synonym-notice">{readNotice.message}</div>
+                              )}
+                            </div>
+                            <div className="english-synonym-context">{item.context}</div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          );
+        })()}
 
         <div className="english-today-block">
           <h4>Grammar tương ứng</h4>

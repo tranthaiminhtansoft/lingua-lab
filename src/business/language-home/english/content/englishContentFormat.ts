@@ -1,6 +1,30 @@
 /** Shared formatting helpers for the English content pipeline. */
 
+import type { EnglishSynonymItem } from './englishContentTypes';
+
 export type EnglishQuizType = 'Single Best Answer' | 'Multiple Choice';
+
+export type EnglishSynonymGroupView = {
+  groupId: string;
+  topicId: string;
+  items: EnglishSynonymItem[];
+};
+
+/** Group synonym rows by topic + groupId, preserving sheet order. */
+export function groupSynonyms(items: EnglishSynonymItem[]): EnglishSynonymGroupView[] {
+  const groups = new Map<string, EnglishSynonymItem[]>();
+  for (const item of items) {
+    const key = `${item.topicId}::${item.groupId}`;
+    const list = groups.get(key) ?? [];
+    list.push(item);
+    groups.set(key, list);
+  }
+  return [...groups].map(([, groupItems]) => ({
+    groupId: groupItems[0]?.groupId ?? '',
+    topicId: groupItems[0]?.topicId ?? '',
+    items: groupItems,
+  }));
+}
 
 /** Remove an option label such as "A. " or "B) " from a quiz option. */
 export function stripQuizOptionPrefix(option: string): string {
@@ -13,6 +37,18 @@ export function formatQuizOptionLabel(index: number): string {
 }
 
 const PART_OF_SPEECH_LABEL = /\((n|v|adj|adv|phrase|phr\.?\s*v|prep|pron|conj|det|aux|interj)\)/gi;
+
+/** Get the word to speak/score from a synonym cell such as "lately (adv)\nEx: ...". */
+export function getSynonymWord(term: string): string {
+  return (term.split(/\r?\n/)[0] ?? '')
+    .replace(/\s*\([^)]*\)\s*$/, '')
+    .trim();
+}
+
+/** Get the example line below a synonym word, if any. */
+export function getSynonymExample(term: string): string {
+  return term.split(/\r?\n/).slice(1).join('\n').trim();
+}
 
 /** Split a vocabulary meaning into one line per recognized part-of-speech label. */
 export function splitVocabularyMeanings(meaning: string): string[] {
