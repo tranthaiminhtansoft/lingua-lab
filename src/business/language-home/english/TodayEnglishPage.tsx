@@ -159,12 +159,40 @@ export function TodayEnglishPage() {
             </div>
             <div className="english-progress-rules">
               <strong>Tiêu chí đánh giá</strong>
-              <ul>
-                <li><strong>0%</strong>: vòng tròn rỗng, chưa bắt đầu (chưa có mốc).</li>
-                <li><span className="score-low">1–49%</span>: vòng đỏ dâng từ đáy lên, thẻ có mốc <strong>CHƯA ĐẠT</strong>.</li>
-                <li><span className="score-mid">50–84%</span>: vòng vàng/cam dâng từ đáy lên, vẫn là <strong>CHƯA ĐẠT</strong>.</li>
-                <li><span className="score-high">85–100%</span>: vòng xanh lá dâng đầy; khi đạt sẽ hiện băng rôn <strong>ĐẠT</strong>.</li>
-              </ul>
+              <div className="english-criteria-list">
+                <div className="english-criteria-row">
+                  <TopicProgressRing progress={0} id="criteria-0" size={44} />
+                  <div className="english-criteria-text">
+                    <div className="english-criteria-label"><strong>0%</strong> · Chưa bắt đầu</div>
+                    <div className="english-criteria-desc">Vòng tròn rỗng, chưa có mốc.</div>
+                  </div>
+                  <span className="english-criteria-status is-none">—</span>
+                </div>
+                <div className="english-criteria-row">
+                  <TopicProgressRing progress={25} id="criteria-25" size={44} />
+                  <div className="english-criteria-text">
+                    <div className="english-criteria-label"><span className="score-low">1–49%</span> · Đang làm</div>
+                    <div className="english-criteria-desc">Màu đỏ dâng từ đáy lên.</div>
+                  </div>
+                  <span className="english-criteria-status is-fail">CHƯA ĐẠT</span>
+                </div>
+                <div className="english-criteria-row">
+                  <TopicProgressRing progress={65} id="criteria-65" size={44} />
+                  <div className="english-criteria-text">
+                    <div className="english-criteria-label"><span className="score-mid">50–84%</span> · Gần đạt</div>
+                    <div className="english-criteria-desc">Màu vàng/cam dâng từ đáy lên.</div>
+                  </div>
+                  <span className="english-criteria-status is-fail">CHƯA ĐẠT</span>
+                </div>
+                <div className="english-criteria-row">
+                  <TopicProgressRing progress={100} id="criteria-100" size={44} />
+                  <div className="english-criteria-text">
+                    <div className="english-criteria-label"><span className="score-high">85–100%</span> · Đạt xanh</div>
+                    <div className="english-criteria-desc">Màu xanh lá dâng đầy; hiện băng rôn ĐẠT.</div>
+                  </div>
+                  <span className="english-criteria-status is-pass">ĐẠT</span>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -281,40 +309,7 @@ export function TodayEnglishPage() {
                       <span className="english-topic-stamp" aria-label="Chưa đạt">CHƯA ĐẠT</span>
                     )}
                   </div>
-                  <div className={`english-topic-progress-ring ${scoreClass(tp.progress)}`} aria-label={`Tiến độ ${tp.progress}%`}>
-                    <svg viewBox="0 0 36 36" width="52" height="52">
-                      {tp.progress > 0 && (
-                        <defs>
-                          <clipPath id={`fill-${topic.id}`}>
-                            <rect x="0" y={36 - (36 * tp.progress) / 100} width="36" height={(36 * tp.progress) / 100} />
-                          </clipPath>
-                        </defs>
-                      )}
-                      <circle cx="18" cy="18" r="15.5" fill="#f6f4ef" stroke="#e7e5de" strokeWidth="2.5" />
-                      {tp.progress > 0 && (
-                        <>
-                          <circle
-                            cx="18"
-                            cy="18"
-                            r="15.5"
-                            fill={progressColor(tp.progress)}
-                            clipPath={`url(#fill-${topic.id})`}
-                            opacity="0.35"
-                          />
-                          <circle
-                            cx="18" cy="18" r="15.5" fill="none"
-                            stroke={progressColor(tp.progress)}
-                            strokeWidth="2.8" strokeLinecap="round"
-                            strokeDasharray={`${(tp.progress / 100) * 97.4} 97.4`}
-                            transform="rotate(-90 18 18)"
-                          />
-                        </>
-                      )}
-                      <text x="18" y="21" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#18253a">
-                        {tp.progress}%
-                      </text>
-                    </svg>
-                  </div>
+                  {available && <TopicProgressRing progress={tp.progress} id={`topic-${topic.id}`} />}
                 </div>
               </button>
             );
@@ -383,6 +378,47 @@ function progressColor(progress: number): string {
     `rgb(${Math.round(from[0] + (to[0] - from[0]) * t)}, ${Math.round(from[1] + (to[1] - from[1]) * t)}, ${Math.round(from[2] + (to[2] - from[2]) * t)})`;
   if (p <= 50) return mix([239, 68, 68], [245, 158, 11], p / 50);
   return mix([245, 158, 11], [34, 197, 94], (p - 50) / 50);
+}
+
+function TopicProgressRing({ progress, size = 52, id }: { progress: number; size?: number; id: string }) {
+  const safeProgress = Math.max(0, Math.min(100, Math.round(progress)));
+  const clipId = `fill-${id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+  return (
+    <div className={`english-topic-progress-ring ${scoreClass(safeProgress)}`} aria-label={`Tiến độ ${safeProgress}%`}>
+      <svg viewBox="0 0 36 36" width={size} height={size}>
+        {safeProgress > 0 && (
+          <defs>
+            <clipPath id={clipId}>
+              <rect x="0" y={36 - (36 * safeProgress) / 100} width="36" height={(36 * safeProgress) / 100} />
+            </clipPath>
+          </defs>
+        )}
+        <circle cx="18" cy="18" r="15.5" fill="#f6f4ef" stroke="#e7e5de" strokeWidth="2.5" />
+        {safeProgress > 0 && (
+          <>
+            <circle
+              cx="18"
+              cy="18"
+              r="15.5"
+              fill={progressColor(safeProgress)}
+              clipPath={`url(#${clipId})`}
+              opacity="0.35"
+            />
+            <circle
+              cx="18" cy="18" r="15.5" fill="none"
+              stroke={progressColor(safeProgress)}
+              strokeWidth="2.8" strokeLinecap="round"
+              strokeDasharray={`${(safeProgress / 100) * 97.4} 97.4`}
+              transform="rotate(-90 18 18)"
+            />
+          </>
+        )}
+        <text x="18" y="21" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#18253a">
+          {safeProgress}%
+        </text>
+      </svg>
+    </div>
+  );
 }
 
 function frequencyLabel(frequency: string): string {
