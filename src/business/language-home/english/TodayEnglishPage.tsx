@@ -136,7 +136,7 @@ export function TodayEnglishPage() {
                 <circle cx="21" cy="21" r="18" fill="none" stroke="#e7e5de" strokeWidth="4" />
                 <circle
                   cx="21" cy="21" r="18" fill="none"
-                  stroke={overallProgress >= 80 ? '#2f7a55' : overallProgress >= 50 ? '#b7791f' : '#c0392b'}
+                  stroke={overallProgress >= 85 ? '#2f7a55' : overallProgress >= 50 ? '#b7791f' : '#c0392b'}
                   strokeWidth="4" strokeLinecap="round"
                   strokeDasharray={`${(overallProgress / 100) * 113.1} 113.1`}
                   transform="rotate(-90 21 21)"
@@ -146,6 +146,14 @@ export function TodayEnglishPage() {
                 </text>
               </svg>
             </div>
+          </div>
+          <div className="english-progress-rules">
+            <strong>Quy tắc:</strong>
+            <ul>
+              <li>Cập nhật dữ liệu mới nhất (thường khi mở trang sẽ tự động cập nhật)</li>
+              <li>Hãy trung thực nỗ lực làm phần trăm cao nhất theo khả năng (đạt mức xanh lá) cho các chủ đề đang hiển thị bên dưới</li>
+              <li>Tiến độ chỉ đạt tuyệt đối khi tất cả các chủ đề đều hoàn thành phần trăm ở mức xanh lá (&gt;= 85%)</li>
+            </ul>
           </div>
           <p className="english-today-copy">
             {context.season}. {context.holiday}. Các chủ đề ưu tiên giao tiếp thực tế và IELTS 6.5–8.0.
@@ -263,7 +271,7 @@ function describeCheckResult(
 }
 
 function scoreClass(score: number): string {
-  if (score >= 80) return 'score-high';
+  if (score >= 85) return 'score-high';
   if (score >= 50) return 'score-mid';
   return 'score-low';
 }

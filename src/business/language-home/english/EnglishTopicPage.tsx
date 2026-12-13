@@ -25,7 +25,7 @@ import {
   updateDialogueScore,
   resetDialogueProgress,
   resetTopicProgress,
-  VOCAB_THRESHOLD,
+  PASSING_SCORE,
 } from './progress/englishProgress';
 import './todayEnglish.css';
 
@@ -103,7 +103,7 @@ function scoreText(spoken: string, expected: string): number {
 }
 
 function scoreClass(score: number): string {
-  if (score >= 80) return 'score-high';
+  if (score >= 85) return 'score-high';
   if (score >= 50) return 'score-mid';
   return 'score-low';
 }
@@ -581,8 +581,8 @@ export function EnglishTopicPage() {
     }
     setProgress(nextState);
     writeProgress(nextState);
-    playFeedbackSound(score > VOCAB_THRESHOLD);
-    if (key && kind === 'dialogue' && score > VOCAB_THRESHOLD) {
+    playFeedbackSound(score >= PASSING_SCORE);
+    if (key && kind === 'dialogue' && score >= PASSING_SCORE) {
       const completedIndex = dialogueSentences.indexOf(key);
       if (completedIndex >= 0) {
         setDialogueIndex((current) => Math.max(current, Math.min(completedIndex + 1, topic.dialogue.length - 1)));
@@ -1000,7 +1000,7 @@ export function EnglishTopicPage() {
           <section className="english-today-card" style={{ padding: 18 }}>
             <h4 style={{ margin: '0 0 10px', fontSize: 13, color: '#394eaa', textTransform: 'uppercase' }}>Kiểm tra đoạn hội thoại</h4>
             <p style={{ margin: '0 0 12px', color: '#697382', fontSize: 12 }}>
-              Đọc từng tin nhắn. Trên {VOCAB_THRESHOLD}% mới đạt và mở tin nhắn tiếp theo.
+              Đọc từng tin nhắn. Đạt từ {PASSING_SCORE}% mới mở tin nhắn tiếp theo.
             </p>
             <div style={{ display: 'grid', gap: 10 }}>
               {topic.dialogue.slice(0, dialogueIndex + 1).map((sentence, index) => {

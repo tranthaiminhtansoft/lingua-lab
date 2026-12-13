@@ -3,7 +3,7 @@ import {
   getTopicProgress,
   resetTopicProgress,
   updateVocabularyScore,
-  VOCAB_THRESHOLD,
+  PASSING_SCORE,
 } from './englishProgress';
 
 test('resetTopicProgress clears only the requested topic', () => {
@@ -18,12 +18,12 @@ test('resetTopicProgress clears only the requested topic', () => {
   expect(getTopicProgress(reset, 'autumn', ['energy level'], []).progress).toBe(0);
 });
 
-test('pronunciation passes only when the score is above 85 percent', () => {
+test('pronunciation passes when the score is at least 85 percent', () => {
   let state = createEmptyProgress();
-  state = updateVocabularyScore(state, 'greetings', 'Good morning', 85, ['Good morning']);
+  state = updateVocabularyScore(state, 'greetings', 'Good morning', 84, ['Good morning']);
   expect(state.topics.greetings.vocabulary['Good morning'].completed).toBe(false);
 
-  state = updateVocabularyScore(state, 'greetings', 'Good morning', 86, ['Good morning']);
+  state = updateVocabularyScore(state, 'greetings', 'Good morning', 85, ['Good morning']);
   expect(state.topics.greetings.vocabulary['Good morning'].completed).toBe(true);
-  expect(VOCAB_THRESHOLD).toBe(85);
+  expect(PASSING_SCORE).toBe(85);
 });
