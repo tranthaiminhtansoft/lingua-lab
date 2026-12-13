@@ -118,13 +118,13 @@ export async function fetchEnglishContentFromSheet(
   const discovery = await discoverGids(url, signal);
   const { gids, usedFallback } = discovery;
   if (usedFallback) {
-    errors.push("⚠️ Không tải được trang Google Sheet (có thể do CORS hoặc link sai). Đang dùng danh sách tab mặc định.");
+    errors.push("⚠️ Không tải được trang bảng tính (có thể do CORS hoặc link sai). Đang dùng danh sách tab mặc định.");
   }
 
   const tabEntries = await Promise.all(SHEET_TABS.map(async (tab) => {
     const gid = gids[tab];
     if (!gid) {
-      errors.push(`Tab '${tab}' không tồn tại trong Google Sheet.`);
+      errors.push(`Tab '${tab}': không tồn tại.`);
       return [tab, null] as const;
     }
     const text = await fetchText(sheetCsvUrl(url, gid), signal);
@@ -140,7 +140,7 @@ export async function fetchEnglishContentFromSheet(
   // Detect completely unreachable sheet
   const fetchedTabs = SHEET_TABS.filter((tab) => tabs[tab] !== null);
   if (fetchedTabs.length === 0) {
-    errors.push("❌ Không thể kết nối đến Google Sheet. Vui lòng kiểm tra link Publish-to-web và quyền truy cập.");
+    errors.push("❌ Không thể kết nối đến bảng tính. Vui lòng kiểm tra link Publish-to-web và quyền truy cập.");
     return { content: null, errors, warnings };
   }
 
@@ -333,7 +333,7 @@ export function parseEnglishSheetTabs(
     synonyms,
   };
 
-  const result = parseEnglishContent(bank, "Google Sheet");
+  const result = parseEnglishContent(bank, "");
   if (!result.content) {
     return { content: null, errors: [...errors, ...result.errors], warnings: [...warnings, ...result.warnings] };
   }

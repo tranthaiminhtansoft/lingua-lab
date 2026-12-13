@@ -268,23 +268,25 @@ function parseSynonymItem(value: unknown, context: string, errors: string[]): En
 export function parseEnglishContent(value: unknown, baseContext = 'Dữ liệu'): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
+  const prefix = (msg: string) => (baseContext ? `${baseContext}: ${msg}` : msg);
+  const label = (msg: string) => (baseContext ? `${baseContext}, ${msg}` : msg);
   if (!isRecord(value)) {
-    errors.push(`${baseContext}: Dữ liệu không phải object hợp lệ.`);
+    errors.push(prefix('Dữ liệu không phải object hợp lệ.'));
     return { content: null, errors, warnings };
   }
   const { version, updatedAt, topics, synonyms } = value;
   let hasError = false;
 
   if (!isText(version) || version.length > MAX_VERSION_LENGTH) {
-    errors.push(`${baseContext}: Thiếu hoặc sai cột 'version' (chuỗi, tối đa 40 ký tự).`);
+    errors.push(prefix("Thiếu hoặc sai cột 'version' (chuỗi, tối đa 40 ký tự)."));
     hasError = true;
   }
   if (!isIsoDate(updatedAt)) {
-    errors.push(`${baseContext}: Thiếu hoặc sai cột 'updatedAt' (định dạng YYYY-MM-DD).`);
+    errors.push(prefix("Thiếu hoặc sai cột 'updatedAt' (định dạng YYYY-MM-DD)."));
     hasError = true;
   }
   if (!Array.isArray(topics) || topics.length === 0) {
-    errors.push(`${baseContext}: Thiếu danh sách 'topics' (phải có ít nhất 1 chủ đề).`);
+    errors.push(prefix("Thiếu danh sách 'topics' (phải có ít nhất 1 chủ đề)."));
     return { content: null, errors, warnings };
   }
 
@@ -292,7 +294,7 @@ export function parseEnglishContent(value: unknown, baseContext = 'Dữ liệu')
   const ids = new Set<string>();
   for (let i = 0; i < topics.length; i++) {
     const item = topics[i];
-    const ctx = `${baseContext}, chủ đề #${i + 1}`;
+    const ctx = label(`chủ đề #${i + 1}`);
     const topic = parseTopic(item, ctx, errors);
     if (topic === null) {
       hasError = true;
@@ -308,10 +310,10 @@ export function parseEnglishContent(value: unknown, baseContext = 'Dữ liệu')
   let parsedSynonyms: EnglishSynonymItem[] | undefined;
   if (synonyms !== undefined) {
     if (!Array.isArray(synonyms)) {
-      errors.push(`${baseContext}: Danh sách 'synonyms' không hợp lệ.`);
+      errors.push(prefix("Danh sách 'synonyms' không hợp lệ."));
       hasError = true;
     } else {
-      const parsed = parseArray(synonyms, parseSynonymItem, `${baseContext}, từ đồng nghĩa`, errors);
+      const parsed = parseArray(synonyms, parseSynonymItem, label('từ đồng nghĩa'), errors);
       if (parsed === null) hasError = true;
       else parsedSynonyms = parsed;
     }
