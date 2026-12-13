@@ -16,7 +16,7 @@
     <figure><img src="assets/release-trigger-success.jpg" alt="Successful dispatch job log showing the separate PRD Release run URL"><figcaption>This opens the child <strong>PRD Release</strong> run, not the trigger run. Example <a href="https://github.com/tranthaiminhtansoft/lingua-lab/actions/runs/37110833514">trigger run #37110833514</a>.</figcaption></figure>
   </li>
   <li><h2>Confirm candidate</h2>
-    <p><code>candidate_ref</code> must be <code>release/homelab/YYYYMMDD</code> for the release date. Example: 4 October 2026 → <code>release/homelab/20261004</code>.</p>
+    <p><code>candidate_ref</code> must be <code>release/homelab/YYYYMMDD</code> (or <code>release/homelab/YYYYMMDD-NNN</code> for same-day reruns, e.g. <code>-001</code>). Example: 4 October 2026 → <code>release/homelab/20261004</code>.</p>
     <p>Confirm the pinned commit SHA matches the approved commit.</p>
     <figure><img src="assets/release-candidate-success.jpg" alt="Successful PRD Release run summary showing the candidate branch and release date"><figcaption>Recorded example from <a href="https://github.com/tranthaiminhtansoft/lingua-lab/actions/runs/37110848365">PRD Release #6</a>: <code>release/homelab/20261003</code>. Use the current release date, not this past run.</figcaption></figure>
   </li>
