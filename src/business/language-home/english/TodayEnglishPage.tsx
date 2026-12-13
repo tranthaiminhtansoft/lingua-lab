@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   checkEnglishContentApi,
@@ -29,6 +29,12 @@ export function TodayEnglishPage() {
   const [selectedTopic, setSelectedTopic] = useState<EnglishTopic | null>(null);
   const [lastCheckedAt, setLastCheckedAt] = useState(() => new Date());
   const [frequencyFilter, setFrequencyFilter] = useState<string>('all');
+  const [showContentModal, setShowContentModal] = useState(false);
+  const [contentMaxHeight, setContentMaxHeight] = useState<number | undefined>(undefined);
+  const [contentOverflowing, setContentOverflowing] = useState(false);
+  const contextRef = useRef<HTMLElement | null>(null);
+  const refreshRef = useRef<HTMLElement | null>(null);
+  const refreshBodyRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -71,6 +77,52 @@ export function TodayEnglishPage() {
     () => (content.synonyms ?? []).map((item) => getSynonymWord(item.term)).filter(Boolean),
     [content.synonyms],
   );
+
+  useEffect(() => {
+    const left = contextRef.current;
+    const right = refreshRef.current;
+    const body = refreshBodyRef.current;
+    if (!left || !right || !body) return;
+
+    const update = () => {
+      const stacked = window.innerWidth <= 734;
+      if (stacked) {
+        setContentMaxHeight(undefined);
+        setContentOverflowing(false);
+        return;
+      }
+      const leftHeight = left.getBoundingClientRect().height;
+      if (leftHeight <= 0) return;
+      // Measure full aside height with body unclamped.
+      const prevMax = body.style.maxHeight;
+      const prevOverflow = body.style.overflow;
+      body.style.maxHeight = 'none';
+      body.style.overflow = 'visible';
+      const fullAside = right.getBoundingClientRect().height;
+      const fullBody = body.getBoundingClientRect().height;
+      body.style.maxHeight = prevMax;
+      body.style.overflow = prevOverflow;
+      const over = fullAside > leftHeight + 8;
+      const nonBody = fullAside - fullBody;
+      const maxBody = Math.max(120, Math.floor(leftHeight - nonBody - 16));
+      setContentOverflowing(over);
+      setContentMaxHeight(over ? maxBody : undefined);
+    };
+
+    update();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', update);
+      return () => window.removeEventListener('resize', update);
+    }
+    const observer = new ResizeObserver(() => update());
+    observer.observe(left);
+    observer.observe(right);
+    window.addEventListener('resize', update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [context, checkResult, isChecking, lastCheckedAt]);
 
   const availableTopicIds = useMemo(
     () => context?.topics.filter((topic) => isTopicAvailableApi(topic, today)).map((topic) => topic.id) ?? [],
@@ -129,7 +181,7 @@ export function TodayEnglishPage() {
       </div>
 
       <section className="english-today-hero">
-        <article className="english-today-card english-today-context">
+        <article ref={contextRef} className="english-today-card english-today-context">
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <span style={{ fontWeight: 700, fontSize: 14, color: '#18253a' }}>Tiến độ</span>
             <div className="english-donut" aria-label={`Tiến độ ${overallProgress}%`}>
@@ -196,45 +248,63 @@ export function TodayEnglishPage() {
             </div>
           </div>
         </article>
-        <aside className="english-today-card english-today-refresh">
-          <h2>Dữ liệu nội dung</h2>
-          <p>Bản đang dùng: {content.version} · cập nhật {content.updatedAt}</p>
-          <p aria-live="polite" style={{ color: checkResult?.status === 'fallback' ? '#d32f2f' : 'inherit' }}>
-            {describeCheckResult(checkResult, isChecking)}
-          </p>
-          {(checkResult?.errors?.length ?? 0) > 0 && (
-            <div className="english-content-issues is-error" aria-live="polite">
-              <strong>Chi tiết lỗi</strong>
-              <ul>
-                {checkResult!.errors!.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}
-              </ul>
-            </div>
-          )}
-          {(checkResult?.warnings?.length ?? 0) > 0 && (
-            <div className="english-content-issues is-warning" aria-live="polite">
-              <strong>Cảnh báo</strong>
-              <ul>
-                {checkResult!.warnings!.map((warning, index) => <li key={`${warning}-${index}`}>{warning}</li>)}
-              </ul>
-            </div>
-          )}
-          {(checkResult?.changes?.length ?? 0) > 0 && (
-            <div className="english-content-changes" aria-live="polite">
-              <strong>Chi tiết thay đổi</strong>
-              <ul>
-                {checkResult!.changes!.map((change, index) => <li key={`${change}-${index}`}>{change}</li>)}
-              </ul>
-            </div>
-          )}
-          <p className="english-content-checked-at">Kiểm tra lúc {lastCheckedAt.toLocaleTimeString('vi-VN')}</p>
-          <button
-            className="english-today-button secondary"
-            type="button"
-            disabled={isChecking}
-            onClick={() => void handleRefresh()}
+        <aside
+          ref={refreshRef}
+          className={`english-today-card english-today-refresh${contentOverflowing ? ' is-clamped' : ''}`}
+        >
+          <div
+            ref={refreshBodyRef}
+            className="english-content-panel-body"
+            style={contentOverflowing && contentMaxHeight ? { maxHeight: Math.max(120, contentMaxHeight - 120), overflow: 'hidden' } : undefined}
           >
-            {isChecking ? 'Đang kiểm tra…' : 'Bấm vào đây để lấy dữ liệu mới'}
-          </button>
+            <h2>Dữ liệu nội dung</h2>
+            <p>Bản đang dùng: {content.version} · cập nhật {content.updatedAt}</p>
+            <p aria-live="polite" style={{ color: checkResult?.status === 'fallback' ? '#d32f2f' : 'inherit' }}>
+              {describeCheckResult(checkResult, isChecking)}
+            </p>
+            {(checkResult?.errors?.length ?? 0) > 0 && (
+              <div className="english-content-issues is-error" aria-live="polite">
+                <strong>Chi tiết lỗi</strong>
+                <ul>
+                  {checkResult!.errors!.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}
+                </ul>
+              </div>
+            )}
+            {(checkResult?.warnings?.length ?? 0) > 0 && (
+              <div className="english-content-issues is-warning" aria-live="polite">
+                <strong>Cảnh báo</strong>
+                <ul>
+                  {checkResult!.warnings!.map((warning, index) => <li key={`${warning}-${index}`}>{warning}</li>)}
+                </ul>
+              </div>
+            )}
+            {(checkResult?.changes?.length ?? 0) > 0 && (
+              <div className="english-content-changes" aria-live="polite">
+                <strong>Chi tiết thay đổi</strong>
+                <ul>
+                  {checkResult!.changes!.map((change, index) => <li key={`${change}-${index}`}>{change}</li>)}
+                </ul>
+              </div>
+            )}
+            <p className="english-content-checked-at">Kiểm tra lúc {lastCheckedAt.toLocaleTimeString('vi-VN')}</p>
+          </div>
+          {!contentOverflowing && (
+            <button
+              className="english-today-button secondary"
+              type="button"
+              disabled={isChecking}
+              onClick={() => void handleRefresh()}
+            >
+              {isChecking ? 'Đang kiểm tra…' : 'Bấm vào đây để lấy dữ liệu mới'}
+            </button>
+          )}
+          {contentOverflowing && (
+            <div className="english-content-more">
+              <button type="button" className="english-content-more-button" onClick={() => setShowContentModal(true)}>
+                Xem thêm
+              </button>
+            </div>
+          )}
         </aside>
       </section>
 
@@ -338,6 +408,51 @@ export function TodayEnglishPage() {
               <button className="english-today-button" type="button" onClick={startSelectedTopic}>
                 Bắt đầu làm bài
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showContentModal && (
+        <div className="english-timer-modal-backdrop" onClick={() => setShowContentModal(false)}>
+          <div className="english-timer-modal english-content-modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            <h2>Dữ liệu nội dung</h2>
+            <p>Bản đang dùng: {content.version} · cập nhật {content.updatedAt}</p>
+            <p style={{ color: checkResult?.status === 'fallback' ? '#d32f2f' : 'inherit' }}>
+              {describeCheckResult(checkResult, isChecking)}
+            </p>
+            <div className="english-content-modal-body">
+              {(checkResult?.errors?.length ?? 0) > 0 && (
+                <div className="english-content-issues is-error">
+                  <strong>Chi tiết lỗi</strong>
+                  <ul>
+                    {checkResult!.errors!.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}
+                  </ul>
+                </div>
+              )}
+              {(checkResult?.warnings?.length ?? 0) > 0 && (
+                <div className="english-content-issues is-warning">
+                  <strong>Cảnh báo</strong>
+                  <ul>
+                    {checkResult!.warnings!.map((warning, index) => <li key={`${warning}-${index}`}>{warning}</li>)}
+                  </ul>
+                </div>
+              )}
+              {(checkResult?.changes?.length ?? 0) > 0 && (
+                <div className="english-content-changes">
+                  <strong>Chi tiết thay đổi</strong>
+                  <ul>
+                    {checkResult!.changes!.map((change, index) => <li key={`${change}-${index}`}>{change}</li>)}
+                  </ul>
+                </div>
+              )}
+              <p className="english-content-checked-at">Kiểm tra lúc {lastCheckedAt.toLocaleTimeString('vi-VN')}</p>
+            </div>
+            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 12 }}>
+              <button className="english-today-button secondary" type="button" disabled={isChecking} onClick={() => void handleRefresh()}>
+                {isChecking ? 'Đang kiểm tra…' : 'Bấm vào đây để lấy dữ liệu mới'}
+              </button>
+              <button className="english-today-button" type="button" onClick={() => setShowContentModal(false)}>Đóng</button>
             </div>
           </div>
         </div>

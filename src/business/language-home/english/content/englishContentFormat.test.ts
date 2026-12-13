@@ -2,6 +2,7 @@ import {
   getSynonymExample,
   getSynonymWord,
   groupSynonyms,
+  splitTermAndPos,
   splitVocabularyMeanings,
 } from './englishContentFormat';
 
@@ -46,3 +47,10 @@ test('groups synonym rows by groupId in sheet order', () => {
     ]);
 });
 
+
+test('splits term and POS without affecting the word', () => {
+  expect(splitTermAndPos('energy level (n)')).toEqual({ word: 'energy level', pos: '(n)' });
+  expect(splitTermAndPos('toast (n)(v)')).toEqual({ word: 'toast', pos: '(n)(v)' });
+  expect(splitTermAndPos('piggyback (v - lit/fig)')).toEqual({ word: 'piggyback', pos: '(v - lit/fig)' });
+  expect(splitTermAndPos('set off')).toEqual({ word: 'set off', pos: '' });
+});
