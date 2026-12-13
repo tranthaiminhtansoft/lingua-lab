@@ -179,12 +179,14 @@
       <h2>2. Workflow Overview</h2>
       <h3 id="workflow-sources">Workflow sources</h3>
       <ul class="workflow-sources">
-        <li><a href="https://github.com/tranthaiminhtansoft/lingua-lab/blob/master/.github/workflows/ci.yml"><strong class="path"><code>.github/workflows/ci.yml</code></strong></a> · PR application CI.</li>
+        <li><a href="https://github.com/tranthaiminhtansoft/lingua-lab/blob/master/.github/workflows/ci-smoke.yml"><strong class="path"><code>.github/workflows/ci-smoke.yml</code></strong></a> · PR CI smoke/validation (lint, typecheck, build, endpoint smoke, repo policy, application validation).</li>
+        <li><a href="https://github.com/tranthaiminhtansoft/lingua-lab/blob/master/.github/workflows/ci-e2e.yml"><strong class="path"><code>.github/workflows/ci-e2e.yml</code></strong></a> · PR full Playwright E2E (<code>CIE2E</code>).</li>
         <li><a href="https://github.com/tranthaiminhtansoft/lingua-lab/blob/master/.github/workflows/release-gate.yml"><strong class="path"><code>.github/workflows/release-gate.yml</code></strong></a> · required PR status gate.</li>
         <li><a href="https://github.com/tranthaiminhtansoft/lingua-lab/blob/master/.github/workflows/prd-create-release-branch.yml"><strong class="path"><code>.github/workflows/prd-create-release-branch.yml</code></strong></a> · release branch creation.</li>
         <li><a href="https://github.com/tranthaiminhtansoft/lingua-lab/blob/master/.github/workflows/prd-release.yml"><strong class="path"><code>.github/workflows/prd-release.yml</code></strong></a> · release orchestration, verification, and publication.</li>
         <li><a href="https://github.com/tranthaiminhtansoft/lingua-lab/blob/master/.github/workflows/wc-release-pages.yml"><strong class="path"><code>.github/workflows/wc-release-pages.yml</code></strong></a> · reusable Pages deployment.</li>
         <li><a href="https://github.com/tranthaiminhtansoft/lingua-lab/blob/master/.github/workflows/prd-rollback.yml"><strong class="path"><code>.github/workflows/prd-rollback.yml</code></strong></a> · stable artifact recovery.</li>
+        <li><strong class="path"><code>.github/workflows/ci-ut-*.yml</code></strong> · per-business unit-test workflows (<code>CIUT ...</code>).</li>
       </ul>
       <h3 id="workflow-diagram">Overview</h3>
       <p>The flowchart shows workflow files, dispatch, and the actor that starts each entry point. Internal jobs and steps are intentionally omitted.</p>
@@ -200,7 +202,7 @@
       </ul>
 
       <h4>Trigger and path filter</h4>
-      <p><strong class="path"><code>.github/workflows/ci.yml</code></strong> starts on pull requests targeting <code>master</code> when at least one changed path matches its allowlist. <span class="status disabled" role="img" aria-label="Disabled">✕</span>Push trigger is not configured.</p>
+      <p><strong class="path"><code>.github/workflows/ci-smoke.yml</code></strong>, <strong class="path"><code>.github/workflows/ci-e2e.yml</code></strong>, and <strong class="path"><code>.github/workflows/ci-ut-*.yml</code></strong> start on pull requests targeting <code>master</code> when changed paths match their allowlists. <span class="status disabled" role="img" aria-label="Disabled">✕</span>Push trigger is not configured.</p>
       <div class="table-wrap"><table class="paths-table">
         <thead><tr><th>Included path groups</th><th>Path-filter behavior</th></tr></thead>
         <tbody>
@@ -212,25 +214,29 @@
       </table></div>
 
       <h4>Pass and fail conditions</h4>
-      <h5>Application validation</h5>
+      <h5>CISMOKE (Application validation)</h5>
       <ul class="condition-list pass-list">
         <li><span class="status pass" role="img" aria-label="Pass">✓</span><code>npm ci</code> completes.</li>
         <li><span class="status pass" role="img" aria-label="Pass">✓</span>Lint passes.</li>
         <li><span class="status pass" role="img" aria-label="Pass">✓</span>Type checking passes.</li>
-        <li><span class="status pass" role="img" aria-label="Pass">✓</span>Unit tests pass (changed files only).</li>
         <li><span class="status pass" role="img" aria-label="Pass">✓</span>Pages-base build succeeds.</li>
-        <li><span class="status pass" role="img" aria-label="Pass">✓</span>Chromium browser smoke checks pass.</li>
+        <li><span class="status pass" role="img" aria-label="Pass">✓</span>Endpoint smoke access checks pass (app routes + docs pages, Playwright Chromium).</li>
+      </ul>
+      <h5>CIE2E / CIUT</h5>
+      <ul class="condition-list pass-list">
+        <li><span class="status pass" role="img" aria-label="Pass">✓</span><code>CIE2E</code> passes (full Playwright E2E suite).</li>
+        <li><span class="status pass" role="img" aria-label="Pass">✓</span>Per-business <code>CIUT ...</code> workflows pass for their scoped unit tests.</li>
       </ul>
       <h5>Release Gate pass</h5>
       <ul class="condition-list pass-list">
         <li><span class="status pass" role="img" aria-label="Pass">✓</span>Trusted policy configuration is valid.</li>
         <li><span class="status pass" role="img" aria-label="Pass">✓</span>The current-head <code>check-prs-description / check-prs-description</code> succeeds for every PR.</li>
-        <li><span class="status pass" role="img" aria-label="Pass">✓</span>When changed paths match the trusted allowlist, policy validation and result-aggregating Application validation also succeed within 25 minutes.</li>
+        <li><span class="status pass" role="img" aria-label="Pass">✓</span>When changed paths match the trusted allowlist, policy validation, result-aggregating Application validation, <code>CIE2E</code>, and all reported <code>CIUT ...</code> checks succeed within 25 minutes.</li>
         <li><span class="status pass" role="img" aria-label="Pass">✓</span>When no changed path matches, only the applicable application CI wait is skipped; PR description validation remains required.</li>
       </ul>
       <ul class="gate-fail"><li><strong>Release Gate fail</strong><ul class="condition-list"><li>Policy configuration is invalid.</li><li>PR head is stale.</li><li>Changed-file list is incomplete.</li><li>A required CI check fails.</li><li>The 25-minute wait expires.</li></ul></li></ul>
       <p>The required status is <code>Release Gate</code> with strict up-to-date checking.</p>
-      <p class="callout"><strong>Configuration boundary:</strong> branch protection requires <code>Release Gate</code>, not the two application CI job names directly. The release gate reads the allowlist from the trusted PR base and checks results for the current PR head. A path-filtered skip can leave other checks skipped or pending; do not assume a skipped check satisfies a required status.</p>
+      <p class="callout"><strong>Configuration boundary:</strong> branch protection requires <code>Release Gate</code>, not individual CI job names directly. The release gate reads the allowlist from the trusted PR base (<code>ci-smoke.yml</code>, fallback <code>ci.yml</code>) and checks results for the current PR head. A path-filtered skip can leave other checks skipped or pending; do not assume a skipped check satisfies a required status.</p>
       <div class="diagram">
         <h4>PR check sequence</h4>
       <iframe class="ci-sequence-frame" title="Archify pull-request CI sequence" src="ci-workflow.html?theme=light" loading="lazy"></iframe>

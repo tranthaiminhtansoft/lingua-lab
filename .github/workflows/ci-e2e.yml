@@ -1,0 +1,54 @@
+name: CIE2E
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/app/**'
+      - 'src/business/language-home/**'
+      - 'src/shared/**'
+      - 'src/test/**'
+      - 'public/**'
+      - 'e2e/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - 'eslint.config.js'
+      - 'tsconfig*.json'
+      - 'vite.config.ts'
+      - 'vitest.config.ts'
+      - 'playwright.config.ts'
+      - 'src/business/docs/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: CIE2E
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-and-install
+      - name: Build GitHub Pages candidate
+        env:
+          GITHUB_ACTIONS: 'true'
+          VITE_ENGLISH_CONTENT_URL: ${{ vars.VITE_ENGLISH_CONTENT_URL || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSDJlOFNoysAgrM9hRRHzPvqHEnz3tjEm9XMVEeASsN-TRyfKy__Zy20Py67yqW4nyc3NGlP3T3K46J/pubhtml' }}
+        run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Serve prebuilt artifact
+        run: node e2e/pages-server.mjs &
+      - name: Run E2E checks
+        env:
+          CI: ''
+          GITHUB_ACTIONS: 'true'
+        run: npx playwright test --project=chromium

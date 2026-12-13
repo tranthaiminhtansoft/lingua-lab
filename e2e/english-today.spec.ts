@@ -17,7 +17,7 @@ test('English Today shows daily topics and a start timer popup', async ({ page }
 test('English Today refreshes content from the JSON bank', async ({ page }) => {
   await page.goto('english');
   await expect(page.getByText(/Bản đang dùng:/)).toBeVisible();
-  await page.getByRole('button', { name: 'Kiểm tra bản mới' }).click();
+  await page.getByRole('button', { name: 'Bấm vào đây để lấy dữ liệu mới' }).click();
   await expect(page.getByText(/Bạn đang dùng bản nội dung mới nhất|Đã cập nhật nội dung/)).toBeVisible();
 });
 

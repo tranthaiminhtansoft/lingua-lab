@@ -1,0 +1,42 @@
+name: CIUT English Services
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/app/**'
+      - 'src/business/language-home/**'
+      - 'src/shared/**'
+      - 'src/test/**'
+      - 'public/**'
+      - 'e2e/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - 'eslint.config.js'
+      - 'tsconfig*.json'
+      - 'vite.config.ts'
+      - 'vitest.config.ts'
+      - 'playwright.config.ts'
+      - 'src/business/docs/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-ut-english-services-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: CIUT English Services
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-and-install
+      - name: Run unit tests
+        run: npm run test:unit -- --run src/business/language-home/english/services
