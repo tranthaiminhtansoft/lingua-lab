@@ -4,7 +4,8 @@ export type EnglishVocabularyItem = {
   pronunciation: string;
   /** Synonyms or usage cases, multiline text. */
   synonyms?: string;
-  score: number;
+  /** Legacy/default score from content; actual progress is stored per user in localStorage. */
+  score?: number;
 };
 
 export type EnglishGrammarAlternative = {
@@ -46,6 +47,21 @@ export type EnglishQuiz = {
   /** All correct answer indices for multiple-choice questions. */
   answerIndices?: number[];
   explanation: string;
+};
+
+/**
+ * One word in a synonym group from the `synonyms` sheet. `term` may contain a
+ * part-of-speech label and an example line, e.g. "lately (adv)\nEx: ...".
+ */
+export type EnglishSynonymItem = {
+  groupId: string;
+  topicId: string;
+  term: string;
+  pronunciation: string;
+  meaning: string;
+  context: string;
+  /** Legacy/default score from content; actual progress is stored per user in localStorage. */
+  score?: number;
 };
 
 export type EnglishTheme = string;
@@ -108,4 +124,6 @@ export type EnglishContentBank = {
   version: string;
   updatedAt: string;
   topics: EnglishTopic[];
+  /** Synonym groups shared across topics, read from the `synonyms` tab. */
+  synonyms?: EnglishSynonymItem[];
 };

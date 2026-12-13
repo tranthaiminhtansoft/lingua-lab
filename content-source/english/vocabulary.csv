@@ -1,152 +1,128 @@
-﻿topicId,term,meaning,pronunciation,synonyms,score
-christmas-celebration,Christmas,(n) Giáng sinh,/ˈkrɪsməs/,,0
-christmas-celebration,gift,(n) quà tặng,/ɡɪft/,"[Khi nói về món quà nói chung, nhất là quà Giáng sinh]
-I bought a small gift for my sister.
-(Tôi đã mua một món quà nhỏ cho em gái.)
-
-[Khi món quà được gói cẩn thận trong hộp hoặc giấy trang trí]
-present - /ˈprezənt/ - (n) món quà (trang trọng hơn gift)",0
-christmas-celebration,decoration,(n) đồ trang trí,/ˌdekəˈreɪʃən/,,0
-christmas-celebration,festive,(adj) mang không khí lễ hội,/ˈfestɪv/,"[Khi miêu tả không khí, ánh đèn hoặc đồ trang trí mang phong cách lễ hội]
+topicId,term,meaning,pronunciation,synonyms
+christmas-celebration,Christmas (n),(n) Giáng sinh,/ˈkrɪsməs/,
+christmas-celebration,decoration (n),(n) đồ trang trí,/ˌdekəˈreɪʃən/,
+christmas-celebration,festive (adj),(adj) mang không khí lễ hội,/ˈfestɪv/,"[Khi miêu tả không khí, ánh đèn hoặc đồ trang trí mang phong cách lễ hội]
 The whole street looks festive with all the lights.
 (Cả con phố trông rực rỡ không khí lễ hội nhờ đèn trang trí.)
 
 [Khi nói về cả mùa lễ hội nói chung]
-festive season - /ˈfestɪv ˈsiːzən/ - (n) mùa lễ hội",0
-christmas-celebration,gather,(v) tụ họp,/ˈɡæðər/,"[Khi cả gia đình hoặc bạn bè tụ họp ở một nơi]
-The whole family gathers at my grandparents' house.
-(Cả gia đình tụ họp ở nhà ông bà.)
-
-[Khi muốn nói “quây quần” thân mật hơn]
-get together - /ɡet təˈɡeðər/ - (phr v) quây quần, gặp gỡ",0
-christmas-celebration,family dinner,(n) bữa tối gia đình,/ˈfæməli ˈdɪnər/,,0
-christmas-celebration,carol,(n) bài thánh ca,/ˈkærəl/,,0
-christmas-celebration,celebrate,"(v) ăn mừng, tổ chức",/ˈseləbreɪt/,,0
-christmas-celebration,reindeer,(n) tuần lộc,/ˈreɪndɪr/,,0
-christmas-celebration,ornament,(n) đồ trang trí,/ˈɔːrnəmənt/,,0
-christmas-celebration,Santa sack,(n) túi quà của ông già Noel,/ˈsæntə sæk/,,0
-christmas-celebration,sleigh,(n) xe trượt tuyết,/sleɪ/,,0
-christmas-celebration,elf,(n) chú lùn giúp việc,/elf/,,0
-christmas-celebration,snowman,(n) người tuyết,/ˈsnoʊmæn/,,0
-christmas-celebration,feast,(n) bữa tiệc thịnh soạn,/fiːst/,,0
-christmas-celebration,chimney,(n) ống khói,/ˈtʃɪmni/,,0
-christmas-celebration,fireplace,(n) lò sưởi,/ˈfaɪərpleɪs/,,0
-christmas-celebration,scarf,(n) khăn quàng,/skɑːrf/,,0
-christmas-celebration,turkey,(n) gà tây,/ˈtɜːrki/,,0
-christmas-celebration,mince pie,(n) bánh nhân mứt,/ˌmɪns ˈpaɪ/,,0
-christmas-celebration,gingerbread man,(n) bánh quy gừng hình người,/ˈdʒɪndʒərbred mæn/,,0
-christmas-celebration,yule log cake,(n) bánh khúc gỗ,/juːl lɔːɡ keɪk/,,0
-christmas-celebration,mulled wine,(n) rượu vang nóng,/məld waɪn/,,0
-christmas-celebration,Secret Santa,(n) trò bốc thăm tặng quà,/ˌsiːkrət ˈsæntə/,,0
-tet-lunar-new-year,Tết,(n) Tết,/tet/,,0
-tet-lunar-new-year,lucky money,(n) lì xì,/ˈlʌki ˈmʌni/,"[Khi nói về tiền mừng tuổi trong phong bao đỏ]
+festive season - /ˈfestɪv ˈsiːzən/ - (n) mùa lễ hội"
+christmas-celebration,family dinner (n),(n) bữa tối gia đình,/ˈfæməli ˈdɪnər/,
+christmas-celebration,carol (n),(n) bài thánh ca,/ˈkærəl/,
+christmas-celebration,celebrate (v),"(v) ăn mừng, tổ chức",/ˈseləbreɪt/,
+christmas-celebration,reindeer (n),(n) tuần lộc,/ˈreɪndɪr/,
+christmas-celebration,ornament (n),(n) đồ trang trí,/ˈɔːrnəmənt/,
+christmas-celebration,Santa sack (n),(n) túi quà của ông già Noel,/ˈsæntə sæk/,
+christmas-celebration,sleigh (n),(n) xe trượt tuyết,/sleɪ/,
+christmas-celebration,elf (n),(n) chú lùn giúp việc,/elf/,
+christmas-celebration,snowman (n),(n) người tuyết,/ˈsnoʊmæn/,
+christmas-celebration,feast (n),(n) bữa tiệc thịnh soạn,/fiːst/,
+christmas-celebration,chimney (n),(n) ống khói,/ˈtʃɪmni/,
+christmas-celebration,fireplace (n),(n) lò sưởi,/ˈfaɪərpleɪs/,
+christmas-celebration,scarf (n),(n) khăn quàng,/skɑːrf/,
+christmas-celebration,turkey (n),(n) gà tây,/ˈtɜːrki/,
+christmas-celebration,mince pie (n),(n) bánh nhân mứt,/ˌmɪns ˈpaɪ/,
+christmas-celebration,gingerbread man (n),(n) bánh quy gừng hình người,/ˈdʒɪndʒərbred mæn/,
+christmas-celebration,yule log cake (n),(n) bánh khúc gỗ,/juːl lɔːɡ keɪk/,
+christmas-celebration,mulled wine (n),(n) rượu vang nóng,/məld waɪn/,
+christmas-celebration,Secret Santa (n),(n) trò bốc thăm tặng quà,/ˌsiːkrət ˈsæntə/,
+tet-lunar-new-year,Tết (n),(n) Tết,/tet/,
+tet-lunar-new-year,lucky money (n),(n) lì xì,/ˈlʌki ˈmʌni/,"[Khi nói về tiền mừng tuổi trong phong bao đỏ]
 Children receive lucky money from their elders during Tết.
 (Trẻ em nhận tiền lì xì từ người lớn trong dịp Tết.)
 
 [Khi nhấn mạnh chính chiếc phong bao đỏ]
-red envelope - /ˌred ˈenvəloʊp/ - (n) phong bao lì xì",0
-tet-lunar-new-year,family reunion,(n) đoàn viên,/ˌfæməli riˈjuːniən/,,0
-tet-lunar-new-year,ancestors,(n) tổ tiên,/ˈænsestərz/,"[Khi nói về việc thờ cúng tổ tiên trong dịp Tết]
-We light incense to honour our ancestors.
-(Chúng tôi thắp hương để tưởng nhớ tổ tiên.)
-
-[Khi nói về tổ tiên trong gia phả, văn phong trang trọng]
-forebears - /ˈfɔːrberz/ - (n) tổ tiên (ít dùng trong văn nói hằng ngày)",0
-tet-lunar-new-year,incense,(n) hương,/ˈɪnsens/,,0
-tet-lunar-new-year,traditional food,(n) đồ ăn truyền thống,/trəˈdɪʃənəl fuːd/,,0
-tet-lunar-new-year,sticky rice cake,(n) bánh chưng,/ˌstɪki ˈraɪs keɪk/,,0
-tet-lunar-new-year,visit relatives,(v) thăm họ hàng,/ˌvɪzɪt ˈrelətɪvz/,,0
-tet-lunar-new-year,New Year wish,(n) lời chúc năm mới,/ˌnuː jɪr wɪʃ/,,0
-tet-lunar-new-year,peach blossom,(n) hoa đào,/piːtʃ ˈblɑːsəm/,,0
-tet-lunar-new-year,first visitor,(n) người đến thăm đầu năm,/ˌfɜːrst ˈvɪzɪtər/,"[Khi nói về người đến thăm nhà đầu tiên trong năm mới]
-Our first visitor was my uncle, who brought a peach branch.
-(Người đến thăm nhà đầu tiên năm mới là chú tôi, người mang theo một cành đào.)
-
-[Tục xông đất ở Scotland, gần với tục first visitor của Việt Nam]
-first-foot - /ˈfɜːrst fʊt/ - (n) người xông đất",0
-tet-lunar-new-year,red envelope,(n) phong bao lì xì,/ˌred ˈenvəloʊp/,,0
-valentines-day,Valentine’s Day,(n) Ngày Valentine,/ˈvæləntaɪnz deɪ/,,0
-valentines-day,romantic,(adj) lãng mạn,/roʊˈmæntɪk/,,0
-valentines-day,bouquet,(n) bó hoa,/buˈkeɪ/,"[Khi nói về bó hoa tặng trong dịp Valentine]
+red envelope - /ˌred ˈenvəloʊp/ - (n) phong bao lì xì"
+tet-lunar-new-year,family reunion (n),(n) đoàn viên,/ˌfæməli riˈjuːniən/,
+tet-lunar-new-year,incense (n),(n) hương,/ˈɪnsens/,
+tet-lunar-new-year,traditional food (n),(n) đồ ăn truyền thống,/trəˈdɪʃənəl fuːd/,
+tet-lunar-new-year,sticky rice cake (n),(n) bánh chưng,/ˌstɪki ˈraɪs keɪk/,
+tet-lunar-new-year,visit relatives (v),(v) thăm họ hàng,/ˌvɪzɪt ˈrelətɪvz/,
+tet-lunar-new-year,New Year wish (n),(n) lời chúc năm mới,/ˌnuː jɪr wɪʃ/,
+tet-lunar-new-year,peach blossom (n),(n) hoa đào,/piːtʃ ˈblɑːsəm/,
+tet-lunar-new-year,red envelope (n),(n) phong bao lì xì,/ˌred ˈenvəloʊp/,
+valentines-day,Valentine’s Day (n),(n) Ngày Valentine,/ˈvæləntaɪnz deɪ/,
+valentines-day,romantic (adj),(adj) lãng mạn,/roʊˈmæntɪk/,
+valentines-day,bouquet (n),(n) bó hoa,/buˈkeɪ/,"[Khi nói về bó hoa tặng trong dịp Valentine]
 He gave her a bouquet of red roses.
 (Anh ấy tặng cô ấy một bó hồng đỏ.)
 
 [Khi chỉ một bông hoa đơn lẻ]
-single rose - /ˈsɪŋɡəl roʊz/ - (n) một bông hồng",0
-valentines-day,chocolate,(n) sô cô la,/ˈtʃɑːklət/,,0
-valentines-day,date,(n) cuộc hẹn,/deɪt/,,0
-valentines-day,surprise,(n) bất ngờ,/sərˈpraɪz/,,0
-valentines-day,love letter,(n) thư tình,/ˈlʌv ˌletər/,,0
-valentines-day,propose,(v) cầu hôn,/prəˈpoʊz/,"[Khi nói về việc cầu hôn ai đó]
+single rose - /ˈsɪŋɡəl roʊz/ - (n) một bông hồng"
+valentines-day,chocolate (n),(n) sô cô la,/ˈtʃɑːklət/,
+valentines-day,date (n),(n) cuộc hẹn,/deɪt/,
+valentines-day,surprise (n),(n) bất ngờ,/sərˈpraɪz/,
+valentines-day,love letter (n),(n) thư tình,/ˈlʌv ˌletər/,
+valentines-day,propose (v),(v) cầu hôn,/prəˈpoʊz/,"[Khi nói về việc cầu hôn ai đó]
 He proposed to her at the candlelit dinner.
 (Anh ấy cầu hôn cô ấy trong bữa tối dưới ánh nến.)
 
 [Khi nói về việc đính hôn sau khi được nhận lời]
-get engaged - /ɡet ɪnˈɡeɪdʒd/ - (phr v) đính hôn",0
-valentines-day,couple,(n) cặp đôi,/ˈkʌpəl/,,0
-valentines-day,candlelit dinner,(n) bữa tối dưới ánh nến,/ˈkændəllɪt ˈdɪnər/,,0
-valentines-day,anniversary,(n) kỷ niệm,/ˌænɪˈvɜːrsəri/,,0
-valentines-day,affection,(n) sự trìu mến,/əˈfekʃən/,"[Khi nói về tình cảm trìu mến, dịu dàng]
+get engaged - /ɡet ɪnˈɡeɪdʒd/ - (phr v) đính hôn"
+valentines-day,couple (n),(n) cặp đôi,/ˈkʌpəl/,
+valentines-day,candlelit dinner (n),(n) bữa tối dưới ánh nến,/ˈkændəllɪt ˈdɪnər/,
+valentines-day,anniversary (n),(n) kỷ niệm,/ˌænɪˈvɜːrsəri/,
+valentines-day,affection (n),(n) sự trìu mến,/əˈfekʃən/,"[Khi nói về tình cảm trìu mến, dịu dàng]
 She showed her affection with a handwritten card.
 (Cô ấy thể hiện sự trìu mến bằng một tấm thiệp viết tay.)
 
 [Khi nói về tình yêu sâu đậm hơn]
-love - /lʌv/ - (n) tình yêu",0
-new-years-day,New Year’s Day,(n) Ngày đầu năm mới,/ˌnuː jɪrz ˈdeɪ/,,0
-new-years-day,resolution,(n) quyết tâm,/ˌrezəˈluːʃən/,"[Khi nói về quyết tâm đặt ra cho năm mới]
+love - /lʌv/ - (n) tình yêu"
+new-years-day,New Year’s Day (n),(n) Ngày đầu năm mới,/ˌnuː jɪrz ˈdeɪ/,
+new-years-day,resolution (n),(n) quyết tâm,/ˌrezəˈluːʃən/,"[Khi nói về quyết tâm đặt ra cho năm mới]
 My New Year's resolution is to read more books.
 (Quyết tâm năm mới của tôi là đọc nhiều sách hơn.)
 
 [Khi nói về việc giữ được quyết tâm đó]
-keep a resolution - /kiːp ə ˌrezəˈluːʃən/ - (phr) giữ được quyết tâm",0
-new-years-day,fresh start,(n) khởi đầu mới,/ˌfreʃ ˈstɑːrt/,,0
-new-years-day,goal,(n) mục tiêu,/ɡoʊl/,,0
-new-years-day,achieve,(v) đạt được,/əˈtʃiːv/,,0
-new-years-day,habit,(n) thói quen,/ˈhæbɪt/,,0
-new-years-day,exercise,(v) tập thể dục,/ˈeksərsaɪz/,,0
-new-years-day,save money,(v) tiết kiệm,/ˌseɪv ˈmʌni/,,0
-new-years-day,countdown,(n) đếm ngược,/ˈkaʊntdaʊn/,"[Khi nói về màn đếm ngược đón năm mới]
+keep a resolution - /kiːp ə ˌrezəˈluːʃən/ - (phr) giữ được quyết tâm"
+new-years-day,fresh start (n),(n) khởi đầu mới,/ˌfreʃ ˈstɑːrt/,
+new-years-day,goal (n),(n) mục tiêu,/ɡoʊl/,
+new-years-day,achieve (v),(v) đạt được,/əˈtʃiːv/,
+new-years-day,habit (n),(n) thói quen,/ˈhæbɪt/,
+new-years-day,exercise (v),(v) tập thể dục,/ˈeksərsaɪz/,
+new-years-day,save money (v),(v) tiết kiệm,/ˌseɪv ˈmʌni/,
+new-years-day,countdown (n),(n) đếm ngược,/ˈkaʊntdaʊn/,"[Khi nói về màn đếm ngược đón năm mới]
 We watched the countdown on TV at midnight.
 (Chúng tôi xem màn đếm ngược trên TV lúc nửa đêm.)
 
 [Khi nói về màn bắn pháo hoa đêm giao thừa]
-fireworks display - /ˈfaɪərwɜːrks dɪˈspleɪ/ - (n) màn bắn pháo hoa",0
-new-years-day,fireworks,(n) pháo hoa,/ˈfaɪərwɜːrks/,,0
-new-years-day,toast,(n)(v) chúc mừng,/toʊst/,,0
-new-years-day,stick to,(v) kiên trì,/ˌstɪk ˈtuː/,"[Khi nói về việc kiên trì với kế hoạch hoặc thói quen đã đặt ra]
+fireworks display - /ˈfaɪərwɜːrks dɪˈspleɪ/ - (n) màn bắn pháo hoa"
+new-years-day,fireworks (n),(n) pháo hoa,/ˈfaɪərwɜːrks/,
+new-years-day,toast (n)(v),(n)(v) chúc mừng,/toʊst/,
+new-years-day,stick to (v),(v) kiên trì,/ˌstɪk ˈtuː/,"[Khi nói về việc kiên trì với kế hoạch hoặc thói quen đã đặt ra]
 It's hard to stick to a new habit after January.
 (Khó mà kiên trì với thói quen mới sau tháng Một.)
 
 [Khi nói về việc từ bỏ]
-give up - /ɡɪv ʌp/ - (phr v) từ bỏ",0
-psychology-mind,emotion,(n) cảm xúc,/ɪˈmoʊʃən/,,0
-psychology-mind,anxiety,(n) lo âu,/æŋˈzaɪəti/,"[Khi nói về cảm giác lo âu kéo dài, không chỉ hồi hộp nhất thời]
+give up - /ɡɪv ʌp/ - (phr v) từ bỏ"
+psychology-mind,emotion (n),(n) cảm xúc,/ɪˈmoʊʃən/,
+psychology-mind,anxiety (n),(n) lo âu,/æŋˈzaɪəti/,"[Khi nói về cảm giác lo âu kéo dài, không chỉ hồi hộp nhất thời]
 She felt a wave of anxiety before the meeting.
 (Cô ấy cảm thấy một cơn lo âu trước cuộc họp.)
 
 [Khi chỉ sự hồi hộp nhẹ, thoáng qua]
-nervousness - /ˈnɜːrvəsnəs/ - (n) sự hồi hộp",0
-psychology-mind,habit,(n) thói quen,/ˈhæbɪt/,,0
-psychology-mind,motivation,(n) động lực,/ˌmoʊtəˈveɪʃən/,,0
-psychology-mind,mindset,(n) tư duy,/ˈmaɪndset/,,0
-psychology-mind,trigger,(n)(v) kích hoạt,/ˈtrɪɡər/,"[Khi nói về tác nhân kích hoạt một cảm xúc hoặc phản ứng]
+nervousness - /ˈnɜːrvəsnəs/ - (n) sự hồi hộp"
+psychology-mind,habit (n),(n) thói quen,/ˈhæbɪt/,
+psychology-mind,motivation (n),(n) động lực,/ˌmoʊtəˈveɪʃən/,
+psychology-mind,mindset (n),(n) tư duy,/ˈmaɪndset/,
+psychology-mind,trigger (n)(v),(n)(v) kích hoạt,/ˈtrɪɡər/,"[Khi nói về tác nhân kích hoạt một cảm xúc hoặc phản ứng]
 Loud noises are a common trigger for my anxiety.
 (Tiếng ồn lớn là tác nhân kích hoạt lo âu thường gặp của tôi.)
 
 [Khi dùng như động từ với nghĩa gây ra]
-set off - /set ɔːf/ - (phr v) kích hoạt, gây ra",0
-psychology-mind,coping mechanism,(n) cơ chế đối phó,/ˈkoʊpɪŋ ˈmekəˌnɪzəm/,,0
-psychology-mind,resilience,(n) khả năng phục hồi,/rɪˈzɪliəns/,"[Khi nói về khả năng đứng dậy sau khó khăn]
+set off - /set ɔːf/ - (phr v) kích hoạt, gây ra"
+psychology-mind,coping mechanism (n),(n) cơ chế đối phó,/ˈkoʊpɪŋ ˈmekəˌnɪzəm/,
+psychology-mind,resilience (n),(n) khả năng phục hồi,/rɪˈzɪliəns/,"[Khi nói về khả năng đứng dậy sau khó khăn]
 Resilience helps us recover from setbacks.
 (Khả năng phục hồi giúp chúng ta vượt qua thất bại.)
 
 [Khi nói về việc phục hồi sau một cú sốc cụ thể]
-bounce back - /baʊns bæk/ - (phr v) phục hồi, đứng dậy",0
-psychology-mind,empathy,(n) đồng cảm,/ˈempəθi/,,0
-psychology-mind,burnout,(n) kiệt sức,/ˈbɜːrnaʊt/,,0
-psychology-mind,self-talk,(n) đối thoại với bản thân,/ˌself ˈtɔːk/,,0
-psychology-mind,mindfulness,(n) chánh niệm,/ˈmaɪndfəlnəs/,,0
-sunday-mass,Church,(n) Giáo hội,/tʃɜːrtʃ/,"[Mang nghĩa Giáo hội / Giáo xứ]
+bounce back - /baʊns bæk/ - (phr v) phục hồi, đứng dậy"
+psychology-mind,empathy (n),(n) đồng cảm,/ˈempəθi/,
+psychology-mind,burnout (n),(n) kiệt sức,/ˈbɜːrnaʊt/,
+psychology-mind,self-talk (n),(n) đối thoại với bản thân,/ˌself ˈtɔːk/,
+psychology-mind,mindfulness (n),(n) chánh niệm,/ˈmaɪndfəlnəs/,
+sunday-mass,Church (n),(n) Giáo hội,/tʃɜːrtʃ/,"[Mang nghĩa Giáo hội / Giáo xứ]
 She converted to the Catholic Church.
 
 [Mang nghĩa là Nhà Thờ]
@@ -156,416 +132,402 @@ Sometimes I also go to Mass at Ben Cat Church near my house
 Parish - /ˈperɪʃ/ - (n) Giáo xứ (đơn vị hành chính & cộng đoàn giáo dân địa phương)
 
 [Khi nhấn mạnh là nhà thờ lớn nhất thành phố hay còn gọi là nhà thờ Chánh Toà]
-Notre-Dame Cathedral - /ˌnoʊtrə ˈdeɪm kəˈθiːdrəl/ - Nhà thờ Đức Bà",0
-sunday-mass,Catholic,(n)(a) người theo / thuộc về Công Giáo,/ˈkæθlɪk/,"[Khi không rõ nhánh đạo]
-Christian - /ˈkrɪstʃən/ - (n)(a) người theo / thuộc về đạo Chúa (có thể dùng chung cho Tin Lành)
-
-[Theo đạo từ khi còn nằm trong nôi]
-cradle Catholic - /ˈkreɪdl ˈkæθlɪk/
-
-[Tân tòng (người mới theo đạo nhưng đã hoàn tất việc học đạo)]
-converted Catholic - /kənˈvɜːrtɪd ˈkæθlɪk/",0
-sunday-mass,Catechumen,(n) Dự tòng (người đang học để theo đạo),/ˌkætəˈkjuːmən/,,0
-sunday-mass,Protestant,(n)(a) người theo / thuộc về Tin Lành,/ˈprɑːtɪstənt/,,0
-sunday-mass,Bible,sách Kinh Thánh,/ˈbaɪbl/,,0
-sunday-mass,The Body of Christ,Mình Thánh Chúa Kitô,/ðə ˈbɑːdi əv kraɪst/,,0
-sunday-mass,Rosary,Chuỗi Mân Côi,/ˈroʊzəri/,"[Lần hạt]
-pray the Rosary",0
-sunday-mass,Holy water,nước thánh,/ˈhoʊli ˈwɔːtər/,,0
-sunday-mass,choir,ca đoàn,/ˈkwaɪər/,,0
-sunday-mass,altar server,Lễ Sinh,/ˈɔːltər ˈsɜːrvər/,"[Ám chỉ các bé trai Lễ Sinh]
-altar boy - /ˈɔːltər bɔɪ/ - Lễ Sinh nam",0
-sunday-mass,make the Sign of the Cross,làm dấu Thánh Giá,/meɪk ðə saɪn əv ðə krɔːs/,,0
-sunday-mass,drop my child off at catechism,chở con tôi đi học giáo lý,/drɑːp maɪ tʃaɪld ɔːf ət ˈkætəkɪzəm/,"[Kể về thói quen hằng tuần]
+Notre-Dame Cathedral - /ˌnoʊtrə ˈdeɪm kəˈθiːdrəl/ - Nhà thờ Đức Bà"
+sunday-mass,Catechumen (n),(n) Dự tòng (người đang học để theo đạo),/ˌkætəˈkjuːmən/,
+sunday-mass,Protestant (n)(a),(n)(a) người theo / thuộc về Tin Lành,/ˈprɑːtɪstənt/,
+sunday-mass,Bible (n),(n) sách Kinh Thánh,/ˈbaɪbl/,
+sunday-mass,The Body of Christ (n),(n) Mình Thánh Chúa Kitô,/ðə ˈbɑːdi əv kraɪst/,
+sunday-mass,Rosary (n),(n) Chuỗi Mân Côi,/ˈroʊzəri/,"[Lần hạt]
+pray the Rosary"
+sunday-mass,Holy water (n),(n) nước thánh,/ˈhoʊli ˈwɔːtər/,
+sunday-mass,choir (n),(n) ca đoàn,/ˈkwaɪər/,
+sunday-mass,make the Sign of the Cross (phr v),(phr v) làm dấu Thánh Giá,/meɪk ðə saɪn əv ðə krɔːs/,
+sunday-mass,drop my child off at catechism (phr v),(phr v) chở con tôi đi học giáo lý,/drɑːp maɪ tʃaɪld ɔːf ət ˈkætəkɪzəm/,"[Kể về thói quen hằng tuần]
 I drop my kid off at catechism, and then I go to the market
 (Tôi chở con đi học giáo lý rồi sau đó tôi đi chợ)
 
 [Mới làm xong cách đây vài phút]
 I've just taken my child to catechism
-(Tôi vừa mới đưa con tôi đi học giáo lý)",0
-sunday-mass,go to church,đi lễ Công Giáo,/ɡoʊ tə tʃɜːrtʃ/,"[Dùng với người cùng Công Giáo]
-go to Mass (lưu ý phải viết hoa để tránh phân biệt với đời sống, khoa học)",0
-sunday-mass,go to Confession,đi xưng tội,/ɡoʊ tə kənˈfeʃn/,,0
-sunday-mass,go up for Communion,đi lên rước lễ,/ɡoʊ ʌp fɔːr kəˈmjuːnjən/,,0
-sunday-mass,go to Adoration,đi chầu Thánh Thể,/ɡoʊ tə ˌædəˈreɪʃn/,,0
-sunday-mass,say grace,đọc kinh trước bữa ăn,/seɪ ɡreɪs/,,0
-sunday-mass,works of mercy,việc bác ái,/wɜːrks əv ˈmɜːrsi/,"[Sử dụng chung trong xã hội]
-do charity work - /duː ˈtʃærəti wɜːrk/ - việc từ thiện",0
-weekend-market,market,(n) chợ,/ˈmɑːrkɪt/,"[Khi dùng trong chủ đề ""Weekend market shopping""]
+(Tôi vừa mới đưa con tôi đi học giáo lý)"
+sunday-mass,go to Confession (phr v),(phr v) đi xưng tội,/ɡoʊ tə kənˈfeʃn/,
+sunday-mass,go up for Communion (phr v),(phr v) đi lên rước lễ,/ɡoʊ ʌp fɔːr kəˈmjuːnjən/,
+sunday-mass,go to Adoration (phr v),(phr v) đi chầu Thánh Thể,/ɡoʊ tə ˌædəˈreɪʃn/,
+sunday-mass,say grace (phr v),(phr v) đọc kinh trước bữa ăn,/seɪ ɡreɪs/,
+weekend-market,market (n),(n) chợ,/ˈmɑːrkɪt/,"[Khi dùng trong chủ đề ""Weekend market shopping""]
 Market is a useful word in this topic.
 (Chợ là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""market"" naturally in a short sentence about weekend market shopping.",0
-weekend-market,fresh,(adj) tươi,/freʃ/,"[Khi dùng trong chủ đề ""Weekend market shopping""]
+Use ""market"" naturally in a short sentence about weekend market shopping."
+weekend-market,fresh (adj),(adj) tươi,/freʃ/,"[Khi dùng trong chủ đề ""Weekend market shopping""]
 Fresh is a useful word in this topic.
 (Tươi là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""fresh"" naturally in a short sentence about weekend market shopping.",0
-weekend-market,bargain,(n) món hời,/ˈbɑːrɡən/,"[Khi dùng trong chủ đề ""Weekend market shopping""]
+Use ""fresh"" naturally in a short sentence about weekend market shopping."
+weekend-market,bargain (n),(n) món hời,/ˈbɑːrɡən/,"[Khi dùng trong chủ đề ""Weekend market shopping""]
 Bargain is a useful word in this topic.
 (Món hời là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""bargain"" naturally in a short sentence about weekend market shopping.",0
-weekend-market,vendor,(n) người bán hàng,/ˈvendər/,,0
-weekend-market,weigh,(n) cân,/weɪ/,,0
-weekend-market,bag,(n) túi,/bæɡ/,,0
-weekend-market,reusable bag,(n) túi tái sử dụng,/riˈjuːzəbəl bæɡ/,,0
-weekend-market,receipt,(n) hoá đơn,/rɪˈsiːt/,,0
-weekend-market,cash,(n) tiền mặt,/kæʃ/,,0
-weekend-market,loose change,(n) tiền lẻ,/ˌluːs ˈtʃeɪndʒ/,,0
-weekend-market,stall,(n) sạp hàng,/stɔːl/,,0
-weekend-market,ripe,(adj) chín,/raɪp/,,0
-weekend-outing,hang out,(v) đi chơi,/ˌhæŋ ˈaʊt/,"[Khi dùng trong chủ đề ""Going out with friends""]
+Use ""bargain"" naturally in a short sentence about weekend market shopping."
+weekend-market,vendor (n),(n) người bán hàng,/ˈvendər/,
+weekend-market,weigh (n),(n) cân,/weɪ/,
+weekend-market,bag (n),(n) túi,/bæɡ/,
+weekend-market,reusable bag (n),(n) túi tái sử dụng,/riˈjuːzəbəl bæɡ/,
+weekend-market,receipt (n),(n) hoá đơn,/rɪˈsiːt/,
+weekend-market,cash (n),(n) tiền mặt,/kæʃ/,
+weekend-market,loose change (n),(n) tiền lẻ,/ˌluːs ˈtʃeɪndʒ/,
+weekend-market,stall (n),(n) sạp hàng,/stɔːl/,
+weekend-market,ripe (adj),(adj) chín,/raɪp/,
+weekend-outing,hang out (v),(v) đi chơi,/ˌhæŋ ˈaʊt/,"[Khi dùng trong chủ đề ""Going out with friends""]
 Hang out is a useful word in this topic.
 (Đi chơi là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""hang out"" naturally in a short sentence about going out with friends.",0
-weekend-outing,café,(n) quán cà phê,/kæˈfeɪ/,"[Khi dùng trong chủ đề ""Going out with friends""]
+Use ""hang out"" naturally in a short sentence about going out with friends."
+weekend-outing,café (n),(n) quán cà phê,/kæˈfeɪ/,"[Khi dùng trong chủ đề ""Going out with friends""]
 Café is a useful word in this topic.
 (Quán cà phê là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""café"" naturally in a short sentence about going out with friends.",0
-weekend-outing,cinema,(n) rạp chiếu phim,/ˈsɪnəmə/,"[Khi dùng trong chủ đề ""Going out with friends""]
+Use ""café"" naturally in a short sentence about going out with friends."
+weekend-outing,cinema (n),(n) rạp chiếu phim,/ˈsɪnəmə/,"[Khi dùng trong chủ đề ""Going out with friends""]
 Cinema is a useful word in this topic.
 (Rạp chiếu phim là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""cinema"" naturally in a short sentence about going out with friends.",0
-weekend-outing,meet up,(v) gặp nhau,/ˌmiːt ˈʌp/,,0
-weekend-outing,reservation,(n) đặt chỗ,/ˌrezərˈveɪʃən/,,0
-weekend-outing,traffic,(n) giao thông,/ˈtræfɪk/,,0
-weekend-outing,running late,(phrase) đang trễ giờ,/ˌrʌnɪŋ ˈleɪt/,,0
-weekend-outing,split the tab,(n) chia hoá đơn,/ˌsplɪt ðə ˈtæb/,,0
-weekend-outing,taxi,(n) taxi,/ˈtæksi/,,0
-weekend-outing,catch a movie,(v) xem phim,/ˌkætʃ ə ˈmuːvi/,,0
-weekend-outing,rain check,(v) dời lịch,/ˈreɪn tʃek/,,0
-weekend-outing,turn up,(v) đến,/ˌtɜːrn ˈʌp/,,0
-weekend-rest,sleep in,(v) ngủ nướng,/ˌsliːp ˈɪn/,"[Khi dùng trong chủ đề ""Rest and recharge at home""]
+Use ""cinema"" naturally in a short sentence about going out with friends."
+weekend-outing,meet up (v),(v) gặp nhau,/ˌmiːt ˈʌp/,
+weekend-outing,reservation (n),(n) đặt chỗ,/ˌrezərˈveɪʃən/,
+weekend-outing,traffic (n),(n) giao thông,/ˈtræfɪk/,
+weekend-outing,running late (phrase),(phrase) đang trễ giờ,/ˌrʌnɪŋ ˈleɪt/,
+weekend-outing,split the tab (n),(n) chia hoá đơn,/ˌsplɪt ðə ˈtæb/,
+weekend-outing,taxi (n),(n) taxi,/ˈtæksi/,
+weekend-outing,catch a movie (v),(v) xem phim,/ˌkætʃ ə ˈmuːvi/,
+weekend-outing,rain check (v),(v) dời lịch,/ˈreɪn tʃek/,
+weekend-outing,turn up (v),(v) đến,/ˌtɜːrn ˈʌp/,
+weekend-rest,sleep in (v),(v) ngủ nướng,/ˌsliːp ˈɪn/,"[Khi dùng trong chủ đề ""Rest and recharge at home""]
 Sleep in is a useful word in this topic.
 (Ngủ nướng là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""sleep in"" naturally in a short sentence about rest and recharge at home.",0
-weekend-rest,unwind,(v) thư giãn,/ʌnˈwaɪnd/,"[Khi dùng trong chủ đề ""Rest and recharge at home""]
+Use ""sleep in"" naturally in a short sentence about rest and recharge at home."
+weekend-rest,unwind (v),(v) thư giãn,/ʌnˈwaɪnd/,"[Khi dùng trong chủ đề ""Rest and recharge at home""]
 Unwind is a useful word in this topic.
 (Thư giãn là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""unwind"" naturally in a short sentence about rest and recharge at home.",0
-weekend-rest,nap,(n) ngủ trưa,/næp/,"[Khi dùng trong chủ đề ""Rest and recharge at home""]
+Use ""unwind"" naturally in a short sentence about rest and recharge at home."
+weekend-rest,nap (n),(n) ngủ trưa,/næp/,"[Khi dùng trong chủ đề ""Rest and recharge at home""]
 Nap is a useful word in this topic.
 (Ngủ trưa là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""nap"" naturally in a short sentence about rest and recharge at home.",0
-weekend-rest,recharge,(v) nạp năng lượng,/ˌriːˈtʃɑːrdʒ/,,0
-weekend-rest,pajamas,(n) đồ ngủ,/pəˈdʒɑːməz/,,0
-weekend-rest,cozy,(adj) ấm cúng,/ˈkoʊzi/,,0
-weekend-rest,no alarm,(phrase) không đặt báo thức,/ˌnoʊ əˈlɑːrm/,,0
-weekend-rest,binge-watch,(n) xem liên tục,/ˈbɪndʒ wɑːtʃ/,,0
-weekend-rest,lazy,(adj) lười,/ˈleɪzi/,,0
-weekend-rest,downtime,(n) thời gian nghỉ,/ˈdaʊntaɪm/,,0
-weekend-rest,take a break,(v) nghỉ ngơi,/ˌteɪk ə ˈbreɪk/,,0
-weekend-rest,screen time,(n) thời gian dùng màn hình,/ˈskriːn taɪm/,,0
-household-chores,chore,(n) việc nhà,/tʃɔːr/,"[Khi dùng trong chủ đề ""Household chores and cleaning""]
+Use ""nap"" naturally in a short sentence about rest and recharge at home."
+weekend-rest,recharge (v),(v) nạp năng lượng,/ˌriːˈtʃɑːrdʒ/,
+weekend-rest,pajamas (n),(n) đồ ngủ,/pəˈdʒɑːməz/,
+weekend-rest,cozy (adj),(adj) ấm cúng,/ˈkoʊzi/,
+weekend-rest,no alarm (phrase),(phrase) không đặt báo thức,/ˌnoʊ əˈlɑːrm/,
+weekend-rest,binge-watch (n),(n) xem liên tục,/ˈbɪndʒ wɑːtʃ/,
+weekend-rest,lazy (adj),(adj) lười,/ˈleɪzi/,
+weekend-rest,downtime (n),(n) thời gian nghỉ,/ˈdaʊntaɪm/,
+weekend-rest,take a break (v),(v) nghỉ ngơi,/ˌteɪk ə ˈbreɪk/,
+weekend-rest,screen time (n),(n) thời gian dùng màn hình,/ˈskriːn taɪm/,
+household-chores,chore (n),(n) việc nhà,/tʃɔːr/,"[Khi dùng trong chủ đề ""Household chores and cleaning""]
 Chore is a useful word in this topic.
 (Việc nhà là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""chore"" naturally in a short sentence about household chores and cleaning.",0
-household-chores,laundry,(v) giặt đồ,/ˈlɔːndri/,"[Khi dùng trong chủ đề ""Household chores and cleaning""]
+Use ""chore"" naturally in a short sentence about household chores and cleaning."
+household-chores,laundry (v),(v) giặt đồ,/ˈlɔːndri/,"[Khi dùng trong chủ đề ""Household chores and cleaning""]
 Laundry is a useful word in this topic.
 (Giặt đồ là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""laundry"" naturally in a short sentence about household chores and cleaning.",0
-household-chores,dishes,(v) rửa bát,/ˈdɪʃɪz/,"[Khi dùng trong chủ đề ""Household chores and cleaning""]
+Use ""laundry"" naturally in a short sentence about household chores and cleaning."
+household-chores,dishes (v),(v) rửa bát,/ˈdɪʃɪz/,"[Khi dùng trong chủ đề ""Household chores and cleaning""]
 Dishes is a useful word in this topic.
 (Rửa bát là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""dishes"" naturally in a short sentence about household chores and cleaning.",0
-household-chores,vacuum,(v) hút bụi,/ˈvækjuːm/,,0
-household-chores,tidy up,(v) dọn dẹp,/ˌtaɪdi ˈʌp/,,0
-household-chores,take out the trash,(v) đổ rác,/ˌteɪk aʊt ðə ˈtræʃ/,,0
-household-chores,dust,(v) lau bụi,/dʌst/,,0
-household-chores,mop,(v) lau nhà,/mɑːp/,,0
-household-chores,clean,(n) dọn sạch,/kliːn/,,0
-household-chores,declutter,(n) dọn đồ thừa,/diːˈklʌtər/,,0
-household-chores,fold the laundry,(v) gấp đồ giặt,/ˌfoʊld ðə ˈlɔːndri/,,0
-household-chores,sweep the floor,(v) quét nhà,/ˌswiːp ðə ˈflɔːr/,,0
-devops-meeting,incident,(n) sự cố,/ˈɪnsɪdənt/,"[Khi dùng trong chủ đề ""DevOps team meeting""]
+Use ""dishes"" naturally in a short sentence about household chores and cleaning."
+household-chores,vacuum (v),(v) hút bụi,/ˈvækjuːm/,
+household-chores,tidy up (v),(v) dọn dẹp,/ˌtaɪdi ˈʌp/,
+household-chores,take out the trash (v),(v) đổ rác,/ˌteɪk aʊt ðə ˈtræʃ/,
+household-chores,dust (v),(v) lau bụi,/dʌst/,
+household-chores,mop (v),(v) lau nhà,/mɑːp/,
+household-chores,clean (n),(n) dọn sạch,/kliːn/,
+household-chores,declutter (n),(n) dọn đồ thừa,/diːˈklʌtər/,
+household-chores,fold the laundry (v),(v) gấp đồ giặt,/ˌfoʊld ðə ˈlɔːndri/,
+household-chores,sweep the floor (v),(v) quét nhà,/ˌswiːp ðə ˈflɔːr/,
+devops-meeting,incident (n),(n) sự cố,/ˈɪnsɪdənt/,"[Khi dùng trong chủ đề ""DevOps team meeting""]
 Incident is a useful word in this topic.
 (Sự cố là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""incident"" naturally in a short sentence about devops team meeting.",0
-devops-meeting,rollback,(n) khôi phục phiên bản cũ,/ˈroʊlbæk/,"[Khi dùng trong chủ đề ""DevOps team meeting""]
+Use ""incident"" naturally in a short sentence about devops team meeting."
+devops-meeting,rollback (n),(n) khôi phục phiên bản cũ,/ˈroʊlbæk/,"[Khi dùng trong chủ đề ""DevOps team meeting""]
 Rollback is a useful word in this topic.
 (Khôi phục phiên bản cũ là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""rollback"" naturally in a short sentence about devops team meeting.",0
-devops-meeting,deployment,(n) triển khai,/dɪˈplɔɪmənt/,"[Khi dùng trong chủ đề ""DevOps team meeting""]
+Use ""rollback"" naturally in a short sentence about devops team meeting."
+devops-meeting,deployment (n),(n) triển khai,/dɪˈplɔɪmənt/,"[Khi dùng trong chủ đề ""DevOps team meeting""]
 Deployment is a useful word in this topic.
 (Triển khai là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""deployment"" naturally in a short sentence about devops team meeting.",0
-devops-meeting,pipeline,(n) quy trình CI/CD,/ˈpaɪplaɪn/,,0
-devops-meeting,outage,(n) gián đoạn dịch vụ,/ˈaʊtɪdʒ/,,0
-devops-meeting,root cause,(n) nguyên nhân gốc,/ˌruːt ˈkɔːz/,,0
-devops-meeting,monitoring,(v) giám sát,/ˈmɑːnɪtərɪŋ/,,0
-devops-meeting,runbook,(n) tài liệu xử lý,/ˈrʌnbʊk/,,0
-devops-meeting,postmortem,(n) đánh giá sau sự cố,/ˌpoʊstˈmɔːrtəm/,,0
-devops-meeting,escalation,(v) leo thang sự cố,/ˌeskəˈleɪʃən/,,0
-devops-meeting,on-call,(n) trực sự cố,/ˌɑːn ˈkɔːl/,,0
-devops-meeting,mitigation,(n) biện pháp giảm thiểu,/ˌmɪtɪˈɡeɪʃən/,,0
-neighbor-morning,good morning,(n) chào buổi sáng,/ɡʊd ˈmɔːrnɪŋ/,"[Khi dùng trong chủ đề ""Morning greetings with neighbors""]
+Use ""deployment"" naturally in a short sentence about devops team meeting."
+devops-meeting,pipeline (n),(n) quy trình CI/CD,/ˈpaɪplaɪn/,
+devops-meeting,outage (n),(n) gián đoạn dịch vụ,/ˈaʊtɪdʒ/,
+devops-meeting,root cause (n),(n) nguyên nhân gốc,/ˌruːt ˈkɔːz/,
+devops-meeting,monitoring (v),(v) giám sát,/ˈmɑːnɪtərɪŋ/,
+devops-meeting,runbook (n),(n) tài liệu xử lý,/ˈrʌnbʊk/,
+devops-meeting,postmortem (n),(n) đánh giá sau sự cố,/ˌpoʊstˈmɔːrtəm/,
+devops-meeting,escalation (v),(v) leo thang sự cố,/ˌeskəˈleɪʃən/,
+devops-meeting,on-call (n),(n) trực sự cố,/ˌɑːn ˈkɔːl/,
+devops-meeting,mitigation (n),(n) biện pháp giảm thiểu,/ˌmɪtɪˈɡeɪʃən/,
+neighbor-morning,good morning (n),(n) chào buổi sáng,/ɡʊd ˈmɔːrnɪŋ/,"[Khi dùng trong chủ đề ""Morning greetings with neighbors""]
 Good morning is a useful word in this topic.
 (Chào buổi sáng là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""good morning"" naturally in a short sentence about morning greetings with neighbors.",0
-neighbor-morning,how’s it going,(n) dạo này thế nào,/ˌhaʊz ɪt ˈɡoʊɪŋ/,"[Khi dùng trong chủ đề ""Morning greetings with neighbors""]
+Use ""good morning"" naturally in a short sentence about morning greetings with neighbors."
+neighbor-morning,how’s it going (n),(n) dạo này thế nào,/ˌhaʊz ɪt ˈɡoʊɪŋ/,"[Khi dùng trong chủ đề ""Morning greetings with neighbors""]
 How’s it going is a useful word in this topic.
 (Dạo này thế nào là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""how’s it going"" naturally in a short sentence about morning greetings with neighbors.",0
-neighbor-morning,lovely weather,(n) thời tiết đẹp,/ˈlʌvli ˈweðər/,"[Khi dùng trong chủ đề ""Morning greetings with neighbors""]
+Use ""how’s it going"" naturally in a short sentence about morning greetings with neighbors."
+neighbor-morning,lovely weather (n),(n) thời tiết đẹp,/ˈlʌvli ˈweðər/,"[Khi dùng trong chủ đề ""Morning greetings with neighbors""]
 Lovely weather is a useful word in this topic.
 (Thời tiết đẹp là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""lovely weather"" naturally in a short sentence about morning greetings with neighbors.",0
-neighbor-morning,commute,(n) đi lại hàng ngày,/kəˈmjuːt/,,0
-neighbor-morning,catch up,(v) trò chuyện cập nhật,/ˌkætʃ ˈʌp/,,0
-neighbor-morning,have a good one,(n) chúc một ngày tốt lành,/ˌhæv ə ˈɡʊd wʌn/,,0
-neighbor-morning,neighbor,(n) hàng xóm,/ˈneɪbər/,,0
-neighbor-morning,small talk,(n) chuyện xã giao ngắn,/ˈsmɔːl tɔːk/,,0
-neighbor-morning,take care,(n) giữ gìn sức khoẻ,/ˌteɪk ˈker/,,0
-neighbor-morning,elevator,(n) thang máy,/ˈeləveɪtər/,,0
-neighbor-morning,front door,(adj) cửa chính,/ˌfrʌnt ˈdɔːr/,,0
-neighbor-morning,have a nice day,(n) chúc ngày tốt lành,/ˌhæv ə ˈnaɪs ˈdeɪ/,,0
-daily-meals,breakfast,(n) bữa sáng,/ˈbrekfəst/,"[Khi dùng trong chủ đề ""Breakfast, lunch, and dinner""]
+Use ""lovely weather"" naturally in a short sentence about morning greetings with neighbors."
+neighbor-morning,commute (n),(n) đi lại hàng ngày,/kəˈmjuːt/,
+neighbor-morning,catch up (v),(v) trò chuyện cập nhật,/ˌkætʃ ˈʌp/,
+neighbor-morning,have a good one (n),(n) chúc một ngày tốt lành,/ˌhæv ə ˈɡʊd wʌn/,
+neighbor-morning,neighbor (n),(n) hàng xóm,/ˈneɪbər/,
+neighbor-morning,small talk (n),(n) chuyện xã giao ngắn,/ˈsmɔːl tɔːk/,
+neighbor-morning,take care (n),(n) giữ gìn sức khoẻ,/ˌteɪk ˈker/,
+neighbor-morning,elevator (n),(n) thang máy,/ˈeləveɪtər/,
+neighbor-morning,front door (adj),(adj) cửa chính,/ˌfrʌnt ˈdɔːr/,
+neighbor-morning,have a nice day (n),(n) chúc ngày tốt lành,/ˌhæv ə ˈnaɪs ˈdeɪ/,
+daily-meals,breakfast (n),(n) bữa sáng,/ˈbrekfəst/,"[Khi dùng trong chủ đề ""Breakfast, lunch, and dinner""]
 Breakfast is a useful word in this topic.
 (Bữa sáng là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""breakfast"" naturally in a short sentence about breakfast, lunch, and dinner.",0
-daily-meals,lunch,(n) bữa trưa,/lʌntʃ/,"[Khi dùng trong chủ đề ""Breakfast, lunch, and dinner""]
+Use ""breakfast"" naturally in a short sentence about breakfast, lunch, and dinner."
+daily-meals,lunch (n),(n) bữa trưa,/lʌntʃ/,"[Khi dùng trong chủ đề ""Breakfast, lunch, and dinner""]
 Lunch is a useful word in this topic.
 (Bữa trưa là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""lunch"" naturally in a short sentence about breakfast, lunch, and dinner.",0
-daily-meals,dinner,(n) bữa tối,/ˈdɪnər/,"[Khi dùng trong chủ đề ""Breakfast, lunch, and dinner""]
+Use ""lunch"" naturally in a short sentence about breakfast, lunch, and dinner."
+daily-meals,dinner (n),(n) bữa tối,/ˈdɪnər/,"[Khi dùng trong chủ đề ""Breakfast, lunch, and dinner""]
 Dinner is a useful word in this topic.
 (Bữa tối là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""dinner"" naturally in a short sentence about breakfast, lunch, and dinner.",0
-daily-meals,portion,(n) khẩu phần,/ˈpɔːrʃən/,,0
-daily-meals,skip a meal,(v) bỏ bữa,/ˌskɪp ə ˈmiːl/,,0
-daily-meals,eat out,(v) ăn ngoài,/ˌiːt ˈaʊt/,,0
-daily-meals,home-cooked,(adj) nấu tại nhà,/ˌhoʊm ˈkʊkt/,,0
-daily-meals,leftovers,(n) đồ ăn thừa,/ˈleftoʊvərz/,,0
-daily-meals,balanced meal,(n) bữa ăn cân đối,/ˌbælənst ˈmiːl/,,0
-daily-meals,snack,(n) bữa phụ,/snæk/,,0
-daily-meals,bowl,(n) cái bát,/boʊl/,,0
-daily-meals,grilled,(adj) món nướng,/ɡrɪld/,,0
-autumn-routine,energy level,(n) mức năng lượng,/ˈenərdʒi ˌlevəl/,"[Khi dùng trong chủ đề ""Autumn routine & energy""]
+Use ""dinner"" naturally in a short sentence about breakfast, lunch, and dinner."
+daily-meals,portion (n),(n) khẩu phần,/ˈpɔːrʃən/,
+daily-meals,skip a meal (v),(v) bỏ bữa,/ˌskɪp ə ˈmiːl/,
+daily-meals,eat out (v),(v) ăn ngoài,/ˌiːt ˈaʊt/,
+daily-meals,home-cooked (adj),(adj) nấu tại nhà,/ˌhoʊm ˈkʊkt/,
+daily-meals,leftovers (n),(n) đồ ăn thừa,/ˈleftoʊvərz/,
+daily-meals,balanced meal (n),(n) bữa ăn cân đối,/ˌbælənst ˈmiːl/,
+daily-meals,snack (n),(n) bữa phụ,/snæk/,
+daily-meals,bowl (n),(n) cái bát,/boʊl/,
+daily-meals,grilled (adj),(adj) món nướng,/ɡrɪld/,
+autumn-routine,energy level (n),(n) mức năng lượng,/ˈenərdʒi ˌlevəl/,"[Khi dùng trong chủ đề ""Autumn routine & energy""]
 Energy level is a useful word in this topic.
 (Mức năng lượng là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""energy level"" naturally in a short sentence about autumn routine & energy.",0
-autumn-routine,get back into a routine,(n) trở lại thói quen,/ɡet bæk ˈɪntu ə ruːˈtiːn/,"[Khi dùng trong chủ đề ""Autumn routine & energy""]
+Use ""energy level"" naturally in a short sentence about autumn routine & energy."
+autumn-routine,get back into a routine (n),(n) trở lại thói quen,/ɡet bæk ˈɪntu ə ruːˈtiːn/,"[Khi dùng trong chủ đề ""Autumn routine & energy""]
 Get back into a routine is a useful word in this topic.
 (Trở lại thói quen là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""get back into a routine"" naturally in a short sentence about autumn routine & energy.",0
-autumn-routine,wrap up warm,(n) mặc ấm,/ˌræp ʌp ˈwɔːrm/,"[Khi dùng trong chủ đề ""Autumn routine & energy""]
+Use ""get back into a routine"" naturally in a short sentence about autumn routine & energy."
+autumn-routine,wrap up warm (n),(n) mặc ấm,/ˌræp ʌp ˈwɔːrm/,"[Khi dùng trong chủ đề ""Autumn routine & energy""]
 Wrap up warm is a useful word in this topic.
 (Mặc ấm là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""wrap up warm"" naturally in a short sentence about autumn routine & energy.",0
-autumn-routine,cozy,(adj) ấm cúng,/ˈkoʊzi/,,0
-autumn-routine,daylight,(n) ánh sáng ban ngày,/ˈdeɪlaɪt/,,0
-autumn-routine,schedule,(n) lịch trình,/ˈskedʒuːl/,,0
-autumn-routine,stay active,(n) duy trì vận động,/ˌsteɪ ˈæktɪv/,,0
-autumn-routine,mood,(n) tâm trạng,/muːd/,,0
-autumn-routine,balanced,(adj) cân bằng,/ˈbælənst/,,0
-autumn-routine,sunlight,(n) ánh sáng mặt trời,/ˈsʌnlaɪt/,,0
-autumn-routine,layer up,(n) mặc nhiều lớp,/ˌleɪər ˈʌp/,,0
-autumn-routine,seasonal,(adj) theo mùa,/ˈsiːzənəl/,,0
-work-update,on track,(phrase) đúng tiến độ,/ˌɑːn ˈtræk/,"[Khi dùng trong chủ đề ""Work update in English""]
+Use ""wrap up warm"" naturally in a short sentence about autumn routine & energy."
+autumn-routine,cozy (adj),(adj) ấm cúng,/ˈkoʊzi/,
+autumn-routine,daylight (n),(n) ánh sáng ban ngày,/ˈdeɪlaɪt/,
+autumn-routine,schedule (n),(n) lịch trình,/ˈskedʒuːl/,
+autumn-routine,stay active (n),(n) duy trì vận động,/ˌsteɪ ˈæktɪv/,
+autumn-routine,mood (n),(n) tâm trạng,/muːd/,
+autumn-routine,balanced (adj),(adj) cân bằng,/ˈbælənst/,
+autumn-routine,sunlight (n),(n) ánh sáng mặt trời,/ˈsʌnlaɪt/,
+autumn-routine,layer up (n),(n) mặc nhiều lớp,/ˌleɪər ˈʌp/,
+autumn-routine,seasonal (adj),(adj) theo mùa,/ˈsiːzənəl/,
+work-update,on track (phrase),(phrase) đúng tiến độ,/ˌɑːn ˈtræk/,"[Khi dùng trong chủ đề ""Work update in English""]
 On track is a useful word in this topic.
 (Đúng tiến độ là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""on track"" naturally in a short sentence about work update in english.",0
-work-update,blocker,(n) điểm chặn,/ˈblɑːkər/,"[Khi dùng trong chủ đề ""Work update in English""]
+Use ""on track"" naturally in a short sentence about work update in english."
+work-update,blocker (n),(n) điểm chặn,/ˈblɑːkər/,"[Khi dùng trong chủ đề ""Work update in English""]
 Blocker is a useful word in this topic.
 (Điểm chặn là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""blocker"" naturally in a short sentence about work update in english.",0
-work-update,hand off,(v) bàn giao,/ˌhænd ˈɔːf/,"[Khi dùng trong chủ đề ""Work update in English""]
+Use ""blocker"" naturally in a short sentence about work update in english."
+work-update,hand off (v),(v) bàn giao,/ˌhænd ˈɔːf/,"[Khi dùng trong chủ đề ""Work update in English""]
 Hand off is a useful word in this topic.
 (Bàn giao là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""hand off"" naturally in a short sentence about work update in english.",0
-work-update,deadline,(n) hạn chót,/ˈdedlaɪn/,,0
-work-update,progress update,(n) cập nhật tiến độ,/ˈprɑːɡres ˈʌpdeɪt/,,0
-work-update,dependency,(n) phụ thuộc,/dɪˈpendənsi/,,0
-work-update,prioritize,(v) ưu tiên,/praɪˈɔːrətaɪz/,,0
-work-update,follow up,(v) theo dõi tiếp,/ˌfɑːloʊ ˈʌp/,,0
-work-update,workload,(n) khối lượng công việc,/ˈwɜːrkloʊd/,,0
-work-update,scope creep,(n) phình phạm vi,/ˈskoʊp kriːp/,,0
-work-update,milestone,(n) cột mốc,/ˈmaɪlstoʊn/,,0
-work-update,bandwidth,(n) khả năng xử lý,/ˈbændwɪdθ/,,0
-black-friday,deal,(n) ưu đãi,/diːl/,"[Khi dùng trong chủ đề ""Black Friday shopping""]
+Use ""hand off"" naturally in a short sentence about work update in english."
+work-update,deadline (n),(n) hạn chót,/ˈdedlaɪn/,
+work-update,progress update (n),(n) cập nhật tiến độ,/ˈprɑːɡres ˈʌpdeɪt/,
+work-update,dependency (n),(n) phụ thuộc,/dɪˈpendənsi/,
+work-update,prioritize (v),(v) ưu tiên,/praɪˈɔːrətaɪz/,
+work-update,follow up (v),(v) theo dõi tiếp,/ˌfɑːloʊ ˈʌp/,
+work-update,workload (n),(n) khối lượng công việc,/ˈwɜːrkloʊd/,
+work-update,scope creep (n),(n) phình phạm vi,/ˈskoʊp kriːp/,
+work-update,milestone (n),(n) cột mốc,/ˈmaɪlstoʊn/,
+work-update,bandwidth (n),(n) khả năng xử lý,/ˈbændwɪdθ/,
+black-friday,deal (n),(n) ưu đãi,/diːl/,"[Khi dùng trong chủ đề ""Black Friday shopping""]
 Deal is a useful word in this topic.
 (Ưu đãi là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""deal"" naturally in a short sentence about black friday shopping.",0
-black-friday,discount,(n) giảm giá,/ˈdɪskaʊnt/,"[Khi dùng trong chủ đề ""Black Friday shopping""]
+Use ""deal"" naturally in a short sentence about black friday shopping."
+black-friday,discount (n),(n) giảm giá,/ˈdɪskaʊnt/,"[Khi dùng trong chủ đề ""Black Friday shopping""]
 Discount is a useful word in this topic.
 (Giảm giá là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""discount"" naturally in a short sentence about black friday shopping.",0
-black-friday,worth it,(phrase) đáng giá,/ˌwɜːrθ ˈɪt/,"[Khi dùng trong chủ đề ""Black Friday shopping""]
+Use ""discount"" naturally in a short sentence about black friday shopping."
+black-friday,worth it (phrase),(phrase) đáng giá,/ˌwɜːrθ ˈɪt/,"[Khi dùng trong chủ đề ""Black Friday shopping""]
 Worth it is a useful word in this topic.
 (Đáng giá là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""worth it"" naturally in a short sentence about black friday shopping.",0
-black-friday,bargain,(n) món hời,/ˈbɑːrɡən/,,0
-black-friday,checkout,(n) thanh toán,/ˈtʃekaʊt/,,0
-black-friday,limited offer,(n) ưu đãi giới hạn,/ˌlɪmɪtɪd ˈɔːfər/,,0
-black-friday,compare prices,(n) so sánh giá,/kəmˌper ˈpraɪsɪz/,,0
-black-friday,in stock,(phrase) còn hàng,/ˌɪn ˈstɑːk/,,0
-black-friday,sold out,(phrase) hết hàng,/ˌsoʊld ˈaʊt/,,0
-black-friday,flash sale,(n) ưu đãi chớp nhoáng,/ˈflæʃ seɪl/,,0
-black-friday,impulse buy,(n) mua bốc đồng,/ˈɪmpʌls baɪ/,,0
-black-friday,return policy,(adj) chính sách đổi trả,/rɪˈtɜːrn ˌpɑːləsi/,,0
-devops-release-planning,release window,(n) cửa sổ phát hành,/rɪˈliːs ˈwɪndoʊ/,"[Khi dùng trong chủ đề ""DevOps release planning""]
+Use ""worth it"" naturally in a short sentence about black friday shopping."
+black-friday,bargain (n),(n) món hời,/ˈbɑːrɡən/,
+black-friday,checkout (n),(n) thanh toán,/ˈtʃekaʊt/,
+black-friday,limited offer (n),(n) ưu đãi giới hạn,/ˌlɪmɪtɪd ˈɔːfər/,
+black-friday,compare prices (n),(n) so sánh giá,/kəmˌper ˈpraɪsɪz/,
+black-friday,in stock (phrase),(phrase) còn hàng,/ˌɪn ˈstɑːk/,
+black-friday,sold out (phrase),(phrase) hết hàng,/ˌsoʊld ˈaʊt/,
+black-friday,flash sale (n),(n) ưu đãi chớp nhoáng,/ˈflæʃ seɪl/,
+black-friday,impulse buy (n),(n) mua bốc đồng,/ˈɪmpʌls baɪ/,
+black-friday,return policy (adj),(adj) chính sách đổi trả,/rɪˈtɜːrn ˌpɑːləsi/,
+devops-release-planning,release window (n),(n) cửa sổ phát hành,/rɪˈliːs ˈwɪndoʊ/,"[Khi dùng trong chủ đề ""DevOps release planning""]
 Release window is a useful word in this topic.
 (Cửa sổ phát hành là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""release window"" naturally in a short sentence about devops release planning.",0
-devops-release-planning,code freeze,(n) đóng băng mã nguồn,/ˌkoʊd ˈfriːz/,"[Khi dùng trong chủ đề ""DevOps release planning""]
+Use ""release window"" naturally in a short sentence about devops release planning."
+devops-release-planning,code freeze (n),(n) đóng băng mã nguồn,/ˌkoʊd ˈfriːz/,"[Khi dùng trong chủ đề ""DevOps release planning""]
 Code freeze is a useful word in this topic.
 (Đóng băng mã nguồn là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""code freeze"" naturally in a short sentence about devops release planning.",0
-devops-release-planning,staging,(n) môi trường thử,/ˈsteɪdʒɪŋ/,"[Khi dùng trong chủ đề ""DevOps release planning""]
+Use ""code freeze"" naturally in a short sentence about devops release planning."
+devops-release-planning,staging (n),(n) môi trường thử,/ˈsteɪdʒɪŋ/,"[Khi dùng trong chủ đề ""DevOps release planning""]
 Staging is a useful word in this topic.
 (Môi trường thử là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""staging"" naturally in a short sentence about devops release planning.",0
-devops-release-planning,canary,(n) phát hành thử,/kəˈneri/,,0
-devops-release-planning,approval,(n) phê duyệt,/əˈpruːvəl/,,0
-devops-release-planning,rollback plan,(n) phương án khôi phục,/ˈroʊlbæk plæn/,,0
-devops-release-planning,go/no-go,(n) quyết định triển khai hay không,/ˌɡoʊ noʊ ˈɡoʊ/,,0
-devops-release-planning,capacity,(n) năng lực hệ thống,/kəˈpæsəti/,,0
-devops-release-planning,smoke test,(n) kiểm tra nhanh,/ˈsmoʊk test/,,0
-devops-release-planning,changelog,(n) nhật ký thay đổi,/ˈtʃeɪndʒlɔːɡ/,,0
-devops-release-planning,feature flag,(n) cờ tính năng,/ˈfiːtʃər flæɡ/,,0
-devops-release-planning,hotfix,(n) bản vá nóng,/ˈhɑːtfɪks/,,0
-neighbor-weekend,weekend plans,(n) kế hoạch cuối tuần,/ˌwiːkˈend plænz/,"[Khi dùng trong chủ đề ""Weekend catch-up with neighbors""]
+Use ""staging"" naturally in a short sentence about devops release planning."
+devops-release-planning,canary (n),(n) phát hành thử,/kəˈneri/,
+devops-release-planning,approval (n),(n) phê duyệt,/əˈpruːvəl/,
+devops-release-planning,rollback plan (n),(n) phương án khôi phục,/ˈroʊlbæk plæn/,
+devops-release-planning,go/no-go (n),(n) quyết định triển khai hay không,/ˌɡoʊ noʊ ˈɡoʊ/,
+devops-release-planning,capacity (n),(n) năng lực hệ thống,/kəˈpæsəti/,
+devops-release-planning,smoke test (n),(n) kiểm tra nhanh,/ˈsmoʊk test/,
+devops-release-planning,changelog (n),(n) nhật ký thay đổi,/ˈtʃeɪndʒlɔːɡ/,
+devops-release-planning,feature flag (n),(n) cờ tính năng,/ˈfiːtʃər flæɡ/,
+devops-release-planning,hotfix (n),(n) bản vá nóng,/ˈhɑːtfɪks/,
+neighbor-weekend,weekend plans (n),(n) kế hoạch cuối tuần,/ˌwiːkˈend plænz/,"[Khi dùng trong chủ đề ""Weekend catch-up with neighbors""]
 Weekend plans is a useful word in this topic.
 (Kế hoạch cuối tuần là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""weekend plans"" naturally in a short sentence about weekend catch-up with neighbors.",0
-neighbor-weekend,forecast,(n) dự báo thời tiết,/ˈfɔːrkæst/,"[Khi dùng trong chủ đề ""Weekend catch-up with neighbors""]
+Use ""weekend plans"" naturally in a short sentence about weekend catch-up with neighbors."
+neighbor-weekend,forecast (n),(n) dự báo thời tiết,/ˈfɔːrkæst/,"[Khi dùng trong chủ đề ""Weekend catch-up with neighbors""]
 Forecast is a useful word in this topic.
 (Dự báo thời tiết là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""forecast"" naturally in a short sentence about weekend catch-up with neighbors.",0
-neighbor-weekend,garden,(n) khu vườn,/ˈɡɑːrdən/,"[Khi dùng trong chủ đề ""Weekend catch-up with neighbors""]
+Use ""forecast"" naturally in a short sentence about weekend catch-up with neighbors."
+neighbor-weekend,garden (n),(n) khu vườn,/ˈɡɑːrdən/,"[Khi dùng trong chủ đề ""Weekend catch-up with neighbors""]
 Garden is a useful word in this topic.
 (Khu vườn là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""garden"" naturally in a short sentence about weekend catch-up with neighbors.",0
-neighbor-weekend,local market,(n) chợ địa phương,/ˌloʊkəl ˈmɑːrkɪt/,,0
-neighbor-weekend,lend,(v) cho mượn,/lend/,,0
-neighbor-weekend,borrow,(v) mượn,/ˈbɑːroʊ/,,0
-neighbor-weekend,catch up,(v) trò chuyện,/ˌkætʃ ˈʌp/,,0
-neighbor-weekend,take care of,(v) chăm sóc,/ˌteɪk ˈker əv/,,0
-neighbor-weekend,have a good weekend,(n) chúc cuối tuần vui vẻ,/ˌhæv ə ɡʊd ˌwiːkˈend/,,0
-neighbor-weekend,fence,(n) hàng rào,/fens/,,0
-neighbor-weekend,ladder,(n) cái thang,/ˈlædər/,,0
-neighbor-weekend,herbs,(n) rau thơm,/ɜːrbz/,,0
-eating-out,menu,(n) thực đơn,/ˈmenjuː/,"[Khi dùng trong chủ đề ""Eating out and ordering food""]
+Use ""garden"" naturally in a short sentence about weekend catch-up with neighbors."
+neighbor-weekend,local market (n),(n) chợ địa phương,/ˌloʊkəl ˈmɑːrkɪt/,
+neighbor-weekend,lend (v),(v) cho mượn,/lend/,
+neighbor-weekend,borrow (v),(v) mượn,/ˈbɑːroʊ/,
+neighbor-weekend,catch up (v),(v) trò chuyện,/ˌkætʃ ˈʌp/,
+neighbor-weekend,take care of (v),(v) chăm sóc,/ˌteɪk ˈker əv/,
+neighbor-weekend,have a good weekend (n),(n) chúc cuối tuần vui vẻ,/ˌhæv ə ɡʊd ˌwiːkˈend/,
+neighbor-weekend,fence (n),(n) hàng rào,/fens/,
+neighbor-weekend,ladder (n),(n) cái thang,/ˈlædər/,
+neighbor-weekend,herbs (n),(n) rau thơm,/ɜːrbz/,
+eating-out,menu (n),(n) thực đơn,/ˈmenjuː/,"[Khi dùng trong chủ đề ""Eating out and ordering food""]
 Menu is a useful word in this topic.
 (Thực đơn là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""menu"" naturally in a short sentence about eating out and ordering food.",0
-eating-out,recommendation,(n) gợi ý,/ˌrekəmenˈdeɪʃən/,"[Khi dùng trong chủ đề ""Eating out and ordering food""]
+Use ""menu"" naturally in a short sentence about eating out and ordering food."
+eating-out,recommendation (n),(n) gợi ý,/ˌrekəmenˈdeɪʃən/,"[Khi dùng trong chủ đề ""Eating out and ordering food""]
 Recommendation is a useful word in this topic.
 (Gợi ý là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""recommendation"" naturally in a short sentence about eating out and ordering food.",0
-eating-out,order,(v) gọi món,/ˈɔːrdər/,"[Khi dùng trong chủ đề ""Eating out and ordering food""]
+Use ""recommendation"" naturally in a short sentence about eating out and ordering food."
+eating-out,order (v),(v) gọi món,/ˈɔːrdər/,"[Khi dùng trong chủ đề ""Eating out and ordering food""]
 Order is a useful word in this topic.
 (Gọi món là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""order"" naturally in a short sentence about eating out and ordering food.",0
-eating-out,spicy,(adj) cay,/ˈspaɪsi/,,0
-eating-out,bill,(n) hoá đơn,/bɪl/,,0
-eating-out,split the bill,(n) chia hoá đơn,/ˌsplɪt ðə ˈbɪl/,,0
-eating-out,takeaway,(n) đồ mang về,/ˈteɪkəweɪ/,,0
-eating-out,tip,(n) tiền boa,/tɪp/,,0
-eating-out,reservation,(n) đặt bàn,/ˌrezərˈveɪʃən/,,0
-eating-out,vegetarian,(n) món chay,/ˌvedʒəˈteriən/,,0
-eating-out,table for two,(n) bàn hai người,/ˌteɪbəl fər ˈtuː/,,0
-eating-out,lemonade,(n) nước chanh,/ˌleməˈneɪd/,,0
-meal-prep,groceries,(n) thực phẩm mua về,/ˈɡroʊsəriz/,"[Khi dùng trong chủ đề ""Meal prep and healthy eating""]
+Use ""order"" naturally in a short sentence about eating out and ordering food."
+eating-out,spicy (adj),(adj) cay,/ˈspaɪsi/,
+eating-out,bill (n),(n) hoá đơn,/bɪl/,
+eating-out,split the bill (n),(n) chia hoá đơn,/ˌsplɪt ðə ˈbɪl/,
+eating-out,takeaway (n),(n) đồ mang về,/ˈteɪkəweɪ/,
+eating-out,tip (n),(n) tiền boa,/tɪp/,
+eating-out,reservation (n),(n) đặt bàn,/ˌrezərˈveɪʃən/,
+eating-out,vegetarian (n),(n) món chay,/ˌvedʒəˈteriən/,
+eating-out,table for two (n),(n) bàn hai người,/ˌteɪbəl fər ˈtuː/,
+eating-out,lemonade (n),(n) nước chanh,/ˌleməˈneɪd/,
+meal-prep,groceries (n),(n) thực phẩm mua về,/ˈɡroʊsəriz/,"[Khi dùng trong chủ đề ""Meal prep and healthy eating""]
 Groceries is a useful word in this topic.
 (Thực phẩm mua về là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""groceries"" naturally in a short sentence about meal prep and healthy eating.",0
-meal-prep,ingredients,(n) nguyên liệu,/ɪnˈɡriːdiənts/,"[Khi dùng trong chủ đề ""Meal prep and healthy eating""]
+Use ""groceries"" naturally in a short sentence about meal prep and healthy eating."
+meal-prep,ingredients (n),(n) nguyên liệu,/ɪnˈɡriːdiənts/,"[Khi dùng trong chủ đề ""Meal prep and healthy eating""]
 Ingredients is a useful word in this topic.
 (Nguyên liệu là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""ingredients"" naturally in a short sentence about meal prep and healthy eating.",0
-meal-prep,recipe,(n) công thức nấu ăn,/ˈresəpi/,"[Khi dùng trong chủ đề ""Meal prep and healthy eating""]
+Use ""ingredients"" naturally in a short sentence about meal prep and healthy eating."
+meal-prep,recipe (n),(n) công thức nấu ăn,/ˈresəpi/,"[Khi dùng trong chủ đề ""Meal prep and healthy eating""]
 Recipe is a useful word in this topic.
 (Công thức nấu ăn là từ hữu ích trong chủ đề này.)
 
 [Cách dùng / lưu ý]
-Use ""recipe"" naturally in a short sentence about meal prep and healthy eating.",0
-meal-prep,portion,(n) khẩu phần,/ˈpɔːrʃən/,,0
-meal-prep,protein,(n) chất đạm,/ˈproʊtiːn/,,0
-meal-prep,sugary,(adj) nhiều đường,/ˈʃʊɡəri/,,0
-meal-prep,stay hydrated,(v) uống đủ nước,/ˌsteɪ ˈhaɪdreɪtɪd/,,0
-meal-prep,junk food,(n) đồ ăn vặt không lành mạnh,/ˈdʒʌŋk fuːd/,,0
-meal-prep,meal prep,(v) chuẩn bị bữa ăn,/ˈmiːl prep/,,0
-meal-prep,yogurt,(n) sữa chua,/ˈjoʊɡərt/,,0
-meal-prep,vegetables,(n) rau củ,/ˈvedʒtəbəlz/,,0
-meal-prep,whole grains,(n) ngũ cốc nguyên hạt,/ˌhoʊl ˈɡreɪnz/,,0
+Use ""recipe"" naturally in a short sentence about meal prep and healthy eating."
+meal-prep,portion (n),(n) khẩu phần,/ˈpɔːrʃən/,
+meal-prep,protein (n),(n) chất đạm,/ˈproʊtiːn/,
+meal-prep,sugary (adj),(adj) nhiều đường,/ˈʃʊɡəri/,
+meal-prep,stay hydrated (v),(v) uống đủ nước,/ˌsteɪ ˈhaɪdreɪtɪd/,
+meal-prep,junk food (n),(n) đồ ăn vặt không lành mạnh,/ˈdʒʌŋk fuːd/,
+meal-prep,meal prep (v),(v) chuẩn bị bữa ăn,/ˈmiːl prep/,
+meal-prep,yogurt (n),(n) sữa chua,/ˈjoʊɡərt/,
+meal-prep,vegetables (n),(n) rau củ,/ˈvedʒtəbəlz/,
+meal-prep,whole grains (n),(n) ngũ cốc nguyên hạt,/ˌhoʊl ˈɡreɪnz/,

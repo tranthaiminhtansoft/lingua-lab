@@ -19,10 +19,10 @@ export type EnglishProgressState = {
 };
 
 const STORAGE_KEY = 'lingua-english-today-progress';
-const VOCAB_THRESHOLD = 85;
+const PASSING_SCORE = 85;
 
 function meetsPronunciationThreshold(score: number): boolean {
-  return score > VOCAB_THRESHOLD;
+  return score >= PASSING_SCORE;
 }
 
 export function createEmptyProgress(version = '2026.11.15', date = dateKey(new Date())): EnglishProgressState {
@@ -87,7 +87,7 @@ export function getTopicProgress(
       ...Object.values(existing.grammar),
       ...Object.values(existing.dialogue),
     ]) {
-      record.completed = record.score > VOCAB_THRESHOLD;
+      record.completed = meetsPronunciationThreshold(record.score);
     }
     recalculateTopic(existing, vocabTerms, grammarExamples, dialogueSentences);
     return existing;
@@ -206,4 +206,4 @@ export function resetDialogueProgress(
   return { ...state, topics: { ...state.topics, [topicId]: topic } };
 }
 
-export { VOCAB_THRESHOLD };
+export { PASSING_SCORE };

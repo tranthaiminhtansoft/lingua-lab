@@ -84,8 +84,18 @@ sheets["topics"] = (
 vocab_rows = []
 for t in bank["topics"]:
     for v in t["vocab"]:
-        vocab_rows.append([t["id"], v["term"], v["meaning"], v["pronunciation"], v.get("synonyms", ""), v["score"]])
-sheets["vocabulary"] = (["topicId", "term", "meaning", "pronunciation", "synonyms", "score"], vocab_rows)
+        vocab_rows.append([t["id"], v["term"], v["meaning"], v["pronunciation"], v.get("synonyms", "")])
+sheets["vocabulary"] = (["topicId", "term", "meaning", "pronunciation", "synonyms"], vocab_rows)
+
+# synonyms
+synonym_rows = [
+    [s["groupId"], s["topicId"], s["term"], s["pronunciation"], s["meaning"], s.get("context", "")]
+    for s in bank.get("synonyms", [])
+]
+sheets["synonyms"] = (
+    ["groupId", "topicId", "term", "pronunciation", "meaning", "context"],
+    synonym_rows,
+)
 
 # grammar
 grammar_headers = ["topicId", "formula", "example", "pronunciation"]
@@ -200,7 +210,7 @@ validations = {
         {"attrs": {"type":"custom","allowBlank":"1","showErrorMessage":"1","sqref":"F2:F1000"}, "formula1": enddate_formula},
     ],
 }
-for name in ["vocabulary","grammar","quizzes","dialogue","dialogue-guides"]:
+for name in ["vocabulary","synonyms","grammar","quizzes","dialogue","dialogue-guides"]:
     validations[name] = [
         {"attrs": {"type":"list","allowBlank":"1","showErrorMessage":"1","sqref":"A2:A5000"}, "formula1": topic_id_range},
     ]

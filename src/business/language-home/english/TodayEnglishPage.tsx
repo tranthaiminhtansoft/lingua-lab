@@ -15,6 +15,7 @@ import {
   getTopicProgress,
 } from './progress/englishProgress';
 import { getTopicProgressKeys } from './content/englishProgressKeys';
+import { getSynonymWord } from './content/englishContentFormat';
 import './todayEnglish.css';
 
 export function TodayEnglishPage() {
@@ -26,6 +27,8 @@ export function TodayEnglishPage() {
   const [isChecking, setIsChecking] = useState(false);
   const [today, setToday] = useState(() => new Date());
   const [selectedTopic, setSelectedTopic] = useState<EnglishTopic | null>(null);
+  const [lastCheckedAt, setLastCheckedAt] = useState(() => new Date());
+  const [frequencyFilter, setFrequencyFilter] = useState<string>('all');
 
   useEffect(() => {
     let active = true;
@@ -63,6 +66,11 @@ export function TodayEnglishPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgress(readProgress());
   }, [today]);
+
+  const synonymWords = useMemo(
+    () => (content.synonyms ?? []).map((item) => getSynonymWord(item.term)).filter(Boolean),
+    [content.synonyms],
+  );
 
   const availableTopicIds = useMemo(
     () => context?.topics.filter((topic) => isTopicAvailableApi(topic, today)).map((topic) => topic.id) ?? [],
@@ -105,6 +113,7 @@ export function TodayEnglishPage() {
     } catch { /* ignore */ }
     const result = await checkEnglishContentApi({ force: true });
     setCheckResult(result);
+    setLastCheckedAt(new Date());
     setIsChecking(false);
   }
 
@@ -128,7 +137,7 @@ export function TodayEnglishPage() {
                 <circle cx="21" cy="21" r="18" fill="none" stroke="#e7e5de" strokeWidth="4" />
                 <circle
                   cx="21" cy="21" r="18" fill="none"
-                  stroke={overallProgress >= 80 ? '#2f7a55' : overallProgress >= 50 ? '#b7791f' : '#c0392b'}
+                  stroke={overallProgress >= 85 ? '#2f7a55' : overallProgress >= 50 ? '#b7791f' : '#c0392b'}
                   strokeWidth="4" strokeLinecap="round"
                   strokeDasharray={`${(overallProgress / 100) * 113.1} 113.1`}
                   transform="rotate(-90 21 21)"
@@ -139,14 +148,52 @@ export function TodayEnglishPage() {
               </svg>
             </div>
           </div>
-          <p className="english-today-copy">
-            {context.season}. {context.holiday}. Các chủ đề ưu tiên giao tiếp thực tế và IELTS 6.5–8.0.
-          </p>
-          <div className="english-today-meta">
-            <span className="english-today-pill">🍂 {context.season}</span>
-            <span className="english-today-pill">📅 {context.holiday}</span>
-            <span className="english-today-pill">🎯 IELTS 6.5–8.0</span>
-            <span className="english-today-pill">🌐 Theo thiết bị</span>
+          <div className="english-progress-note">
+            <div className="english-progress-rules">
+              <strong>Quy tắc</strong>
+              <ul>
+                <li>Mở trang sẽ tự kiểm tra dữ liệu mới.</li>
+                <li>Luyện trung thực, cố đạt mức xanh lá cho chủ đề đang học.</li>
+                <li>Chỉ đạt 100% khi tất cả chủ đề đạt xanh lá (&gt;= 85%).</li>
+              </ul>
+            </div>
+            <div className="english-progress-rules">
+              <strong>Tiêu chí đánh giá</strong>
+              <div className="english-criteria-list">
+                <div className="english-criteria-row">
+                  <TopicProgressRing progress={0} id="criteria-0" size={44} />
+                  <div className="english-criteria-text">
+                    <div className="english-criteria-label"><strong>0%</strong> · Chưa bắt đầu</div>
+                    <div className="english-criteria-desc">Vòng tròn rỗng, chưa có mốc.</div>
+                  </div>
+                  <span className="english-criteria-status is-none">—</span>
+                </div>
+                <div className="english-criteria-row">
+                  <TopicProgressRing progress={25} id="criteria-25" size={44} />
+                  <div className="english-criteria-text">
+                    <div className="english-criteria-label"><span className="score-low">1–49%</span> · Đang làm</div>
+                    <div className="english-criteria-desc">Màu đỏ dâng từ đáy lên.</div>
+                  </div>
+                  <span className="english-criteria-status is-fail">CHƯA ĐẠT</span>
+                </div>
+                <div className="english-criteria-row">
+                  <TopicProgressRing progress={65} id="criteria-65" size={44} />
+                  <div className="english-criteria-text">
+                    <div className="english-criteria-label"><span className="score-mid">50–84%</span> · Gần đạt</div>
+                    <div className="english-criteria-desc">Màu vàng/cam dâng từ đáy lên.</div>
+                  </div>
+                  <span className="english-criteria-status is-fail">CHƯA ĐẠT</span>
+                </div>
+                <div className="english-criteria-row">
+                  <TopicProgressRing progress={100} id="criteria-100" size={44} />
+                  <div className="english-criteria-text">
+                    <div className="english-criteria-label"><span className="score-high">85–100%</span> · Đạt xanh</div>
+                    <div className="english-criteria-desc">Màu xanh lá dâng đầy; hiện băng rôn ĐẠT.</div>
+                  </div>
+                  <span className="english-criteria-status is-pass">ĐẠT</span>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
         <aside className="english-today-card english-today-refresh">
@@ -155,16 +202,39 @@ export function TodayEnglishPage() {
           <p aria-live="polite" style={{ color: checkResult?.status === 'fallback' ? '#d32f2f' : 'inherit' }}>
             {describeCheckResult(checkResult, isChecking)}
           </p>
+          {(checkResult?.errors?.length ?? 0) > 0 && (
+            <div className="english-content-issues is-error" aria-live="polite">
+              <strong>Chi tiết lỗi</strong>
+              <ul>
+                {checkResult!.errors!.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}
+              </ul>
+            </div>
+          )}
+          {(checkResult?.warnings?.length ?? 0) > 0 && (
+            <div className="english-content-issues is-warning" aria-live="polite">
+              <strong>Cảnh báo</strong>
+              <ul>
+                {checkResult!.warnings!.map((warning, index) => <li key={`${warning}-${index}`}>{warning}</li>)}
+              </ul>
+            </div>
+          )}
+          {(checkResult?.changes?.length ?? 0) > 0 && (
+            <div className="english-content-changes" aria-live="polite">
+              <strong>Chi tiết thay đổi</strong>
+              <ul>
+                {checkResult!.changes!.map((change, index) => <li key={`${change}-${index}`}>{change}</li>)}
+              </ul>
+            </div>
+          )}
+          <p className="english-content-checked-at">Kiểm tra lúc {lastCheckedAt.toLocaleTimeString('vi-VN')}</p>
           <button
             className="english-today-button secondary"
             type="button"
             disabled={isChecking}
             onClick={() => void handleRefresh()}
           >
-            {isChecking ? 'Đang kiểm tra…' : 'Kiểm tra bản mới'}
+            {isChecking ? 'Đang kiểm tra…' : 'Bấm vào đây để lấy dữ liệu mới'}
           </button>
-          <p>Nội dung tải dạng JSON; nếu lỗi mạng, ứng dụng dùng bản đóng gói sẵn.</p>
-          <p>Tổng thể chỉ đạt 100% khi tất cả chủ đề đạt 100%.</p>
         </aside>
       </section>
 
@@ -172,10 +242,38 @@ export function TodayEnglishPage() {
         <div className="english-today-section-head">
           <h2>Hôm nay có các chủ đề này. Bạn muốn chọn chủ đề nào để học?</h2>
         </div>
-        <div className="english-today-topic-grid">
-          {context.topics.filter((topic) => isTopicVisible(topic, today)).map((topic) => {
+        {(() => {
+          const visibleTopics = context.topics.filter((topic) => isTopicVisible(topic, today));
+          const frequencies = Array.from(new Set(visibleTopics.map((topic) => topic.frequency as string)));
+          const activeFilter = frequencyFilter !== 'all' && !frequencies.includes(frequencyFilter) ? 'all' : frequencyFilter;
+          const filteredTopics = activeFilter === 'all'
+            ? visibleTopics
+            : visibleTopics.filter((topic) => topic.frequency === activeFilter);
+          return (
+            <>
+              <div className="english-topic-filters" aria-label="Lọc chủ đề theo tần suất">
+                <button
+                  type="button"
+                  className={`english-topic-filter${activeFilter === 'all' ? ' active' : ''}`}
+                  onClick={() => setFrequencyFilter('all')}
+                >
+                  Tất cả
+                </button>
+                {frequencies.map((frequency) => (
+                  <button
+                    key={frequency}
+                    type="button"
+                    className={`english-topic-filter${activeFilter === frequency ? ' active' : ''}`}
+                    onClick={() => setFrequencyFilter(frequency)}
+                  >
+                    {frequencyLabel(frequency)}
+                  </button>
+                ))}
+              </div>
+              <div className="english-today-topic-grid">
+                {filteredTopics.map((topic) => {
             const available = isTopicAvailableApi(topic, today);
-            const keys = getTopicProgressKeys(topic);
+            const keys = getTopicProgressKeys(topic, synonymWords);
             const tp = getTopicProgress(progress, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
             return (
               <button
@@ -185,18 +283,41 @@ export function TodayEnglishPage() {
                 onClick={() => handleSelectTopic(topic)}
                 disabled={!available}
               >
-                <span className={`english-today-badge ${available ? 'available' : 'coming'}`}>
-                  {available ? (topic.frequency === 'daily' || topic.frequency === 'everyWeekend' || topic.frequency.startsWith('every') ? 'Hàng ngày' : 'Có sẵn') : `Coming soon · còn ${daysUntilAvailable(topic, today)} ngày`}
-                </span>
-                <h3 className="english-today-topic-title">{topic.title}</h3>
-                <p className="english-today-topic-desc">{topic.description}</p>
-                <div className="english-today-topic-meta">
-                  Từ vựng · Grammar · Ví dụ · Quiz · Đọc to · Tiến độ: <span className={scoreClass(tp.progress)}>{tp.progress}%</span>
+                {!available && (
+                  <div className="english-topic-coming-ribbon" aria-hidden="true">
+                    <span>COMING SOON</span>
+                  </div>
+                )}
+                {available && tp.completed && (
+                  <div className="english-topic-pass-corner" aria-label="Đạt">ĐẠT</div>
+                )}
+                <div className="english-topic-card-head">
+                  <span className={`english-today-badge ${available ? 'available' : 'coming'}`}>
+                    {frequencyLabel(topic.frequency)}
+                  </span>
+                </div>
+                <div className="english-topic-card-body">
+                  <h3 className="english-today-topic-title">{topic.title}</h3>
+                  <p className="english-today-topic-desc">{topic.description}</p>
+                  {!available && (
+                    <p className="english-topic-coming-note">Coming soon · còn {daysUntilAvailable(topic, today)} ngày</p>
+                  )}
+                </div>
+                <div className="english-topic-card-footer">
+                  <div className="english-topic-status">
+                    {available && !tp.completed && tp.progress > 0 && (
+                      <span className="english-topic-stamp" aria-label="Chưa đạt">CHƯA ĐẠT</span>
+                    )}
+                  </div>
+                  {available && <TopicProgressRing progress={tp.progress} id={`topic-${topic.id}`} />}
                 </div>
               </button>
             );
           })}
-        </div>
+              </div>
+            </>
+          );
+        })()}
       </section>
 
       {selectedTopic && (
@@ -230,24 +351,88 @@ function describeCheckResult(
   isChecking: boolean,
 ): string {
   if (isChecking || result === null) return 'Đang kiểm tra bản mới…';
-  const warningText = result.warnings?.length ? ` | Cảnh báo: ${result.warnings.join(' | ')}` : '';
   switch (result.status) {
     case 'updated':
-      return `Đã cập nhật nội dung lên bản ${result.version}.${warningText}`;
+      return `Đã cập nhật nội dung lên bản ${result.version}.`;
     case 'current':
-      return `Bạn đang dùng bản nội dung mới nhất.${warningText}`;
+      return 'Không có gì để cập nhật.';
     case 'fallback':
       if (result.errors && result.errors.length > 0) {
-        return `Lỗi dữ liệu: ${result.errors.join(' | ')}${warningText}`;
+        return `Lỗi dữ liệu: không thể dùng bản mới, đang dùng bản đóng gói sẵn.`;
       }
-      return `Không tải được bản mới. Đang dùng bản đóng gói sẵn.${warningText}`;
+      return 'Không tải được bản mới. Đang dùng bản đóng gói sẵn.';
     case 'skipped':
-      return `Vừa kiểm tra gần đây. Bấm để kiểm tra lại ngay.${warningText}`;
+      return 'Vừa kiểm tra gần đây. Bấm để kiểm tra lại ngay.';
   }
 }
 
 function scoreClass(score: number): string {
-  if (score >= 80) return 'score-high';
+  if (score >= 85) return 'score-high';
   if (score >= 50) return 'score-mid';
   return 'score-low';
+}
+
+function progressColor(progress: number): string {
+  const p = Math.max(0, Math.min(100, progress));
+  const mix = (from: [number, number, number], to: [number, number, number], t: number) =>
+    `rgb(${Math.round(from[0] + (to[0] - from[0]) * t)}, ${Math.round(from[1] + (to[1] - from[1]) * t)}, ${Math.round(from[2] + (to[2] - from[2]) * t)})`;
+  if (p <= 50) return mix([239, 68, 68], [245, 158, 11], p / 50);
+  return mix([245, 158, 11], [34, 197, 94], (p - 50) / 50);
+}
+
+function TopicProgressRing({ progress, size = 52, id }: { progress: number; size?: number; id: string }) {
+  const safeProgress = Math.max(0, Math.min(100, Math.round(progress)));
+  const clipId = `fill-${id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+  return (
+    <div className={`english-topic-progress-ring ${scoreClass(safeProgress)}`} aria-label={`Tiến độ ${safeProgress}%`}>
+      <svg viewBox="0 0 36 36" width={size} height={size}>
+        {safeProgress > 0 && (
+          <defs>
+            <clipPath id={clipId}>
+              <rect x="0" y={36 - (36 * safeProgress) / 100} width="36" height={(36 * safeProgress) / 100} />
+            </clipPath>
+          </defs>
+        )}
+        <circle cx="18" cy="18" r="15.5" fill="#f6f4ef" stroke="#e7e5de" strokeWidth="2.5" />
+        {safeProgress > 0 && (
+          <>
+            <circle
+              cx="18"
+              cy="18"
+              r="15.5"
+              fill={progressColor(safeProgress)}
+              clipPath={`url(#${clipId})`}
+              opacity="0.35"
+            />
+            <circle
+              cx="18" cy="18" r="15.5" fill="none"
+              stroke={progressColor(safeProgress)}
+              strokeWidth="2.8" strokeLinecap="round"
+              strokeDasharray={`${(safeProgress / 100) * 97.4} 97.4`}
+              transform="rotate(-90 18 18)"
+            />
+          </>
+        )}
+        <text x="18" y="21" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#18253a">
+          {safeProgress}%
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+function frequencyLabel(frequency: string): string {
+  const labels: Record<string, string> = {
+    daily: 'Hằng ngày',
+    everyWeekend: 'Cuối tuần',
+    everyMon: 'Thứ 2',
+    everyTue: 'Thứ 3',
+    everyWed: 'Thứ 4',
+    everyThu: 'Thứ 5',
+    everyFri: 'Thứ 6',
+    everySat: 'Thứ 7',
+    everySun: 'Chủ nhật',
+    limitedTime: 'Giới hạn',
+  };
+  return labels[frequency] ?? frequency;
 }

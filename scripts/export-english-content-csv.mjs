@@ -54,13 +54,12 @@ for (const topic of bank.topics) {
       meaning: item.meaning,
       pronunciation: item.pronunciation,
       synonyms: item.synonyms ?? '',
-      score: item.score,
     });
   }
 }
 await writeFile(
   new URL('vocabulary.csv', outputDirectory),
-  toCsv(['topicId', 'term', 'meaning', 'pronunciation', 'synonyms', 'score'], vocabRows),
+  toCsv(['topicId', 'term', 'meaning', 'pronunciation', 'synonyms'], vocabRows),
 );
 
 const grammarRows = [];
@@ -144,9 +143,17 @@ await writeFile(
 );
 
 await writeFile(
+  new URL('synonyms.csv', outputDirectory),
+  toCsv(
+    ['groupId', 'topicId', 'term', 'pronunciation', 'meaning', 'context'],
+    (bank.synonyms ?? []).map(({ score: _score, ...item }) => item),
+  ),
+);
+
+await writeFile(
   new URL('meta.csv', outputDirectory),
   toCsv(['version', 'updatedAt'], [{ version: bank.version, updatedAt: bank.updatedAt }]),
 );
 
 console.log(`Exported ${bank.topics.length} topics to ${outputDirectory.pathname}`);
-console.log('Files: topics.csv, vocabulary.csv, grammar.csv, quizzes.csv, dialogue.csv, dialogue-guides.csv, meta.csv');
+console.log('Files: topics.csv, vocabulary.csv, synonyms.csv, grammar.csv, quizzes.csv, dialogue.csv, dialogue-guides.csv, meta.csv');

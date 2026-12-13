@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useNavigate, useBlocker } from 'react-router-dom';
-import { formatQuizOptionLabel } from './content/englishContentFormat';
+import {
+  formatQuizOptionLabel,
+  getSynonymExample,
+  getSynonymWord,
+  groupSynonyms,
+} from './content/englishContentFormat';
 import { getDialogueSpeechText, getTopicProgressKeys, stripTranslation } from './content/englishProgressKeys';
 import { splitVocabularyMeanings } from './content/englishContentFormat';
 import {
@@ -12,15 +17,15 @@ import type { TodayEnglishContext } from './content/todayEnglish';
 import { getTopicTimeLimit } from './content/todayEnglish';
 import { useEnglishContent } from './content/englishContentStore';
 import {
+  createEmptyProgress,
   readProgress,
   writeProgress,
   getTopicProgress,
   updateVocabularyScore,
   updateGrammarScore,
   updateDialogueScore,
-  resetDialogueProgress,
   resetTopicProgress,
-  VOCAB_THRESHOLD,
+  PASSING_SCORE,
 } from './progress/englishProgress';
 import './todayEnglish.css';
 
@@ -98,7 +103,7 @@ function scoreText(spoken: string, expected: string): number {
 }
 
 function scoreClass(score: number): string {
-  if (score >= 80) return 'score-high';
+  if (score >= 85) return 'score-high';
   if (score >= 50) return 'score-mid';
   return 'score-low';
 }
@@ -287,8 +292,12 @@ export function EnglishTopicPage() {
   const { topicId } = useParams();
   const navigate = useNavigate();
   const content = useEnglishContent();
+  const synonymWords = useMemo(
+    () => (content.synonyms ?? []).map((item) => getSynonymWord(item.term)).filter(Boolean),
+    [content.synonyms],
+  );
   const [context, setContext] = useState<TodayEnglishContext | null>(null);
-  const [progress, setProgress] = useState(readProgress);
+  const [progress, setProgress] = useState(() => createEmptyProgress());
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [dialogueIndex, setDialogueIndex] = useState(0);
   const [isListening, setIsListening] = useState(false);
@@ -329,16 +338,7 @@ export function EnglishTopicPage() {
     return () => window.clearTimeout(id);
   }, [topicId]);
 
-  useEffect(() => {
-    // Keep progress in sync with the current day.
-    const refresh = () => setProgress(readProgress());
-    const interval = window.setInterval(refresh, 30_000);
-    document.addEventListener('visibilitychange', refresh);
-    return () => {
-      window.clearInterval(interval);
-      document.removeEventListener('visibilitychange', refresh);
-    };
-  }, []);
+  // Draft attempt starts from 0% on entry; official progress is only updated on submit.
 
 
   const topic = useMemo(
@@ -348,40 +348,27 @@ export function EnglishTopicPage() {
 
   const topicProgress = useMemo(() => {
     if (!topic) return null;
-    const keys = getTopicProgressKeys(topic);
+    const keys = getTopicProgressKeys(topic, synonymWords);
     return getTopicProgress(progress, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
-  }, [progress, topic]);
+  }, [progress, topic, synonymWords]);
 
 
   useEffect(() => {
     if (!topic) return;
     if (dialogueInitRef.current === topic.id) return;
     dialogueInitRef.current = topic.id;
-
-    const sessionKey = `english-dialogue-session-${topic.id}`;
-    const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic);
-    let nextState = readProgress();
-    const current = getTopicProgress(nextState, topic.id, vocabTerms, grammarExamples, dialogueSentences);
-    const dialogueDone = dialogueSentences.length > 0 && dialogueSentences.every((s) => current.dialogue[s]?.completed);
-
-    let hasSession = false;
-    try { hasSession = sessionStorage.getItem(sessionKey) === '1'; } catch { /* ignore */ }
-
-    if (!hasSession && !dialogueDone && dialogueSentences.length > 0) {
-      nextState = resetDialogueProgress(nextState, topic.id, vocabTerms, grammarExamples, dialogueSentences);
-      queueMicrotask(() => {
-        setProgress(nextState);
-        writeProgress(nextState);
-      });
-    }
-    try { sessionStorage.setItem(sessionKey, '1'); } catch { /* ignore */ }
-
-    const finalProgress = getTopicProgress(nextState, topic.id, vocabTerms, grammarExamples, dialogueSentences);
-    const firstIncomplete = dialogueSentences.findIndex((s) => !finalProgress.dialogue[s]?.completed);
+    const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic, synonymWords);
+    const fresh = resetTopicProgress(createEmptyProgress(), topic.id);
+    // ensure topic exists in draft
+    getTopicProgress(fresh, topic.id, vocabTerms, grammarExamples, dialogueSentences);
     queueMicrotask(() => {
-      setDialogueIndex(firstIncomplete === -1 ? Math.max(0, dialogueSentences.length - 1) : firstIncomplete);
+      setProgress(fresh);
+      setReadFeedback({});
+      setReadNotice(null);
+      setQuizAnswers({});
+      setDialogueIndex(0);
     });
-  }, [topic]);
+  }, [topic, synonymWords]);
 
   useEffect(() => {
     if (!timerDeadline) return;
@@ -440,13 +427,28 @@ export function EnglishTopicPage() {
     if (!confirmed) return;
     const nextState = resetTopicProgress(progress, topic.id);
     setProgress(nextState);
-    writeProgress(nextState);
     setReadFeedback({});
     setReadNotice(null);
     setDialogueIndex(0);
     setQuizAnswers({});
     try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
     dialogueInitRef.current = null;
+  }
+
+  function handleSubmitTopic() {
+    if (!topic) return;
+    const keys = getTopicProgressKeys(topic, synonymWords);
+    const draft = getTopicProgress(progress, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
+    const officialState = readProgress();
+    const official = getTopicProgress(officialState, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
+    const draftIsBetter = draft.progress > official.progress || (draft.progress === official.progress && draft.completed && !official.completed);
+    if (draftIsBetter) {
+      const next = { ...officialState, topics: { ...officialState.topics, [topic.id]: draft } };
+      writeProgress(next);
+      window.alert(`Đã nộp bài. Đã lưu kết quả mới: ${draft.progress}%.`);
+    } else {
+      window.alert(`Đã nộp bài. Giữ kết quả cao hơn: ${official.progress}% (lần này: ${draft.progress}%).`);
+    }
   }
 
   function handleQuizAnswer(questionIndex: number, optionIndex: number) {
@@ -482,7 +484,6 @@ export function EnglishTopicPage() {
     setQuizAnswers({});
     const nextState = resetTopicProgress(progress, topic.id);
     setProgress(nextState);
-    writeProgress(nextState);
     setShowFailModal(false);
     try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
     dialogueInitRef.current = null;
@@ -502,8 +503,7 @@ export function EnglishTopicPage() {
       try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
       const nextState = resetTopicProgress(progress, topic.id);
       setProgress(nextState);
-      writeProgress(nextState);
-    }
+      }
     setReadFeedback({});
     setReadNotice(null);
     setDialogueIndex(0);
@@ -529,8 +529,7 @@ export function EnglishTopicPage() {
       try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
       const nextState = resetTopicProgress(progress, topic.id);
       setProgress(nextState);
-      writeProgress(nextState);
-    }
+      }
     setReadFeedback({});
     setReadNotice(null);
     setDialogueIndex(0);
@@ -549,7 +548,7 @@ export function EnglishTopicPage() {
   function applyReadScore(score: number, key?: string, kind: 'vocab' | 'grammar' | 'dialogue' = 'vocab') {
     if (!topic) return;
     const topicIdValue = topic.id;
-    const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic);
+    const { vocabTerms, grammarExamples, dialogueSentences } = getTopicProgressKeys(topic, synonymWords);
     let nextState = progress;
     if (key && kind === 'vocab') {
       nextState = updateVocabularyScore(nextState, topicIdValue, key, score, vocabTerms, grammarExamples, dialogueSentences);
@@ -571,9 +570,8 @@ export function EnglishTopicPage() {
       }
     }
     setProgress(nextState);
-    writeProgress(nextState);
-    playFeedbackSound(score > VOCAB_THRESHOLD);
-    if (key && kind === 'dialogue' && score > VOCAB_THRESHOLD) {
+    playFeedbackSound(score >= PASSING_SCORE);
+    if (key && kind === 'dialogue' && score >= PASSING_SCORE) {
       const completedIndex = dialogueSentences.indexOf(key);
       if (completedIndex >= 0) {
         setDialogueIndex((current) => Math.max(current, Math.min(completedIndex + 1, topic.dialogue.length - 1)));
@@ -684,12 +682,15 @@ export function EnglishTopicPage() {
             <h4>Tiến độ chủ đề</h4>
             <div className="english-today-score">
               <div>
-                <strong className={scoreClass(topicProgress.progress)}>{topicProgress.progress}%</strong> hoàn thành · Cần đạt 100%.
+                <strong className={scoreClass(topicProgress.progress)}>{topicProgress.progress}%</strong> (lần làm này) · Nộp bài để lưu nếu cao hơn kết quả cũ.
               </div>
               <div className="english-today-score-bar">
                 <i style={{ width: `${topicProgress.progress}%` }} />
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+                <button className="english-today-button" type="button" onClick={handleSubmitTopic}>
+                  Nộp bài
+                </button>
                 <button className="english-today-button ghost" type="button" onClick={handleResetTopic}>
                   Luyện tập lại chủ đề
                 </button>
@@ -786,6 +787,76 @@ export function EnglishTopicPage() {
             })}
           </div>
         </div>
+
+        {(() => {
+          const topicSynonyms = (content.synonyms ?? []).filter((s) => s.topicId === topic.id);
+          if (topicSynonyms.length === 0) return null;
+          return (
+          <div className="english-today-block">
+            <h4>Top từ đồng nghĩa</h4>
+            <div className="english-synonym-groups">
+              {groupSynonyms(topicSynonyms).map((group) => {
+                const groupMeaning = group.items[0]?.meaning ?? '';
+                const groupKey = `${group.topicId}__${group.groupId}`;
+                return (
+                  <div className="english-synonym-group" key={groupKey}>
+                    <div className="english-synonym-group-title">
+                      {group.groupId}. {groupMeaning}
+                    </div>
+                    <div className="english-synonym-list">
+                      {group.items.map((item, index) => {
+                        const word = getSynonymWord(item.term);
+                        const example = getSynonymExample(item.term);
+                        const sp = topicProgress?.vocabulary[word] ?? { score: 0, completed: false };
+                        const spoken = readFeedback[word];
+                        const feedback = spoken ? getWordFeedback(word, spoken) : null;
+                        return (
+                          <div className="english-synonym-row" key={`${groupKey}-${index}`}>
+                            <div className="english-synonym-main">
+                              <div className="english-synonym-term">
+                                <strong className={feedback?.[0] === 'missed' ? 'score-low' : undefined}>{word}</strong>
+                                {item.term.includes('(') && (
+                                  <span className="english-synonym-pos">{item.term.split('\n')[0].replace(word, '').trim()}</span>
+                                )}
+                              </div>
+                              {item.pronunciation && <div className="english-synonym-ipa">{item.pronunciation}</div>}
+                              {example && <div className="english-synonym-example">{example}</div>}
+                              <div className="english-synonym-score">
+                                Phát âm: <span className={scoreClass(sp.score)}>{sp.score}%</span>
+                                {sp.completed ? ' (đạt ngưỡng)' : ' (chưa đạt)'}
+                              </div>
+                              <div className="english-synonym-actions">
+                                <button
+                                  className={`english-today-button secondary${isListening ? ' listening' : ''}`}
+                                  type="button"
+                                  onClick={() => handleReadAloud(word, word, 'vocab')}
+                                  disabled={isListening || sp.completed}
+                                >
+                                  {sp.completed ? 'Đã đạt' : isListening ? 'Đang nghe…' : sp.score > 0 ? 'Đọc lại' : 'Đọc từ này'}
+                                </button>
+                                <button className="english-today-button ghost" type="button" onClick={() => speakText(word)} disabled={isListening}>
+                                  🔊 Nghe mẫu
+                                </button>
+                                <button className="english-today-button ghost" type="button" onClick={() => speakSlowly(word)} disabled={isListening}>
+                                  🐢 Chậm
+                                </button>
+                              </div>
+                              {readNotice?.target === word && (
+                                <div className="english-synonym-notice">{readNotice.message}</div>
+                              )}
+                            </div>
+                            <div className="english-synonym-context">{item.context}</div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          );
+        })()}
 
         <div className="english-today-block">
           <h4>Grammar tương ứng</h4>
@@ -921,7 +992,7 @@ export function EnglishTopicPage() {
           <section className="english-today-card" style={{ padding: 18 }}>
             <h4 style={{ margin: '0 0 10px', fontSize: 13, color: '#394eaa', textTransform: 'uppercase' }}>Kiểm tra đoạn hội thoại</h4>
             <p style={{ margin: '0 0 12px', color: '#697382', fontSize: 12 }}>
-              Đọc từng tin nhắn. Trên {VOCAB_THRESHOLD}% mới đạt và mở tin nhắn tiếp theo.
+              Đọc từng tin nhắn. Đạt từ {PASSING_SCORE}% mới mở tin nhắn tiếp theo.
             </p>
             <div style={{ display: 'grid', gap: 10 }}>
               {topic.dialogue.slice(0, dialogueIndex + 1).map((sentence, index) => {
@@ -1040,7 +1111,7 @@ export function EnglishTopicPage() {
         <div className="english-timer-modal-backdrop" role="dialog" aria-modal="true">
           <div className="english-timer-modal">
             <h2>Thoát luyện tập?</h2>
-            <p>Hành động này sẽ thoát luyện tập hiện tại. Tiến độ đã lưu vẫn giữ nguyên, nhưng timer sẽ dừng.</p>
+            <p>Hành động này sẽ thoát luyện tập hiện tại. Nếu chưa nộp bài, kết quả lần làm này sẽ không được lưu (giữ kết quả đã nộp trước đó).</p>
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 12 }}>
               <button className="english-today-button ghost" type="button" onClick={cancelExitPractice}>
                 Ở lại

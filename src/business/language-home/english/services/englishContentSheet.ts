@@ -7,7 +7,7 @@ import {
 } from '../content/englishContentFormat';
 import { parseEnglishContent } from '../content/englishContentValidation';
 
-const SHEET_TABS = ['meta', 'topics', 'vocabulary', 'grammar', 'quizzes', 'dialogue'] as const;
+const SHEET_TABS = ['meta', 'topics', 'vocabulary', 'synonyms', 'grammar', 'quizzes', 'dialogue'] as const;
 type SheetTab = (typeof SHEET_TABS)[number];
 
 function parseCsv(text: string): string[][] {
@@ -47,8 +47,8 @@ function parseCsv(text: string): string[][] {
 function rowsToObjects(rows: string[][]): Record<string, string>[] {
   if (rows.length === 0) return [];
   const headers = rows[0].map((h) => h.trim());
-  return rows.slice(1).map((r) => {
-    const obj: Record<string, string> = {};
+  return rows.slice(1).map((r, index) => {
+    const obj: Record<string, string> = { __row: String(index + 2) };
     headers.forEach((h, i) => { obj[h] = (r[i] ?? '').trim(); });
     return obj;
   });
@@ -78,6 +78,7 @@ const FALLBACK_GIDS: Record<string, string> = {
   meta: '337341217',
   topics: '202384027',
   vocabulary: '93934149',
+  synonyms: '1958421999',
   grammar: '915515135',
   quizzes: '1070773186',
   dialogue: '139617548',
@@ -117,13 +118,13 @@ export async function fetchEnglishContentFromSheet(
   const discovery = await discoverGids(url, signal);
   const { gids, usedFallback } = discovery;
   if (usedFallback) {
-    errors.push("⚠️ Không tải được trang Google Sheet (có thể do CORS hoặc link sai). Đang dùng danh sách tab mặc định.");
+    errors.push("⚠️ Không tải được trang bảng tính (có thể do CORS hoặc link sai). Đang dùng danh sách tab mặc định.");
   }
 
   const tabEntries = await Promise.all(SHEET_TABS.map(async (tab) => {
     const gid = gids[tab];
     if (!gid) {
-      errors.push(`Tab '${tab}' không tồn tại trong Google Sheet.`);
+      errors.push(`Tab '${tab}': không tồn tại.`);
       return [tab, null] as const;
     }
     const text = await fetchText(sheetCsvUrl(url, gid), signal);
@@ -139,7 +140,7 @@ export async function fetchEnglishContentFromSheet(
   // Detect completely unreachable sheet
   const fetchedTabs = SHEET_TABS.filter((tab) => tabs[tab] !== null);
   if (fetchedTabs.length === 0) {
-    errors.push("❌ Không thể kết nối đến Google Sheet. Vui lòng kiểm tra link Publish-to-web và quyền truy cập.");
+    errors.push("❌ Không thể kết nối đến bảng tính. Vui lòng kiểm tra link Publish-to-web và quyền truy cập.");
     return { content: null, errors, warnings };
   }
 
@@ -147,7 +148,8 @@ export async function fetchEnglishContentFromSheet(
   const REQUIRED_HEADERS: Record<SheetTab, string[]> = {
     meta: ['version', 'updatedAt'],
     topics: ['id', 'title', 'description', 'frequency', 'startDate', 'endDate'],
-    vocabulary: ['topicId', 'term', 'meaning', 'pronunciation', 'score'],
+    vocabulary: ['topicId', 'term', 'meaning', 'pronunciation'],
+    synonyms: ['groupId', 'topicId', 'term', 'pronunciation', 'meaning', 'context'],
     grammar: ['topicId', 'formula', 'example'],
     quizzes: ['topicId', 'question', 'options', 'answerIndex', 'explanation'],
     dialogue: ['topicId', 'variantIndex', 'sentences'],
@@ -193,13 +195,17 @@ export function parseEnglishSheetTabs(
     const bundledTopic = id ? bundledById.get(id) : undefined;
     const vocab = (tabs.vocabulary ?? [])
       .filter((v) => v.topicId === id)
-      .map((v) => ({
-        term: v.term ?? '',
-        meaning: v.meaning ?? '',
-        pronunciation: v.pronunciation ?? '',
-        ...((v.synonyms ?? '').trim() ? { synonyms: v.synonyms } : {}),
-        score: toNumber(v.score, 0),
-      }));
+      .map((v) => {
+        if (!(v.term ?? '').trim()) errors.push(`Tab vocabulary, dòng ${v.__row ?? '?'}, cột term (topicId=${id}): bị trống.`);
+        if (!(v.meaning ?? '').trim()) errors.push(`Tab vocabulary, dòng ${v.__row ?? '?'}, cột meaning (topicId=${id}, term=${v.term ?? ''}): bị trống.`);
+        if (!(v.pronunciation ?? '').trim()) errors.push(`Tab vocabulary, dòng ${v.__row ?? '?'}, cột pronunciation (topicId=${id}, term=${v.term ?? ''}): bị trống.`);
+        return {
+          term: v.term ?? '',
+          meaning: v.meaning ?? '',
+          pronunciation: v.pronunciation ?? '',
+          ...((v.synonyms ?? '').trim() ? { synonyms: v.synonyms } : {}),
+        };
+      });
 
     // Sunday-mass format only: one row per topic, multiline formula/example/pronunciation.
     // Each grammar point is separated by a blank line. The first line of formula is the
@@ -245,7 +251,12 @@ export function parseEnglishSheetTabs(
     }
     const quizzes = (tabs.quizzes ?? [])
       .filter((q) => q.topicId === id)
-      .map((q) => {
+      .map((q, quizIndex) => {
+        const rowNum = q.__row ?? '?';
+        if (!(q.question ?? '').trim()) errors.push(`Tab quizzes, dòng ${rowNum}, cột question (topicId=${id}, câu #${quizIndex + 1}): bị trống.`);
+        const options = (q.options ?? '').split(/\r?\n/).map((s) => stripQuizOptionPrefix(s.trim())).filter(Boolean);
+        if (options.length < 2) errors.push(`Tab quizzes, dòng ${rowNum}, cột options (topicId=${id}, câu #${quizIndex + 1}): cần ít nhất 2 lựa chọn.`);
+        if (!(q.explanation ?? '').trim()) errors.push(`Tab quizzes, dòng ${rowNum}, cột explanation (topicId=${id}, câu #${quizIndex + 1}): bị trống.`);
         const ai = q.answerIndex ?? '0';
         const indices = String(ai).split(',').map((v) => Number(v.trim())).filter((n) => Number.isFinite(n));
         const primary = indices[0] ?? 0;
@@ -254,7 +265,7 @@ export function parseEnglishSheetTabs(
         return {
           ...(questionType ? { questionType } : {}),
           question: q.question ?? '',
-          options: (q.options ?? '').split(/\r?\n/).map((s) => stripQuizOptionPrefix(s.trim())).filter(Boolean),
+          options,
           answerIndex: primary,
           ...(hasMultiple ? { answerIndices: indices } : {}),
           explanation: q.explanation ?? '',
@@ -273,7 +284,7 @@ export function parseEnglishSheetTabs(
     const timeLimitRaw = (row.timeLimit ?? '').trim();
     const endDate = (row.endDate ?? 'none').trim() || 'none';
     if (!timeLimitRaw) {
-      warnings.push(`Tab 'topics': Chủ đề '${id}' thiếu timeLimit, sẽ tự tính thời gian.`);
+      warnings.push(`Tab topics, dòng ${row.__row ?? '?'}, cột timeLimit (topicId=${id}): đang trống, hệ thống sẽ tự tính thời gian.`);
     }
 
     const topic: EnglishTopic = {
@@ -297,13 +308,32 @@ export function parseEnglishSheetTabs(
     return topic;
   });
 
+  const synonyms = (tabs.synonyms ?? [])
+    .filter((row) => (row.groupId ?? '').trim() && (row.term ?? '').trim())
+    .map((row) => {
+      const scoreRaw = (row.score ?? '').trim();
+      if (!(row.topicId ?? '').trim()) {
+        warnings.push(`Tab synonyms, dòng ${row.__row ?? '?'}, cột topicId: đang trống (groupId=${row.groupId ?? ''}, term="${(row.term ?? '').split('\n')[0]}").`);
+      }
+      return {
+        groupId: (row.groupId ?? '').trim(),
+        topicId: (row.topicId ?? '').trim(),
+        term: row.term ?? '',
+        pronunciation: (row.pronunciation ?? '').trim(),
+        meaning: (row.meaning ?? '').trim(),
+        context: (row.context ?? '').trim(),
+        ...(scoreRaw ? { score: toNumber(scoreRaw, 0) } : {}),
+      };
+    });
+
   const bank = {
     version: (meta.version ?? '').trim(),
     updatedAt: (meta.updatedAt ?? '').trim(),
     topics,
+    synonyms,
   };
 
-  const result = parseEnglishContent(bank, "Google Sheet");
+  const result = parseEnglishContent(bank, "");
   if (!result.content) {
     return { content: null, errors: [...errors, ...result.errors], warnings: [...warnings, ...result.warnings] };
   }

@@ -24,10 +24,14 @@ export type TopicProgressKeys = {
   dialogueSentences: string[];
 };
 
-/** Build the exact keys used by progress storage for a topic. */
-export function getTopicProgressKeys(topic: EnglishTopic): TopicProgressKeys {
+/**
+ * Build the exact keys used by progress storage for a topic.
+ * Synonym words are tracked like vocabulary items so they can be practised
+ * with the same read-aloud flow and count toward topic progress.
+ */
+export function getTopicProgressKeys(topic: EnglishTopic, synonymWords: string[] = []): TopicProgressKeys {
   return {
-    vocabTerms: topic.vocab.map((item) => item.term),
+    vocabTerms: [...new Set([...topic.vocab.map((item) => item.term), ...synonymWords])],
     grammarExamples: topic.grammar.map((item) => stripTranslation(item.example)),
     dialogueSentences: topic.dialogue.map(stripTranslation),
   };

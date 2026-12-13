@@ -123,13 +123,16 @@ const topics = topicRows.map((row) => {
   if (!id) throw new Error('A topic is missing its id.');
   const vocab = vocabRows
     .filter((item) => item.topicId === id)
-    .map((item) => ({
-      term: item.term,
-      meaning: item.meaning,
-      pronunciation: item.pronunciation,
-      ...((item.synonyms ?? '').trim() ? { synonyms: item.synonyms } : {}),
-      score: item.score === '' ? 0 : Number(item.score),
-    }));
+    .map((item) => {
+      const scoreRaw = (item.score ?? '').toString().trim();
+      return {
+        term: item.term,
+        meaning: item.meaning,
+        pronunciation: item.pronunciation,
+        ...((item.synonyms ?? '').trim() ? { synonyms: item.synonyms } : {}),
+        ...(scoreRaw ? { score: Number(scoreRaw) || 0 } : {}),
+      };
+    });
   const grammar = grammarRows
     .filter((item) => item.topicId === id)
     .flatMap((item, rowIndex) => {
@@ -322,7 +325,23 @@ const topics = topicRows.map((row) => {
   };
 });
 
-const bank = { version, updatedAt, topics };
+const synonymRows = await readCsv('synonyms.csv', { optional: true });
+const synonyms = synonymRows
+  .filter((row) => (row.groupId ?? '').trim() && (row.term ?? '').trim())
+  .map((row) => {
+    const scoreRaw = (row.score ?? '').toString().trim();
+    return {
+      groupId: row.groupId.trim(),
+      topicId: (row.topicId ?? '').trim(),
+      term: row.term,
+      pronunciation: (row.pronunciation ?? '').trim(),
+      meaning: (row.meaning ?? '').trim(),
+      context: (row.context ?? '').trim(),
+      ...(scoreRaw ? { score: Number(scoreRaw) || 0 } : {}),
+    };
+  });
+
+const bank = { version, updatedAt, topics, ...(synonyms.length ? { synonyms } : {}) };
 await mkdir(new URL('../src/business/language-home/english/content/', import.meta.url), { recursive: true });
 await writeFile(outputUrl, `${JSON.stringify(bank, null, 2)}\n`);
-console.log(`Imported ${topics.length} topics from CSV into englishContent.json (version ${version}).`);
+console.log(`Imported ${topics.length} topics and ${synonyms.length} synonyms from CSV into englishContent.json (version ${version}).`);

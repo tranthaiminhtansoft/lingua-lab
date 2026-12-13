@@ -4,6 +4,7 @@ import type {
   EnglishGrammarAlternative,
   EnglishGrammarItem,
   EnglishQuiz,
+  EnglishSynonymItem,
   EnglishTheme,
   EnglishTopic,
   EnglishVocabularyItem,
@@ -71,13 +72,13 @@ function parseVocabularyItem(value: unknown, context: string, errors: string[]):
   if (!isText(meaning)) { errors.push(`${context}: Thiếu nghĩa (cột 'meaning').`); return null; }
   if (!isText(pronunciation)) { errors.push(`${context}: Thiếu phiên âm (cột 'pronunciation').`); return null; }
   if (synonyms !== undefined && typeof synonyms !== 'string') { errors.push(`${context}: Cột 'synonyms' (từ đồng nghĩa) không hợp lệ.`); return null; }
-  if (typeof score !== 'number' || !Number.isFinite(score)) { errors.push(`${context}: Cột 'score' (điểm) phải là số.`); return null; }
+  if (score !== undefined && (typeof score !== 'number' || !Number.isFinite(score))) { errors.push(`${context}: Cột 'score' (điểm) phải là số.`); return null; }
   return {
     term,
     meaning,
     pronunciation,
     ...(synonyms !== undefined && synonyms.trim() ? { synonyms } : {}),
-    score,
+    ...(score === undefined ? {} : { score }),
   };
 }
 
@@ -246,27 +247,46 @@ function parseTopic(value: unknown, context: string, errors: string[]): EnglishT
   };
 }
 
+function parseSynonymItem(value: unknown, context: string, errors: string[]): EnglishSynonymItem | null {
+  if (!isRecord(value)) { errors.push(`${context}: Dữ liệu từ đồng nghĩa không hợp lệ.`); return null; }
+  const { groupId, topicId, term, pronunciation, meaning, context: usageContext, score } = value;
+  if (!isText(groupId)) { errors.push(`${context}: Thiếu nhóm từ đồng nghĩa (cột 'groupId').`); return null; }
+  if (!isText(term)) { errors.push(`${context}: Thiếu từ đồng nghĩa (cột 'term').`); return null; }
+  if (score !== undefined && (typeof score !== 'number' || !Number.isFinite(score))) { errors.push(`${context}: Cột 'score' (điểm) phải là số.`); return null; }
+  return {
+    groupId,
+    topicId: isText(topicId) ? topicId : '',
+    term,
+    pronunciation: isText(pronunciation) ? pronunciation : '',
+    meaning: isText(meaning) ? meaning : '',
+    context: isText(usageContext) ? usageContext : '',
+    ...(typeof score === 'number' && Number.isFinite(score) ? { score } : {}),
+  };
+}
+
 /** Validates and normalises a content bank fetched from JSON or bundled at build time. */
 export function parseEnglishContent(value: unknown, baseContext = 'Dữ liệu'): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
+  const prefix = (msg: string) => (baseContext ? `${baseContext}: ${msg}` : msg);
+  const label = (msg: string) => (baseContext ? `${baseContext}, ${msg}` : msg);
   if (!isRecord(value)) {
-    errors.push(`${baseContext}: Dữ liệu không phải object hợp lệ.`);
+    errors.push(prefix('Dữ liệu không phải object hợp lệ.'));
     return { content: null, errors, warnings };
   }
-  const { version, updatedAt, topics } = value;
+  const { version, updatedAt, topics, synonyms } = value;
   let hasError = false;
 
   if (!isText(version) || version.length > MAX_VERSION_LENGTH) {
-    errors.push(`${baseContext}: Thiếu hoặc sai cột 'version' (chuỗi, tối đa 40 ký tự).`);
+    errors.push(prefix("Thiếu hoặc sai cột 'version' (chuỗi, tối đa 40 ký tự)."));
     hasError = true;
   }
   if (!isIsoDate(updatedAt)) {
-    errors.push(`${baseContext}: Thiếu hoặc sai cột 'updatedAt' (định dạng YYYY-MM-DD).`);
+    errors.push(prefix("Thiếu hoặc sai cột 'updatedAt' (định dạng YYYY-MM-DD)."));
     hasError = true;
   }
   if (!Array.isArray(topics) || topics.length === 0) {
-    errors.push(`${baseContext}: Thiếu danh sách 'topics' (phải có ít nhất 1 chủ đề).`);
+    errors.push(prefix("Thiếu danh sách 'topics' (phải có ít nhất 1 chủ đề)."));
     return { content: null, errors, warnings };
   }
 
@@ -274,7 +294,7 @@ export function parseEnglishContent(value: unknown, baseContext = 'Dữ liệu')
   const ids = new Set<string>();
   for (let i = 0; i < topics.length; i++) {
     const item = topics[i];
-    const ctx = `${baseContext}, chủ đề #${i + 1}`;
+    const ctx = label(`chủ đề #${i + 1}`);
     const topic = parseTopic(item, ctx, errors);
     if (topic === null) {
       hasError = true;
@@ -287,6 +307,27 @@ export function parseEnglishContent(value: unknown, baseContext = 'Dữ liệu')
     }
   }
 
+  let parsedSynonyms: EnglishSynonymItem[] | undefined;
+  if (synonyms !== undefined) {
+    if (!Array.isArray(synonyms)) {
+      errors.push(prefix("Danh sách 'synonyms' không hợp lệ."));
+      hasError = true;
+    } else {
+      const parsed = parseArray(synonyms, parseSynonymItem, label('từ đồng nghĩa'), errors);
+      if (parsed === null) hasError = true;
+      else parsedSynonyms = parsed;
+    }
+  }
+
   if (hasError) return { content: null, errors, warnings };
-  return { content: { version: version as string, updatedAt: updatedAt as string, topics: parsedTopics }, errors: [], warnings };
+  return {
+    content: {
+      version: version as string,
+      updatedAt: updatedAt as string,
+      topics: parsedTopics,
+      ...(parsedSynonyms === undefined ? {} : { synonyms: parsedSynonyms }),
+    },
+    errors: [],
+    warnings,
+  };
 }
