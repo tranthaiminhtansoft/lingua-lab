@@ -490,9 +490,6 @@ export function EnglishTopicPage() {
     const officialState = readProgress();
     const official = getTopicProgress(officialState, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
     const draftIsBetter = draft.progress > official.progress || (draft.progress === official.progress && draft.completed && !official.completed);
-    sessionStorage.removeItem(`english-timer-${topic.id}`);
-    setTimerDeadline(null);
-    setShowFailModal(false);
     if (draftIsBetter) {
       const next = { ...officialState, topics: { ...officialState.topics, [topic.id]: draft } };
       writeProgress(next);
@@ -500,6 +497,14 @@ export function EnglishTopicPage() {
     } else {
       window.alert(`Đã nộp bài. Giữ kết quả cao hơn: ${official.progress}% (lần này: ${draft.progress}%).`);
     }
+    sessionStorage.removeItem(`english-timer-${topic.id}`);
+    try { sessionStorage.removeItem(`english-dialogue-session-${topic.id}`); } catch { /* ignore */ }
+    setTimerDeadline(null);
+    setShowFailModal(false);
+    setReadFeedback({});
+    setReadNotice(null);
+    dialogueInitRef.current = null;
+    navigate('/english');
   }
 
   function handleQuizAnswer(questionIndex: number, optionIndex: number) {
