@@ -867,3 +867,27 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.english-topic-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+
+.english-topic-filter {
+  border: 1px solid #d8dbe6;
+  background: #fff;
+  color: #35405a;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.english-topic-filter.active {
+  background: #394eaa;
+  border-color: #394eaa;
+  color: #fff;
+}

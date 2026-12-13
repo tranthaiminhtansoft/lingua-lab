@@ -28,6 +28,7 @@ export function TodayEnglishPage() {
   const [today, setToday] = useState(() => new Date());
   const [selectedTopic, setSelectedTopic] = useState<EnglishTopic | null>(null);
   const [lastCheckedAt, setLastCheckedAt] = useState(() => new Date());
+  const [frequencyFilter, setFrequencyFilter] = useState<string>('all');
 
   useEffect(() => {
     let active = true;
@@ -196,8 +197,36 @@ export function TodayEnglishPage() {
         <div className="english-today-section-head">
           <h2>Hôm nay có các chủ đề này. Bạn muốn chọn chủ đề nào để học?</h2>
         </div>
-        <div className="english-today-topic-grid">
-          {context.topics.filter((topic) => isTopicVisible(topic, today)).map((topic) => {
+        {(() => {
+          const visibleTopics = context.topics.filter((topic) => isTopicVisible(topic, today));
+          const frequencies = Array.from(new Set(visibleTopics.map((topic) => topic.frequency as string)));
+          const activeFilter = frequencyFilter !== 'all' && !frequencies.includes(frequencyFilter) ? 'all' : frequencyFilter;
+          const filteredTopics = activeFilter === 'all'
+            ? visibleTopics
+            : visibleTopics.filter((topic) => topic.frequency === activeFilter);
+          return (
+            <>
+              <div className="english-topic-filters" aria-label="Lọc chủ đề theo tần suất">
+                <button
+                  type="button"
+                  className={`english-topic-filter${activeFilter === 'all' ? ' active' : ''}`}
+                  onClick={() => setFrequencyFilter('all')}
+                >
+                  Tất cả
+                </button>
+                {frequencies.map((frequency) => (
+                  <button
+                    key={frequency}
+                    type="button"
+                    className={`english-topic-filter${activeFilter === frequency ? ' active' : ''}`}
+                    onClick={() => setFrequencyFilter(frequency)}
+                  >
+                    {frequencyLabel(frequency)}
+                  </button>
+                ))}
+              </div>
+              <div className="english-today-topic-grid">
+                {filteredTopics.map((topic) => {
             const available = isTopicAvailableApi(topic, today);
             const keys = getTopicProgressKeys(topic, synonymWords);
             const tp = getTopicProgress(progress, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
@@ -220,7 +249,10 @@ export function TodayEnglishPage() {
               </button>
             );
           })}
-        </div>
+              </div>
+            </>
+          );
+        })()}
       </section>
 
       {selectedTopic && (
@@ -274,4 +306,20 @@ function scoreClass(score: number): string {
   if (score >= 85) return 'score-high';
   if (score >= 50) return 'score-mid';
   return 'score-low';
+}
+
+function frequencyLabel(frequency: string): string {
+  const labels: Record<string, string> = {
+    daily: 'Hằng ngày',
+    everyWeekend: 'Cuối tuần',
+    everyMon: 'Thứ 2',
+    everyTue: 'Thứ 3',
+    everyWed: 'Thứ 4',
+    everyThu: 'Thứ 5',
+    everyFri: 'Thứ 6',
+    everySat: 'Thứ 7',
+    everySun: 'Chủ nhật',
+    limitedTime: 'Giới hạn',
+  };
+  return labels[frequency] ?? frequency;
 }
