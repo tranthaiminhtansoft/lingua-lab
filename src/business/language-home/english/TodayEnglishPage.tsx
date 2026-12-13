@@ -155,15 +155,6 @@ export function TodayEnglishPage() {
               <li>Tiến độ chỉ đạt tuyệt đối khi tất cả các chủ đề đều hoàn thành phần trăm ở mức xanh lá (&gt;= 85%)</li>
             </ul>
           </div>
-          <p className="english-today-copy">
-            {context.season}. {context.holiday}. Các chủ đề ưu tiên giao tiếp thực tế và IELTS 6.5–8.0.
-          </p>
-          <div className="english-today-meta">
-            <span className="english-today-pill">🍂 {context.season}</span>
-            <span className="english-today-pill">📅 {context.holiday}</span>
-            <span className="english-today-pill">🎯 IELTS 6.5–8.0</span>
-            <span className="english-today-pill">🌐 Theo thiết bị</span>
-          </div>
         </article>
         <aside className="english-today-card english-today-refresh">
           <h2>Dữ liệu nội dung</h2>
