@@ -180,7 +180,6 @@ export function TodayEnglishPage() {
           >
             {isChecking ? 'Đang kiểm tra…' : 'Kiểm tra bản mới'}
           </button>
-          <p>Nội dung tải dạng JSON; nếu lỗi mạng, ứng dụng dùng bản đóng gói sẵn.</p>
           <p>Tổng thể chỉ đạt 100% khi tất cả chủ đề đạt 100%.</p>
         </aside>
       </section>
