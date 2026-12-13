@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       candidate_ref:
-        description: Release branch name, e.g. release/homelab/20260928.
+        description: Release branch name, e.g. release/homelab/20260928 or release/homelab/20260928-001.
         required: true
         type: string
 

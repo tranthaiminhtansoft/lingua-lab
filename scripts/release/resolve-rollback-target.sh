@@ -16,20 +16,22 @@ fi
 mkdir -p "$ASSET_DIR" "$SITE_DIR"
 
 valid_date_tag() {
-  local parsed_date
-  [[ "$1" =~ ^[0-9]{8}$ ]] || return 1
-  parsed_date="$(date -u -d "$1" +%Y%m%d 2>/dev/null)" || return 1
-  [[ "$parsed_date" == "$1" ]]
+  local tag="$1"
+  local date_part parsed_date
+  [[ "$tag" =~ ^[0-9]{8}(-[0-9]{3})?$ ]] || return 1
+  date_part="${tag:0:8}"
+  parsed_date="$(date -u -d "$date_part" +%Y%m%d 2>/dev/null)" || return 1
+  [[ "$parsed_date" == "$date_part" ]]
 }
 
 if ! valid_date_tag "$RELEASE_VERSION"; then
-  summary_failure 'invalid release version' 'The selected stable release version must be a valid YYYYMMDD date. No rollback was deployed.'
+  summary_failure 'invalid release version' 'The selected stable release version must be YYYYMMDD or YYYYMMDD-NNN. No rollback was deployed.'
   exit 1
 fi
 
 release_json="$RUNNER_TEMP/rollback-release.json"
 if ! gh api "repos/${GH_REPOSITORY}/releases/tags/${RELEASE_VERSION}" > "$release_json"; then
-  summary_failure 'requested release not found' "No published GitHub Release exists for date ${RELEASE_VERSION}. No rollback was deployed."
+  summary_failure 'requested release not found' "No published GitHub Release exists for ${RELEASE_VERSION}. No rollback was deployed."
   exit 1
 fi
 
