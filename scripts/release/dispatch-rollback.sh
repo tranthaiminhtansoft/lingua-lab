@@ -6,8 +6,15 @@ if ! rollback_version="$(gh api "repos/$GH_REPOSITORY/releases/latest" --jq .tag
   echo 'No previous stable release was available for automatic rollback.' >> "$GITHUB_STEP_SUMMARY"
   exit 1
 fi
-if [[ ! "$rollback_version" =~ ^[0-9]{8}$ ]]; then
-  echo "Latest stable release has an unsupported YYYYMMDD version: $rollback_version" >&2
+if [[ ! "$rollback_version" =~ ^[0-9]{8}(-[0-9]{3})?$ ]]; then
+  echo "Latest stable release has an unsupported version (expected YYYYMMDD or YYYYMMDD-NNN): $rollback_version" >&2
+  echo "Latest stable release could not be used for automatic rollback: $rollback_version" >> "$GITHUB_STEP_SUMMARY"
+  exit 1
+fi
+rollback_date="${rollback_version:0:8}"
+parsed_date="$(date -u -d "$rollback_date" +%Y%m%d)"
+if [[ "$parsed_date" != "$rollback_date" ]]; then
+  echo "Latest stable release has an invalid calendar date: $rollback_version" >&2
   echo "Latest stable release could not be used for automatic rollback: $rollback_version" >> "$GITHUB_STEP_SUMMARY"
   exit 1
 fi

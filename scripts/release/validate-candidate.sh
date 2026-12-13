@@ -6,14 +6,15 @@ if [[ "$WORKFLOW_REF" != "refs/heads/master" ]]; then
   exit 1
 fi
 
-if [[ ! "$CANDIDATE_REF" =~ ^release/homelab/([0-9]{8})$ ]]; then
-  echo "Expected release/homelab/YYYYMMDD; received: $CANDIDATE_REF" >&2
+if [[ ! "$CANDIDATE_REF" =~ ^release/homelab/([0-9]{8}(-[0-9]{3})?)$ ]]; then
+  echo "Expected release/homelab/YYYYMMDD or release/homelab/YYYYMMDD-NNN; received: $CANDIDATE_REF" >&2
   exit 1
 fi
 release_tag="${BASH_REMATCH[1]}"
-parsed_date="$(date -u -d "$release_tag" +%Y%m%d)"
-if [[ "$parsed_date" != "$release_tag" ]]; then
-  echo "Release branch suffix is not a valid calendar date: $release_tag" >&2
+release_date="${release_tag:0:8}"
+parsed_date="$(date -u -d "$release_date" +%Y%m%d)"
+if [[ "$parsed_date" != "$release_date" ]]; then
+  echo "Release branch date is not a valid calendar date: $release_date" >&2
   exit 1
 fi
 

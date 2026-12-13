@@ -53,7 +53,7 @@ These are documented directions, not the immediate work queue:
 | **Production releases** | A release-branch workflow builds a candidate, requests approval, deploys to GitHub Pages, and verifies routes after deployment. |
 | **Rollback** | A workflow restores a saved stable release and verifies the recovered site. |
 | **Operational documentation** | Pre-release, post-release, release, and rollback guides are available. Reference documentation covers application topology, CI, delivery, and verification procedures. |
-| **Branch naming policy** | The required `Release Gate` validates PR source branches using `feature/homelab/**` and `release/homelab/**` prefixes. The release workflow generates `release/homelab/YYYYMMDD`. |
+| **Branch naming policy** | The required `Release Gate` validates PR source branches using `feature/homelab/**` and `release/homelab/**` prefixes. The release workflow generates `release/homelab/YYYYMMDD` (or `release/homelab/YYYYMMDD-NNN` when releasing multiple times the same day). |
 
 ## Shared local learning progress
 

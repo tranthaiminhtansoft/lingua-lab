@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       release_version:
-        description: Published stable release tag to restore, in YYYYMMDD format.
+        description: Published stable release tag to restore (YYYYMMDD or YYYYMMDD-NNN).
         required: true
         type: string
 

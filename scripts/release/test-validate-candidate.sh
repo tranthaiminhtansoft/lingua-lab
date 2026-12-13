@@ -43,7 +43,7 @@ grep -q 'release build will validate this pinned SHA' "$GITHUB_STEP_SUMMARY"
 grep -q 'heads/master' "$GH_CALL_LOG"
 MASTER_SHA=ffffffffffffffffffffffffffffffffffffffff; export MASTER_SHA
 if run_valid >/dev/null 2>&1; then echo 'unexpectedly accepted candidate that differs from master' >&2; exit 1; fi
-for bad_ref in release/homelab/2026092x release/homelab/20260230; do
+for bad_ref in release/homelab/2026092x release/homelab/20260230 release/homelab/20260928-1 release/homelab/20260928-0001 release/homelab/20260928-abc; do
   CANDIDATE_REF="$bad_ref"; export CANDIDATE_REF
   if bash "$script_dir/validate-candidate.sh" >/dev/null 2>&1; then echo "unexpectedly accepted $bad_ref" >&2; exit 1; fi
 done
@@ -53,4 +53,27 @@ if run_valid >/dev/null 2>&1; then echo 'unexpectedly accepted existing tag' >&2
 unset EXISTING_TAG
 EXISTING_RELEASE=1; export EXISTING_RELEASE
 if run_valid >/dev/null 2>&1; then echo 'unexpectedly accepted existing release' >&2; exit 1; fi
-printf '%s\n' 'validate-candidate regression checks passed (exact master SHA enforced; malformed ref/date and duplicate tag/release rejected).'
+
+# Suffixed same-day release is accepted.
+CANDIDATE_REF=release/homelab/20260928-001; export CANDIDATE_REF
+MASTER_SHA="$CANDIDATE_SHA"; export MASTER_SHA
+cat > "$tmp/bin/gh" <<'MOCK'
+#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$GH_CALL_LOG"
+case "$1 $2" in
+  "api repos/example/repo/git/ref/heads/release/homelab/20260928") printf '%s\n' "$CANDIDATE_SHA" ;;
+  "api repos/example/repo/git/ref/heads/release/homelab/20260928-001") printf '%s\n' "$CANDIDATE_SHA" ;;
+  "api repos/example/repo/git/ref/heads/master") printf '%s\n' "$MASTER_SHA" ;;
+  "api repos/example/repo/git/ref/tags/20260928") [[ "${EXISTING_TAG:-0}" == 1 ]] ;;
+  "api repos/example/repo/git/ref/tags/20260928-001") [[ "${EXISTING_TAG:-0}" == 1 ]] ;;
+  "release view") [[ "${EXISTING_RELEASE:-0}" == 1 ]] ;;
+  *) echo "unexpected gh invocation: $*" >&2; exit 90 ;;
+esac
+MOCK
+chmod +x "$tmp/bin/gh"
+unset EXISTING_TAG EXISTING_RELEASE
+run_valid
+grep -q "release_tag=20260928-001" "$GITHUB_OUTPUT"
+
+printf '%s\n' 'validate-candidate regression checks passed (exact master SHA enforced; malformed ref/date and duplicate tag/release rejected; suffixed same-day release accepted).'

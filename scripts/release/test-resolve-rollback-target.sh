@@ -29,6 +29,14 @@ case "$1 $2" in
     [[ "${GH_COMMIT_LOOKUP_FAIL:-0}" == 1 ]] && exit 1
     printf '%s\n' 'abcdef0123456789abcdef0123456789abcdef01'
     ;;
+  "api repos/example/repo/releases/tags/20260928-001")
+    [[ "${GH_RELEASE_LOOKUP_FAIL:-0}" == 1 ]] && exit 1
+    cat "$GH_RELEASE_JSON"
+    ;;
+  "api repos/example/repo/commits/20260928-001")
+    [[ "${GH_COMMIT_LOOKUP_FAIL:-0}" == 1 ]] && exit 1
+    printf '%s\n' 'abcdef0123456789abcdef0123456789abcdef01'
+    ;;
 
   "release download")
     [[ "${GH_DOWNLOAD_FAIL:-0}" == 1 ]] && exit 1
@@ -103,4 +111,16 @@ printf '%s\n' 'not a gzip archive' > "$ARCHIVE_SOURCE"
 (cd "$tmp/fixtures" && sha256sum site-dist.tar.gz > site-dist.tar.gz.sha256)
 expect_failure 'release artifact could not be extracted'
 
-printf '%s\n' 'resolve-rollback-target regression checks passed (valid target; missing release/asset, bad checksum, malformed archive rejected before deployment boundary).'
+# Suffixed same-day release is accepted.
+mkdir -p "$tmp/site-source"
+printf '%s\n' '<h1>retained release</h1>' > "$tmp/site-source/index.html"
+tar -czf "$ARCHIVE_SOURCE" -C "$tmp/site-source" index.html
+(cd "$tmp/fixtures" && sha256sum site-dist.tar.gz > site-dist.tar.gz.sha256)
+reset_case
+RELEASE_VERSION=20260928-001; export RELEASE_VERSION
+write_release 20260928-001
+run_success
+grep -Fq 'release_tag=20260928-001' "$GITHUB_OUTPUT"
+[[ -f "$SITE_DIR/index.html" ]]
+
+printf '%s\n' 'resolve-rollback-target regression checks passed (valid target incl. suffixed same-day release; missing release/asset, bad checksum, malformed archive rejected before deployment boundary).'

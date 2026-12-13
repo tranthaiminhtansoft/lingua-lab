@@ -17,19 +17,32 @@ if [[ "$parsed_date" != "$release_date" ]]; then
   exit 1
 fi
 
-release_branch="release/homelab/$release_date"
-if gh api "repos/$GH_REPOSITORY/git/ref/heads/$release_branch" >/dev/null 2>&1; then
-  echo "Release branch $release_branch already exists." >&2
+find_release_slot() {
+  local base_date="$1"
+  local suffix candidate branch
+  for suffix in "" $(seq -f "-%03g" 1 999); do
+    candidate="${base_date}${suffix}"
+    branch="release/homelab/$candidate"
+    if gh api "repos/$GH_REPOSITORY/git/ref/heads/$branch" >/dev/null 2>&1; then
+      continue
+    fi
+    if gh api "repos/$GH_REPOSITORY/git/ref/tags/$candidate" >/dev/null 2>&1; then
+      continue
+    fi
+    if gh release view "$candidate" --repo "$GH_REPOSITORY" >/dev/null 2>&1; then
+      continue
+    fi
+    printf '%s\n' "$candidate"
+    return 0
+  done
+  return 1
+}
+
+release_tag="$(find_release_slot "$release_date")" || {
+  echo "No available release slot for date $release_date (checked base and -001..-999)." >&2
   exit 1
-fi
-if gh api "repos/$GH_REPOSITORY/git/ref/tags/$release_date" >/dev/null 2>&1; then
-  echo "Release tag $release_date already exists." >&2
-  exit 1
-fi
-if gh release view "$release_date" --repo "$GH_REPOSITORY" >/dev/null 2>&1; then
-  echo "GitHub Release $release_date already exists." >&2
-  exit 1
-fi
+}
+release_branch="release/homelab/$release_tag"
 
 source_sha="$(gh api "repos/$GH_REPOSITORY/branches/master" --jq .commit.sha)"
 if [[ ! "$source_sha" =~ ^[0-9a-f]{40}$ ]]; then
@@ -48,5 +61,5 @@ gh api --method POST "repos/$GH_REPOSITORY/git/refs" -f "ref=refs/heads/$release
   echo
   echo "- Branch: $release_branch"
   echo "- Cut from master at: $source_sha"
-  echo "- Release date/tag: $release_date"
+  echo "- Release date/tag: $release_tag"
 } >> "$GITHUB_STEP_SUMMARY"

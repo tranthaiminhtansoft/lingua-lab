@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ ! "$RELEASE_TAG" =~ ^[0-9]{8}$ ]]; then
-  echo "Expected a YYYYMMDD release tag; received: $RELEASE_TAG" >&2
+if [[ ! "$RELEASE_TAG" =~ ^[0-9]{8}(-[0-9]{3})?$ ]]; then
+  echo "Expected a YYYYMMDD or YYYYMMDD-NNN release tag; received: $RELEASE_TAG" >&2
+  exit 1
+fi
+release_date="${RELEASE_TAG:0:8}"
+parsed_date="$(date -u -d "$release_date" +%Y%m%d)"
+if [[ "$parsed_date" != "$release_date" ]]; then
+  echo "Release tag date is not a valid calendar date: $release_date" >&2
   exit 1
 fi
 if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
@@ -16,7 +22,14 @@ fi
 
 notes_file="$RUNNER_TEMP/release-notes.md"
 cat > "$notes_file" <<EOF
-Stable production release for ${RELEASE_TAG}.
+## Source branch
+${SOURCE_REF}
+
+## PRs and changes
+
+| PR | Changes |
+|---|---|
+| _Update after release_ | - TODO |
 
 - Source: ${SOURCE_REF}
 - Commit: ${SOURCE_SHA}
