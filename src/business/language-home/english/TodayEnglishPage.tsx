@@ -238,33 +238,61 @@ export function TodayEnglishPage() {
                 onClick={() => handleSelectTopic(topic)}
                 disabled={!available}
               >
-                {!available && <div className="english-topic-coming-soon-stripe" aria-hidden="true"><span>COMING SOON</span></div>}
-                {available && tp.completed && <div className="english-topic-ribbon" aria-label="Đạt">ĐẠT</div>}
-                {available && !tp.completed && <div className="english-topic-stamp" aria-label="Chưa đạt">CHƯA ĐẠT</div>}
-                <div className="english-topic-card-top">
+                {!available && (
+                  <div className="english-topic-coming-ribbon" aria-hidden="true">
+                    <span>COMING SOON</span>
+                  </div>
+                )}
+                {available && tp.completed && (
+                  <div className="english-topic-pass-corner" aria-label="Đạt">ĐẠT</div>
+                )}
+                <div className="english-topic-card-head">
                   <span className={`english-today-badge ${available ? 'available' : 'coming'}`}>
-                    {available ? frequencyLabel(topic.frequency) : `Coming soon · còn ${daysUntilAvailable(topic, today)} ngày`}
+                    {frequencyLabel(topic.frequency)}
                   </span>
                 </div>
-                <h3 className="english-today-topic-title">{topic.title}</h3>
-                <p className="english-today-topic-desc">{topic.description}</p>
-                {available && (
+                <div className="english-topic-card-body">
+                  <h3 className="english-today-topic-title">{topic.title}</h3>
+                  <p className="english-today-topic-desc">{topic.description}</p>
+                  {!available && (
+                    <p className="english-topic-coming-note">Coming soon · còn {daysUntilAvailable(topic, today)} ngày</p>
+                  )}
+                </div>
+                <div className="english-topic-card-footer">
+                  <div className="english-topic-status">
+                    {available && !tp.completed && tp.progress > 0 && (
+                      <span className="english-topic-stamp" aria-label="Chưa đạt">CHƯA ĐẠT</span>
+                    )}
+                  </div>
                   <div className={`english-topic-progress-ring ${scoreClass(tp.progress)}`} aria-label={`Tiến độ ${tp.progress}%`}>
-                    <svg viewBox="0 0 36 36" width="44" height="44">
-                      <circle cx="18" cy="18" r="15.5" fill="none" stroke="#e7e5de" strokeWidth="3" />
+                    <svg viewBox="0 0 36 36" width="52" height="52">
+                      <defs>
+                        <clipPath id={`fill-${topic.id}`}>
+                          <rect x="0" y={36 - (36 * tp.progress) / 100} width="36" height={(36 * tp.progress) / 100} />
+                        </clipPath>
+                      </defs>
+                      <circle cx="18" cy="18" r="15.5" fill="#f6f4ef" stroke="#e7e5de" strokeWidth="2.5" />
+                      <circle
+                        cx="18"
+                        cy="18"
+                        r="15.5"
+                        fill={tp.progress >= 85 ? '#22c55e' : tp.progress >= 50 ? '#f59e0b' : '#ef4444'}
+                        clipPath={`url(#fill-${topic.id})`}
+                        opacity="0.28"
+                      />
                       <circle
                         cx="18" cy="18" r="15.5" fill="none"
-                        stroke={tp.progress >= 85 ? '#2f7a55' : tp.progress >= 50 ? '#b7791f' : '#c0392b'}
-                        strokeWidth="3" strokeLinecap="round"
+                        stroke={tp.progress >= 85 ? '#22c55e' : tp.progress >= 50 ? '#f59e0b' : '#ef4444'}
+                        strokeWidth="2.8" strokeLinecap="round"
                         strokeDasharray={`${(tp.progress / 100) * 97.4} 97.4`}
                         transform="rotate(-90 18 18)"
                       />
-                      <text x="18" y="21" textAnchor="middle" fontSize="9" fontWeight="700" fill="#18253a">
+                      <text x="18" y="21" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#18253a">
                         {tp.progress}%
                       </text>
                     </svg>
                   </div>
-                )}
+                </div>
               </button>
             );
           })}
