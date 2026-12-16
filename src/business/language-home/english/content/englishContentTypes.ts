@@ -29,6 +29,8 @@ export type EnglishGrammarItem = {
   pronunciation?: string;
   /** Vietnamese explanation of when and where to use this grammar point. */
   usage?: string;
+  /** Vietnamese meaning/translation of the example sentence. */
+  meaning?: string;
   /**
    * Three formulas with the same communicative purpose but different
    * situations, formality, or nuance. The first entry mirrors `formula` and
