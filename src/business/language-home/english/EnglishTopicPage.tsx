@@ -954,14 +954,14 @@ export function EnglishTopicPage() {
                         </span>
                       ))}
                     </div>
-                    {splitBilingual(item.example).vi && (
-                      <div className="english-bilingual-vi">{splitBilingual(item.example).vi}</div>
-                    )}
                   </div>
                   {item.pronunciation && (
                     <span style={{ display: 'block', marginTop: 2, color: '#697382', fontSize: 12, fontStyle: 'italic' }}>
                       {formatIpa(item.pronunciation)}
                     </span>
+                  )}
+                  {(item.meaning ?? splitBilingual(item.example).vi) && (
+                    <div className="english-bilingual-vi">{item.meaning ?? splitBilingual(item.example).vi}</div>
                   )}
                   <span style={{ display: 'block', marginTop: 4, color: '#697382', fontSize: 12 }}>
                     Phát âm: <span className={scoreClass(gp.score)}>{gp.score}%</span>

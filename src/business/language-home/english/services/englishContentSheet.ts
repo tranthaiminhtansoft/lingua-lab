@@ -207,43 +207,51 @@ export function parseEnglishSheetTabs(
         };
       });
 
-    // Sunday-mass format only: one row per topic, multiline formula/example/pronunciation.
-    // Each grammar point is separated by a blank line. The first line of formula is the
-    // real formula; any following line wrapped in (...) or [...] is the Vietnamese usage.
+    // Grammar supports both formats:
+    // - New: one row per grammar point with columns topicId,context,formula,example,pronunciation,meaning.
+    // - Old: one row per topic with blank-line-separated blocks; usage in [..] inside formula and translation in (...) inside example.
     const grammar: EnglishTopic['grammar'][number][] = [];
     const grammarRowsForTopic = (tabs.grammar ?? []).filter((g) => g.topicId === id);
     for (const g of grammarRowsForTopic) {
       const formulaChunks = (g.formula ?? '').split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
       const exampleChunks = (g.example ?? '').split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
       const pronChunks = (g.pronunciation ?? '').split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+      const contextChunks = (g.context ?? '').split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+      const meaningChunks = (g.meaning ?? '').split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
       for (let i = 0; i < formulaChunks.length; i += 1) {
         const formulaLines = formulaChunks[i].split('\n').map((line) => line.trim()).filter(Boolean);
-        let usage: string | undefined;
+        let usage: string | undefined = (contextChunks[i] ?? (formulaChunks.length === 1 ? contextChunks[0] : undefined) ?? '').trim() || undefined;
         const first = formulaLines[0] ?? '';
         let formula = first;
         const firstBracket = first.match(/^(?:\((.*)\)|\[(.*)\])$/);
         if (firstBracket) {
-          usage = (firstBracket[1] ?? firstBracket[2] ?? '').trim();
+          if (!usage) usage = (firstBracket[1] ?? firstBracket[2] ?? '').trim();
           formula = formulaLines.slice(1).join('\n').trim() || first;
         } else {
           for (const line of formulaLines.slice(1)) {
             const match = line.match(/^(?:\((.*)\)|\[(.*)\])$/);
-            if (match) usage = (match[1] ?? match[2] ?? '').trim();
+            if (match && !usage) usage = (match[1] ?? match[2] ?? '').trim();
           }
         }
 
         const exampleLines = (exampleChunks[i] ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
         const exampleMain = exampleLines[0] ?? '';
         const exampleTranslation = exampleLines.slice(1).filter((line) => /^\(.*\)$/.test(line)).join(' ');
-        const example = exampleTranslation ? `${exampleMain} ${exampleTranslation}` : exampleMain;
+        const meaningFromColumn = (meaningChunks[i] ?? (formulaChunks.length === 1 ? meaningChunks[0] : '') ?? '').trim();
+        const meaning = meaningFromColumn
+          ? meaningFromColumn.replace(/^\(|\)$/g, '').trim()
+          : exampleTranslation.replace(/^\(|\)$/g, '').trim();
+        const example = meaning && !meaningFromColumn ? `${exampleMain} ${exampleTranslation}` : exampleMain;
         const item: EnglishTopic['grammar'][number] = { formula, example };
         if (pronChunks[i]) item.pronunciation = pronChunks[i];
         if (usage) item.usage = usage;
+        if (meaning) item.meaning = meaning;
         const bundledByIndex = bundledTopic?.grammar?.[i];
         if (bundledByIndex) {
           if (!item.title && bundledByIndex.title) item.title = bundledByIndex.title;
           if (!item.category && bundledByIndex.category) item.category = bundledByIndex.category;
           if (!item.usage && bundledByIndex.usage) item.usage = bundledByIndex.usage;
+          if (!item.meaning && bundledByIndex.meaning) item.meaning = bundledByIndex.meaning;
           if (!item.alternatives && bundledByIndex.alternatives) item.alternatives = bundledByIndex.alternatives;
         }
         grammar.push(item);
