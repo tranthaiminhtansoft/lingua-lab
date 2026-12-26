@@ -7,7 +7,7 @@ import {
 } from './services/englishContentApi';
 import type { EnglishContentCheckResult } from './services/englishContentApi';
 import type { EnglishTopic, TodayEnglishContext } from './content/todayEnglish';
-import { isTopicVisible, daysUntilAvailable } from './content/todayEnglish';
+import { isTopicVisible, daysUntilAvailable, getHolidayTheme } from './content/todayEnglish';
 import { getTopicTimeLimit } from './content/todayEnglish';
 import { useEnglishContent } from './content/englishContentStore';
 import {
@@ -16,6 +16,7 @@ import {
 } from './progress/englishProgress';
 import { getTopicProgressKeys } from './content/englishProgressKeys';
 import { getSynonymWord } from './content/englishContentFormat';
+import { HolidayDecor } from './HolidayDecor';
 import './todayEnglish.css';
 
 export function TodayEnglishPage() {
@@ -345,43 +346,49 @@ export function TodayEnglishPage() {
             const available = isTopicAvailableApi(topic, today);
             const keys = getTopicProgressKeys(topic, synonymWords);
             const tp = getTopicProgress(progress, topic.id, keys.vocabTerms, keys.grammarExamples, keys.dialogueSentences);
+            const holidayTheme = getHolidayTheme(topic);
             return (
-              <button
-                key={topic.id}
-                type="button"
-                className={`english-today-topic${available ? '' : ' coming'}`}
-                onClick={() => handleSelectTopic(topic)}
-                disabled={!available}
-              >
-                {!available && (
-                  <div className="english-topic-coming-ribbon" aria-hidden="true">
-                    <span>COMING SOON</span>
-                  </div>
-                )}
-                {available && tp.completed && (
-                  <div className="english-topic-pass-corner" aria-label="Đạt">ĐẠT</div>
-                )}
-                <div className="english-topic-card-head">
-                  <span className={`english-today-badge ${available ? 'available' : 'coming'}`}>
-                    {frequencyLabel(topic.frequency)}
-                  </span>
-                </div>
-                <div className="english-topic-card-body">
-                  <h3 className="english-today-topic-title">{topic.title}</h3>
-                  <p className="english-today-topic-desc">{topic.description}</p>
+              <div key={topic.id} className="english-today-topic-wrap">
+                <button
+                  type="button"
+                  className={`english-today-topic${available ? '' : ' coming'}${holidayTheme ? ` holiday-theme holiday-theme-${holidayTheme}` : ''}`}
+                  data-holiday-theme={holidayTheme ?? undefined}
+                  onClick={() => handleSelectTopic(topic)}
+                  disabled={!available}
+                >
+                  {holidayTheme && <HolidayDecor theme={holidayTheme} />}
                   {!available && (
-                    <p className="english-topic-coming-note">Coming soon · còn {daysUntilAvailable(topic, today)} ngày</p>
+                    <div className="english-topic-coming-ribbon-clip" aria-hidden="true">
+                      <div className="english-topic-coming-ribbon">
+                        <span>COMING SOON</span>
+                      </div>
+                    </div>
                   )}
-                </div>
-                <div className="english-topic-card-footer">
-                  <div className="english-topic-status">
-                    {available && !tp.completed && tp.progress > 0 && (
-                      <span className="english-topic-stamp" aria-label="Chưa đạt">CHƯA ĐẠT</span>
+                  {available && tp.completed && (
+                    <div className="english-topic-pass-corner" aria-label="Đạt">ĐẠT</div>
+                  )}
+                  <div className="english-topic-card-head">
+                    <span className={`english-today-badge ${available ? 'available' : 'coming'}`}>
+                      {frequencyLabel(topic.frequency)}
+                    </span>
+                  </div>
+                  <div className="english-topic-card-body">
+                    <h3 className="english-today-topic-title">{topic.title}</h3>
+                    <p className="english-today-topic-desc">{topic.description}</p>
+                    {!available && (
+                      <p className="english-topic-coming-note">Coming soon · còn {daysUntilAvailable(topic, today)} ngày</p>
                     )}
                   </div>
-                  {available && <TopicProgressRing progress={tp.progress} id={`topic-${topic.id}`} />}
-                </div>
-              </button>
+                  <div className="english-topic-card-footer">
+                    <div className="english-topic-status">
+                      {available && !tp.completed && tp.progress > 0 && (
+                        <span className="english-topic-stamp" aria-label="Chưa đạt">CHƯA ĐẠT</span>
+                      )}
+                    </div>
+                    {available && <TopicProgressRing progress={tp.progress} id={`topic-${topic.id}`} />}
+                  </div>
+                </button>
+              </div>
             );
           })}
               </div>

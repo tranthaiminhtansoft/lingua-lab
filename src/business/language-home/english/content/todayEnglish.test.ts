@@ -1,4 +1,4 @@
-import { getDailyTopics, getTodayEnglishContext, isTopicAvailable } from './todayEnglish';
+import { getDailyTopics, getHolidayTheme, getTodayEnglishContext, isTopicAvailable } from './todayEnglish';
 import { BUNDLED_ENGLISH_CONTENT } from './englishContentStore';
 
 test('daily topics are deterministic for the same date', () => {
@@ -96,4 +96,13 @@ test('every grammar point has a formula and an example', () => {
       expect(item.example.length).toBeGreaterThan(0);
     }
   }
+});
+
+test('maps holiday topics to a holiday theme key', () => {
+  expect(getHolidayTheme({ id: 'christmas-celebration', title: 'Christmas celebration', frequency: 'limitedTime' })).toBe('christmas');
+  expect(getHolidayTheme({ id: 'tet-lunar-new-year', title: 'Tết Nguyên Đán (Lunar New Year)', frequency: 'limitedTime' })).toBe('tet');
+  expect(getHolidayTheme({ id: 'valentines-day', title: 'Valentine’s Day', frequency: 'limitedTime' })).toBe('valentine');
+  expect(getHolidayTheme({ id: 'new-years-day', title: 'New Year’s Day', frequency: 'limitedTime' })).toBe('new-year');
+  expect(getHolidayTheme({ id: 'black-friday', title: 'Black Friday shopping', frequency: 'limitedTime' })).toBe('black-friday');
+  expect(getHolidayTheme({ id: 'devops-meeting', title: 'DevOps meeting', frequency: 'daily', theme: 'devops' })).toBeNull();
 });

@@ -15,7 +15,7 @@ import {
   isTopicAvailableApi,
 } from './services/englishContentApi';
 import type { TodayEnglishContext } from './content/todayEnglish';
-import { getTopicTimeLimit } from './content/todayEnglish';
+import { getTopicTimeLimit, getHolidayTheme } from './content/todayEnglish';
 import { useEnglishContent } from './content/englishContentStore';
 import {
   createEmptyProgress,
@@ -28,6 +28,7 @@ import {
   resetTopicProgress,
   PASSING_SCORE,
 } from './progress/englishProgress';
+import { HolidayDecor } from './HolidayDecor';
 import './todayEnglish.css';
 
 type SpeechRecognitionResult = { transcript: string };
@@ -707,8 +708,10 @@ export function EnglishTopicPage() {
   }
 
 
+  const holidayTheme = getHolidayTheme(topic);
+
   return (
-    <main className="english-today-page">
+    <main className={`english-today-page${holidayTheme ? ` holiday-theme holiday-theme-${holidayTheme}` : ''}`} data-holiday-theme={holidayTheme ?? undefined}>
       <div className="english-today-topbar">
         <div className="english-today-crumb">
           English <span aria-hidden="true">/</span> <Link to="/english">Today’s English</Link> <span aria-hidden="true">/</span> <b>{topic.title}</b>
@@ -716,16 +719,20 @@ export function EnglishTopicPage() {
         <div className="english-today-tag">Daily English</div>
       </div>
 
-      <section className="english-today-card english-today-detail" style={{ marginTop: 0 }}>
-        <div className="english-today-detail-head">
+      <section className={`english-today-card english-today-detail${holidayTheme ? ` holiday-theme-detail` : ''}`} style={{ marginTop: 0 }}>
+        <div className={`english-today-detail-head${holidayTheme ? ' holiday-theme-banner' : ''}`}>
           <div>
+            {holidayTheme && <span className="holiday-theme-label">{holidayTheme === 'tet' ? 'Tết theme' : holidayTheme === 'christmas' ? 'Christmas theme' : holidayTheme === 'new-year' ? 'New Year theme' : holidayTheme === 'valentine' ? 'Valentine theme' : 'Black Friday theme'}</span>}
             <h1 className="english-today-title" style={{ fontSize: 28 }}>{topic.title}</h1>
             <p>{topic.description}</p>
             <p style={{ margin: '6px 0 0', fontSize: 12, color: '#697382' }}>
               ⏱ {getTopicTimeLimit(topic) === 0 ? 'Không giới hạn thời gian' : `Thời gian: ${getTopicTimeLimit(topic)} phút`}
             </p>
           </div>
-          <Link className="english-today-button ghost" to="/english">Danh sách chủ đề</Link>
+          <div className="english-topic-page-actions">
+            {holidayTheme && <HolidayDecor theme={holidayTheme} className="holiday-decor-inline" />}
+            <Link className="english-today-button ghost" to="/english">Danh sách chủ đề</Link>
+          </div>
         </div>
         {timerDeadline && (
           <div ref={timerRef} className="english-topic-timer">
