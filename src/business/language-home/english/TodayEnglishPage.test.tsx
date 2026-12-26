@@ -53,3 +53,57 @@ test('refresh applies a newer content version fetched as JSON', async () => {
   expect(await screen.findByText(/Đã cập nhật nội dung lên bản 2026.11.22/)).toBeInTheDocument();
   expect(screen.getByText(/Bản đang dùng: 2026.11.22/)).toBeInTheDocument();
 });
+
+test('Christmas holiday card shows theme styling, decorations, and keeps coming-soon content', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  vi.setSystemTime(new Date(2026, 11, 17)); // 2026-12-17: Christmas is coming soon
+
+  render(
+    <MemoryRouter>
+      <TodayEnglishPage />
+    </MemoryRouter>,
+  );
+
+  const title = await screen.findByText('Christmas celebration');
+  const card = title.closest('button');
+  expect(card).not.toBeNull();
+  expect(card).toHaveAttribute('data-holiday-theme', 'christmas');
+  expect(card?.className).toContain('holiday-theme-christmas');
+  expect(card?.className).toContain('holiday-theme');
+  expect(card).toHaveTextContent('Giới hạn');
+  expect(card).toHaveTextContent('Christmas celebration');
+  expect(card).toHaveTextContent('Coming soon · còn 8 ngày');
+  expect(card?.querySelector('[data-holiday-decor="christmas"]')).toBeInTheDocument();
+  expect(card?.querySelector('[data-holiday-icon="pine-tree"]')).toBeInTheDocument();
+  expect(card?.querySelector('[data-holiday-icon="gift-box"]')).toBeInTheDocument();
+  expect(card?.querySelector('[data-holiday-icon="snowflake"]')).toBeInTheDocument();
+
+  vi.useRealTimers();
+});
+
+test('Tet holiday card shows theme styling, decorations, and keeps coming-soon content', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  vi.setSystemTime(new Date(2027, 0, 20)); // 2027-01-20: Tet is coming soon
+
+  render(
+    <MemoryRouter>
+      <TodayEnglishPage />
+    </MemoryRouter>,
+  );
+
+  const title = await screen.findByText('Tết Nguyên Đán (Lunar New Year)');
+  const card = title.closest('button');
+  expect(card).not.toBeNull();
+  expect(card).toHaveAttribute('data-holiday-theme', 'tet');
+  expect(card?.className).toContain('holiday-theme-tet');
+  expect(card?.className).toContain('holiday-theme');
+  expect(card).toHaveTextContent('Giới hạn');
+  expect(card).toHaveTextContent('Tết Nguyên Đán (Lunar New Year)');
+  expect(card).toHaveTextContent('Coming soon · còn');
+  expect(card?.querySelector('[data-holiday-decor="tet"]')).toBeInTheDocument();
+  expect(card?.querySelector('[data-holiday-icon="mai-flower"]')).toBeInTheDocument();
+  expect(card?.querySelector('[data-holiday-icon="red-envelope"]')).toBeInTheDocument();
+  expect(card?.querySelector('[data-holiday-icon="lucky-coin"]')).toBeInTheDocument();
+
+  vi.useRealTimers();
+});

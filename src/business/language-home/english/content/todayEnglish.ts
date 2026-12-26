@@ -257,3 +257,15 @@ export function getTopicTimeLimit(topic: EnglishTopic): number {
   const minutes = Math.ceil(topic.vocab.length * 0.4 + topic.grammar.length * 1 + topic.dialogue.length * 0.5);
   return Math.max(5, minutes);
 }
+
+export type HolidayTheme = 'tet' | 'christmas' | 'new-year' | 'valentine' | 'black-friday';
+
+export function getHolidayTheme(topic: Pick<EnglishTopic, 'id' | 'title' | 'theme' | 'frequency'>): HolidayTheme | null {
+  const haystack = `${topic.id} ${topic.title} ${topic.theme ?? ''}`.toLowerCase();
+  if (haystack.includes('tet') || haystack.includes('lunar new year') || haystack.includes('nguyên đán')) return 'tet';
+  if (haystack.includes('christmas') || haystack.includes('xmas') || haystack.includes('noel')) return 'christmas';
+  if (haystack.includes('valentine')) return 'valentine';
+  if (haystack.includes('black friday')) return 'black-friday';
+  if (haystack.includes('new year')) return 'new-year';
+  return null;
+}

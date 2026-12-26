@@ -28,3 +28,13 @@ test('English Today grammar section shows formula and pronunciation', async ({ p
   await expect(page.locator('.english-today-formula').first()).toBeVisible();
   await expect(page.locator('.english-today-formula code').first()).toBeVisible();
 });
+
+test('holiday topic card keeps christmas theme styling', async ({ page }) => {
+  await page.goto('english');
+  const card = page.locator('.english-today-topic[data-holiday-theme="christmas"]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('Christmas celebration');
+  await expect(card.locator('[data-holiday-decor="christmas"]')).toBeAttached();
+  await expect(card.locator('[data-holiday-icon="pine-tree"]')).toBeAttached();
+  await expect(card.locator('[data-holiday-icon="gift-box"]')).toBeAttached();
+});
